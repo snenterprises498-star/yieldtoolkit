@@ -1,2 +1,3 @@
-# REPLACE-WITH-ADSENSE-PUBLISHER-ID
-google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+# YieldToolkit ads.txt — AdSense not yet activated.
+# After AdSense approval, replace the line below with:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

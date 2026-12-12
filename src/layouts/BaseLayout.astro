@@ -59,9 +59,14 @@ const socialImageUrl = new URL('/og-yieldtoolkit.png', SITE.url).toString();
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f6f7f2" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <meta name="google-site-verification" content="REPLACE-WITH-GSC-TOKEN" />
-    <meta name="msvalidate.01" content="REPLACE-WITH-BING-TOKEN" />
-    <!-- GA4: insert gtag.js here after approval -->
+    <!-- Google Analytics 4 (G-XLTYC442W5) -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-XLTYC442W5"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XLTYC442W5');
+    </script>
     <link rel="canonical" href={canonicalUrl} />
 
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
