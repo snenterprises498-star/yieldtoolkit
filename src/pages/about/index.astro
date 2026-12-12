@@ -1,13 +1,22 @@
 ---
 import ContentPage from '../../components/ContentPage.astro';
 import AdSlot from '../../components/AdSlot.astro';
+import { aboutPageSchemas, breadcrumbSchema } from '../../data/structured-data';
+const jsonLd = [breadcrumbSchema('About YieldToolkit', '/about/'), ...aboutPageSchemas('/about/')];
 ---
-<ContentPage seoTitle="About YieldToolkit" description="Independent investing calculators with transparent assumptions. Learn how formulas are documented, tested, and reviewed." eyebrow="About this project" heading="About YieldToolkit" intro="A small independent project for people who want to see the assumptions behind dividend and investing calculations." pathname="/about/" showAdSlots={true}>
+<ContentPage seoTitle="About YieldToolkit" description="Independent investing calculators with transparent assumptions. Learn how formulas are documented, tested, and reviewed." eyebrow="About this project" heading="About YieldToolkit" intro="A small independent project for people who want to see the assumptions behind dividend and investing calculations." pathname="/about/" byline="By Imran Quraishi, Founder & Editor" lastUpdated="December 2026" showAdSlots={true} jsonLd={jsonLd}>
   <section>
     <h2>Who makes YieldToolkit?</h2>
     <p>YieldToolkit is maintained by a small independent team with a practical interest in retail investing: the everyday questions around dividend income, regular contributions, inflation, fees, and retirement targets. We built the site for people who want to test a scenario without first opening an account, installing an app, or trusting a mysterious number on a dashboard.</p>
     <p>Our approach is deliberately modest. We are not a brokerage, investment adviser, tax practice, fund sponsor, or a source of individualized financial advice. We do not claim CFA, CPA, or other professional credentials. The site is an educational project: we explain the arithmetic, label assumptions, and encourage readers to check important decisions with a qualified professional.</p>
     <p>That retail-investing perspective shapes the editorial questions we ask: Is the input understandable? Can a reader change the assumption? Does the result separate contributions from growth? Does the page say what it leaves out? Those questions matter more to us than presenting a projection as a promise.</p>
+  </section>
+
+  <section>
+    <h2>About the author</h2>
+    <p><strong>Imran Quraishi</strong> is the founder and editor of YieldToolkit. He built the site for the everyday questions he saw around dividend income, regular contributions, inflation, and retirement targets — and for people who want to see the arithmetic behind a number instead of trusting a mysterious figure on a dashboard. He reviews every formula on the site personally before it is published.</p>
+    <p>Each calculator is independently recomputed before shipping: a spreadsheet-style cross-check of the default results, a unit-test suite of hand-computed cases, and explicit edge-case tests for zero, negative, and blank inputs. Test values are math-verified rather than copied, and every page states its assumptions — compounding convention, reinvestment (DRIP) convention, and growth rates — in plain sight so readers can check the logic themselves.</p>
+    <p class="content-page__notice">Imran Quraishi, Founder &amp; Editor · YieldToolkit · Kanpur, Uttar Pradesh 208013, India · Last updated December 2026. YieldToolkit is an educational project and does not provide financial advice; corrections are welcome through the <a href="/contact/">contact page</a>.</p>
   </section>
   <AdSlot slotName="content-mid" minHeight={250} />
 

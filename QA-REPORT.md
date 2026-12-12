@@ -1245,3 +1245,15 @@ tests/tools-6-10.spec.ts
 tsconfig.json
 vitest.config.ts
 ```
+
+---
+
+## B3-FIX Addendum — Founder Author Bio + Person Schema (2026-12-12)
+
+| Category | Check | Result | Evidence pointer |
+|---|---|---|---|
+| B3-FIX · Content | About page: "About the author" section — Imran Quraishi, Founder & Editor (honest bio, no fake credentials), verification approach, disclosure, signature with city-level address (Kanpur, UP 208013, India). | **PASS** | `src/pages/about/index.astro` |
+| B3-FIX · Content | Contact page: postal address section (publisher address for AdSense). | **PASS** | `src/pages/contact/index.astro` |
+| B3-FIX · Schema | JSON-LD: AboutPage + Person (Imran Quraishi, jobTitle, worksFor, PostalAddress); guides `articleSchema` author Organization → Person (both guides). Breadcrumb retained. | **PASS** | `src/data/structured-data.ts` |
+| B3-FIX · Tests | Unit suite 75/75 PASS; `astro check` 0 errors; build 24 pages (Node 22). | **PASS** | CI run 2026-12-12 |
+| B3-FIX · Deploy | Pushed to `main` → Cloudflare Pages auto-deploy; live `/about/` and `/contact/` verified (200, author section + postal address present, JSON-LD parses). | **PASS** | live curl verification |

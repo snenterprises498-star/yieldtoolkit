@@ -31,6 +31,20 @@ export function faqPageSchema(faqs: SchemaFaq[]) {
   };
 }
 
+export const AUTHOR = {
+  '@type': 'Person',
+  name: 'Imran Quraishi',
+  jobTitle: 'Founder & Editor',
+  worksFor: { '@type': 'Organization', name: 'YieldToolkit' },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Kanpur',
+    addressRegion: 'Uttar Pradesh',
+    postalCode: '208013',
+    addressCountry: 'IN',
+  },
+} as const;
+
 export function articleSchema({ headline, description, pathname }: { headline: string; description: string; pathname: string }) {
   const url = new URL(pathname, SITE.url).toString();
   return {
@@ -38,10 +52,29 @@ export function articleSchema({ headline, description, pathname }: { headline: s
     '@type': 'Article',
     headline,
     description,
-    author: { '@type': 'Organization', name: 'YieldToolkit Team' },
+    author: AUTHOR,
     datePublished: '2026-12-12',
     dateModified: '2026-12-12',
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     url,
   };
+}
+
+export function aboutPageSchemas(pathname: string) {
+  const url = new URL(pathname, SITE.url).toString();
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'AboutPage',
+      name: 'About YieldToolkit',
+      url,
+      about: { '@type': 'Organization', name: 'YieldToolkit', url: siteRoot },
+      mainEntity: AUTHOR,
+    },
+    {
+      '@context': 'https://schema.org',
+      ...AUTHOR,
+      url: siteRoot,
+    },
+  ];
 }
