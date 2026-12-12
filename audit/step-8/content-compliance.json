@@ -1,0 +1,493 @@
+{
+  "routeCount": 23,
+  "allEnglish": true,
+  "uniqueTitles": 23,
+  "uniqueDescriptions": 23,
+  "ogTwitterComplete": true,
+  "allFooterEducationalOnly": true,
+  "financeDisclaimersPresent": 15,
+  "financePageCount": 15,
+  "termsNonAffiliation": true,
+  "visiblePlaceholderMatches": [],
+  "pages": [
+    {
+      "route": "/",
+      "title": "YieldToolkit — Free Dividend & Investing Calculators",
+      "description": "Free dividend and investing calculators that run entirely in your browser. Plan dividend income, compounding, retirement, and more.",
+      "canonical": "https://yieldtoolkit.com/",
+      "lang": "en",
+      "ogTitle": "YieldToolkit — Free Dividend & Investing Calculators",
+      "ogDescription": "Free dividend and investing calculators that run entirely in your browser. Plan dividend income, compounding, retirement, and more.",
+      "ogUrl": "https://yieldtoolkit.com/",
+      "ogImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "YieldToolkit — Free Dividend & Investing Calculators",
+      "twitterDescription": "Free dividend and investing calculators that run entirely in your browser. Plan dividend income, compounding, retirement, and more.",
+      "twitterImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "footer": "YieldToolkit\n\nClear, independent calculators for dividend income and long-term investing.\n\nUSD default\nBrowser-based\nDIVIDEND TOOLS\nSCHD Dividend Calculator\nDRIP Calculator\nMonthly Dividend Income Calculator\nPortfolio Dividend Yield Calculator\nSingle Stock Dividend Calculator\nDividend Nest Egg Calculator\nDividend Growth Calculator\nINVESTING & RETIREMENT\nCompound Interest Calculator\nFIRE Calculator\nSafe Withdrawal Rate Calculator\nDCA Calculator\nAverage Cost Calculator\n401(k) Calculator\nReal Return Calculator\nCapital Gains Calculator\nLEARN\nHow to Use Dividend Calculators\nSCHD Dividend Investing Basics\nFAQ\nCOMPANY\nHome\nAbout\nContact\nPrivacy Policy\nTerms & Disclaimer\n\nNot financial advice · Educational only · © 2026 YieldToolkit\n\nYour calculations stay on your device.",
+      "articleDisclaimer": "",
+      "schemaTypes": [
+        "WebSite",
+        "WebApplication"
+      ]
+    },
+    {
+      "route": "/schd-dividend-calculator/",
+      "title": "SCHD Dividend Calculator | YieldToolkit",
+      "description": "Estimate SCHD dividend income, share growth, and reinvestment scenarios with a free calculator. Explore assumptions; not investment advice.",
+      "canonical": "https://yieldtoolkit.com/schd-dividend-calculator/",
+      "lang": "en",
+      "ogTitle": "SCHD Dividend Calculator | YieldToolkit",
+      "ogDescription": "Estimate SCHD dividend income, share growth, and reinvestment scenarios with a free calculator. Explore assumptions; not investment advice.",
+      "ogUrl": "https://yieldtoolkit.com/schd-dividend-calculator/",
+      "ogImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "SCHD Dividend Calculator | YieldToolkit",
+      "twitterDescription": "Estimate SCHD dividend income, share growth, and reinvestment scenarios with a free calculator. Explore assumptions; not investment advice.",
+      "twitterImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "footer": "YieldToolkit\n\nClear, independent calculators for dividend income and long-term investing.\n\nUSD default\nBrowser-based\nDIVIDEND TOOLS\nSCHD Dividend Calculator\nDRIP Calculator\nMonthly Dividend Income Calculator\nPortfolio Dividend Yield Calculator\nSingle Stock Dividend Calculator\nDividend Nest Egg Calculator\nDividend Growth Calculator\nINVESTING & RETIREMENT\nCompound Interest Calculator\nFIRE Calculator\nSafe Withdrawal Rate Calculator\nDCA Calculator\nAverage Cost Calculator\n401(k) Calculator\nReal Return Calculator\nCapital Gains Calculator\nLEARN\nHow to Use Dividend Calculators\nSCHD Dividend Investing Basics\nFAQ\nCOMPANY\nHome\nAbout\nContact\nPrivacy Policy\nTerms & Disclaimer\n\nNot financial advice · Educational only · © 2026 YieldToolkit\n\nYour calculations stay on your device.",
+      "articleDisclaimer": "Educational only — not investment advice",
+      "schemaTypes": [
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/drip-calculator/",
+      "title": "DRIP Calculator | YieldToolkit",
+      "description": "Compare dividend reinvestment with cash payouts. Estimate shares, income, and projected value with adjustable assumptions.",
+      "canonical": "https://yieldtoolkit.com/drip-calculator/",
+      "lang": "en",
+      "ogTitle": "DRIP Calculator | YieldToolkit",
+      "ogDescription": "Compare dividend reinvestment with cash payouts. Estimate shares, income, and projected value with adjustable assumptions.",
+      "ogUrl": "https://yieldtoolkit.com/drip-calculator/",
+      "ogImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "DRIP Calculator | YieldToolkit",
+      "twitterDescription": "Compare dividend reinvestment with cash payouts. Estimate shares, income, and projected value with adjustable assumptions.",
+      "twitterImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "footer": "YieldToolkit\n\nClear, independent calculators for dividend income and long-term investing.\n\nUSD default\nBrowser-based\nDIVIDEND TOOLS\nSCHD Dividend Calculator\nDRIP Calculator\nMonthly Dividend Income Calculator\nPortfolio Dividend Yield Calculator\nSingle Stock Dividend Calculator\nDividend Nest Egg Calculator\nDividend Growth Calculator\nINVESTING & RETIREMENT\nCompound Interest Calculator\nFIRE Calculator\nSafe Withdrawal Rate Calculator\nDCA Calculator\nAverage Cost Calculator\n401(k) Calculator\nReal Return Calculator\nCapital Gains Calculator\nLEARN\nHow to Use Dividend Calculators\nSCHD Dividend Investing Basics\nFAQ\nCOMPANY\nHome\nAbout\nContact\nPrivacy Policy\nTerms & Disclaimer\n\nNot financial advice · Educational only · © 2026 YieldToolkit\n\nYour calculations stay on your device.",
+      "articleDisclaimer": "Educational only — not investment advice",
+      "schemaTypes": [
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/monthly-dividend-income-calculator/",
+      "title": "Monthly Dividend Calculator | YieldToolkit",
+      "description": "Estimate a portfolio target for monthly dividend income or calculate income from an amount and assumed yield.",
+      "canonical": "https://yieldtoolkit.com/monthly-dividend-income-calculator/",
+      "lang": "en",
+      "ogTitle": "Monthly Dividend Calculator | YieldToolkit",
+      "ogDescription": "Estimate a portfolio target for monthly dividend income or calculate income from an amount and assumed yield.",
+      "ogUrl": "https://yieldtoolkit.com/monthly-dividend-income-calculator/",
+      "ogImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "Monthly Dividend Calculator | YieldToolkit",
+      "twitterDescription": "Estimate a portfolio target for monthly dividend income or calculate income from an amount and assumed yield.",
+      "twitterImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "footer": "YieldToolkit\n\nClear, independent calculators for dividend income and long-term investing.\n\nUSD default\nBrowser-based\nDIVIDEND TOOLS\nSCHD Dividend Calculator\nDRIP Calculator\nMonthly Dividend Income Calculator\nPortfolio Dividend Yield Calculator\nSingle Stock Dividend Calculator\nDividend Nest Egg Calculator\nDividend Growth Calculator\nINVESTING & RETIREMENT\nCompound Interest Calculator\nFIRE Calculator\nSafe Withdrawal Rate Calculator\nDCA Calculator\nAverage Cost Calculator\n401(k) Calculator\nReal Return Calculator\nCapital Gains Calculator\nLEARN\nHow to Use Dividend Calculators\nSCHD Dividend Investing Basics\nFAQ\nCOMPANY\nHome\nAbout\nContact\nPrivacy Policy\nTerms & Disclaimer\n\nNot financial advice · Educational only · © 2026 YieldToolkit\n\nYour calculations stay on your device.",
+      "articleDisclaimer": "Educational only — not investment advice",
+      "schemaTypes": [
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/portfolio-dividend-yield-calculator/",
+      "title": "Portfolio Yield Calculator | YieldToolkit",
+      "description": "Calculate portfolio dividend yield, monthly income, and yield on cost from your holdings with adjustable assumptions.",
+      "canonical": "https://yieldtoolkit.com/portfolio-dividend-yield-calculator/",
+      "lang": "en",
+      "ogTitle": "Portfolio Yield Calculator | YieldToolkit",
+      "ogDescription": "Calculate portfolio dividend yield, monthly income, and yield on cost from your holdings with adjustable assumptions.",
+      "ogUrl": "https://yieldtoolkit.com/portfolio-dividend-yield-calculator/",
+      "ogImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "Portfolio Yield Calculator | YieldToolkit",
+      "twitterDescription": "Calculate portfolio dividend yield, monthly income, and yield on cost from your holdings with adjustable assumptions.",
+      "twitterImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "footer": "YieldToolkit\n\nClear, independent calculators for dividend income and long-term investing.\n\nUSD default\nBrowser-based\nDIVIDEND TOOLS\nSCHD Dividend Calculator\nDRIP Calculator\nMonthly Dividend Income Calculator\nPortfolio Dividend Yield Calculator\nSingle Stock Dividend Calculator\nDividend Nest Egg Calculator\nDividend Growth Calculator\nINVESTING & RETIREMENT\nCompound Interest Calculator\nFIRE Calculator\nSafe Withdrawal Rate Calculator\nDCA Calculator\nAverage Cost Calculator\n401(k) Calculator\nReal Return Calculator\nCapital Gains Calculator\nLEARN\nHow to Use Dividend Calculators\nSCHD Dividend Investing Basics\nFAQ\nCOMPANY\nHome\nAbout\nContact\nPrivacy Policy\nTerms & Disclaimer\n\nNot financial advice · Educational only · © 2026 YieldToolkit\n\nYour calculations stay on your device.",
+      "articleDisclaimer": "Educational only — not investment advice",
+      "schemaTypes": [
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/single-stock-dividend-calculator/",
+      "title": "Single-Stock Dividend Calculator | YieldToolkit",
+      "description": "Estimate dividend yield and annual, quarterly, or monthly income from one stock position using editable assumptions.",
+      "canonical": "https://yieldtoolkit.com/single-stock-dividend-calculator/",
+      "lang": "en",
+      "ogTitle": "Single-Stock Dividend Calculator | YieldToolkit",
+      "ogDescription": "Estimate dividend yield and annual, quarterly, or monthly income from one stock position using editable assumptions.",
+      "ogUrl": "https://yieldtoolkit.com/single-stock-dividend-calculator/",
+      "ogImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "Single-Stock Dividend Calculator | YieldToolkit",
+      "twitterDescription": "Estimate dividend yield and annual, quarterly, or monthly income from one stock position using editable assumptions.",
+      "twitterImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "footer": "YieldToolkit\n\nClear, independent calculators for dividend income and long-term investing.\n\nUSD default\nBrowser-based\nDIVIDEND TOOLS\nSCHD Dividend Calculator\nDRIP Calculator\nMonthly Dividend Income Calculator\nPortfolio Dividend Yield Calculator\nSingle Stock Dividend Calculator\nDividend Nest Egg Calculator\nDividend Growth Calculator\nINVESTING & RETIREMENT\nCompound Interest Calculator\nFIRE Calculator\nSafe Withdrawal Rate Calculator\nDCA Calculator\nAverage Cost Calculator\n401(k) Calculator\nReal Return Calculator\nCapital Gains Calculator\nLEARN\nHow to Use Dividend Calculators\nSCHD Dividend Investing Basics\nFAQ\nCOMPANY\nHome\nAbout\nContact\nPrivacy Policy\nTerms & Disclaimer\n\nNot financial advice · Educational only · © 2026 YieldToolkit\n\nYour calculations stay on your device.",
+      "articleDisclaimer": "Educational only — not investment advice",
+      "schemaTypes": [
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/compound-interest-calculator/",
+      "title": "Compound Interest Calculator | YieldToolkit",
+      "description": "Project compound growth from a starting balance, deposits, return, and frequency. Compare contributions with illustrative growth.",
+      "canonical": "https://yieldtoolkit.com/compound-interest-calculator/",
+      "lang": "en",
+      "ogTitle": "Compound Interest Calculator | YieldToolkit",
+      "ogDescription": "Project compound growth from a starting balance, deposits, return, and frequency. Compare contributions with illustrative growth.",
+      "ogUrl": "https://yieldtoolkit.com/compound-interest-calculator/",
+      "ogImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "Compound Interest Calculator | YieldToolkit",
+      "twitterDescription": "Project compound growth from a starting balance, deposits, return, and frequency. Compare contributions with illustrative growth.",
+      "twitterImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "footer": "YieldToolkit\n\nClear, independent calculators for dividend income and long-term investing.\n\nUSD default\nBrowser-based\nDIVIDEND TOOLS\nSCHD Dividend Calculator\nDRIP Calculator\nMonthly Dividend Income Calculator\nPortfolio Dividend Yield Calculator\nSingle Stock Dividend Calculator\nDividend Nest Egg Calculator\nDividend Growth Calculator\nINVESTING & RETIREMENT\nCompound Interest Calculator\nFIRE Calculator\nSafe Withdrawal Rate Calculator\nDCA Calculator\nAverage Cost Calculator\n401(k) Calculator\nReal Return Calculator\nCapital Gains Calculator\nLEARN\nHow to Use Dividend Calculators\nSCHD Dividend Investing Basics\nFAQ\nCOMPANY\nHome\nAbout\nContact\nPrivacy Policy\nTerms & Disclaimer\n\nNot financial advice · Educational only · © 2026 YieldToolkit\n\nYour calculations stay on your device.",
+      "articleDisclaimer": "Educational only — not investment advice",
+      "schemaTypes": [
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/fire-calculator/",
+      "title": "FIRE Calculator | YieldToolkit",
+      "description": "Estimate a financial independence target and timeline from annual spending, savings, and return assumptions.",
+      "canonical": "https://yieldtoolkit.com/fire-calculator/",
+      "lang": "en",
+      "ogTitle": "FIRE Calculator | YieldToolkit",
+      "ogDescription": "Estimate a financial independence target and timeline from annual spending, savings, and return assumptions.",
+      "ogUrl": "https://yieldtoolkit.com/fire-calculator/",
+      "ogImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "FIRE Calculator | YieldToolkit",
+      "twitterDescription": "Estimate a financial independence target and timeline from annual spending, savings, and return assumptions.",
+      "twitterImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "footer": "YieldToolkit\n\nClear, independent calculators for dividend income and long-term investing.\n\nUSD default\nBrowser-based\nDIVIDEND TOOLS\nSCHD Dividend Calculator\nDRIP Calculator\nMonthly Dividend Income Calculator\nPortfolio Dividend Yield Calculator\nSingle Stock Dividend Calculator\nDividend Nest Egg Calculator\nDividend Growth Calculator\nINVESTING & RETIREMENT\nCompound Interest Calculator\nFIRE Calculator\nSafe Withdrawal Rate Calculator\nDCA Calculator\nAverage Cost Calculator\n401(k) Calculator\nReal Return Calculator\nCapital Gains Calculator\nLEARN\nHow to Use Dividend Calculators\nSCHD Dividend Investing Basics\nFAQ\nCOMPANY\nHome\nAbout\nContact\nPrivacy Policy\nTerms & Disclaimer\n\nNot financial advice · Educational only · © 2026 YieldToolkit\n\nYour calculations stay on your device.",
+      "articleDisclaimer": "Educational only — not investment advice\nNot financial advice; consult a professional",
+      "schemaTypes": [
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/safe-withdrawal-rate-calculator/",
+      "title": "Safe Withdrawal Rate Calculator | YieldToolkit",
+      "description": "Illustrate inflation-adjusted retirement withdrawals and balances over time. Change the rate and assumptions.",
+      "canonical": "https://yieldtoolkit.com/safe-withdrawal-rate-calculator/",
+      "lang": "en",
+      "ogTitle": "Safe Withdrawal Rate Calculator | YieldToolkit",
+      "ogDescription": "Illustrate inflation-adjusted retirement withdrawals and balances over time. Change the rate and assumptions.",
+      "ogUrl": "https://yieldtoolkit.com/safe-withdrawal-rate-calculator/",
+      "ogImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "Safe Withdrawal Rate Calculator | YieldToolkit",
+      "twitterDescription": "Illustrate inflation-adjusted retirement withdrawals and balances over time. Change the rate and assumptions.",
+      "twitterImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "footer": "YieldToolkit\n\nClear, independent calculators for dividend income and long-term investing.\n\nUSD default\nBrowser-based\nDIVIDEND TOOLS\nSCHD Dividend Calculator\nDRIP Calculator\nMonthly Dividend Income Calculator\nPortfolio Dividend Yield Calculator\nSingle Stock Dividend Calculator\nDividend Nest Egg Calculator\nDividend Growth Calculator\nINVESTING & RETIREMENT\nCompound Interest Calculator\nFIRE Calculator\nSafe Withdrawal Rate Calculator\nDCA Calculator\nAverage Cost Calculator\n401(k) Calculator\nReal Return Calculator\nCapital Gains Calculator\nLEARN\nHow to Use Dividend Calculators\nSCHD Dividend Investing Basics\nFAQ\nCOMPANY\nHome\nAbout\nContact\nPrivacy Policy\nTerms & Disclaimer\n\nNot financial advice · Educational only · © 2026 YieldToolkit\n\nYour calculations stay on your device.",
+      "articleDisclaimer": "Educational only — not investment advice\nNot financial advice; consult a professional",
+      "schemaTypes": [
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/dca-calculator/",
+      "title": "DCA Calculator | YieldToolkit",
+      "description": "Project recurring weekly, biweekly, or monthly investments. Compare deposits with illustrative future value.",
+      "canonical": "https://yieldtoolkit.com/dca-calculator/",
+      "lang": "en",
+      "ogTitle": "DCA Calculator | YieldToolkit",
+      "ogDescription": "Project recurring weekly, biweekly, or monthly investments. Compare deposits with illustrative future value.",
+      "ogUrl": "https://yieldtoolkit.com/dca-calculator/",
+      "ogImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "DCA Calculator | YieldToolkit",
+      "twitterDescription": "Project recurring weekly, biweekly, or monthly investments. Compare deposits with illustrative future value.",
+      "twitterImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "footer": "YieldToolkit\n\nClear, independent calculators for dividend income and long-term investing.\n\nUSD default\nBrowser-based\nDIVIDEND TOOLS\nSCHD Dividend Calculator\nDRIP Calculator\nMonthly Dividend Income Calculator\nPortfolio Dividend Yield Calculator\nSingle Stock Dividend Calculator\nDividend Nest Egg Calculator\nDividend Growth Calculator\nINVESTING & RETIREMENT\nCompound Interest Calculator\nFIRE Calculator\nSafe Withdrawal Rate Calculator\nDCA Calculator\nAverage Cost Calculator\n401(k) Calculator\nReal Return Calculator\nCapital Gains Calculator\nLEARN\nHow to Use Dividend Calculators\nSCHD Dividend Investing Basics\nFAQ\nCOMPANY\nHome\nAbout\nContact\nPrivacy Policy\nTerms & Disclaimer\n\nNot financial advice · Educational only · © 2026 YieldToolkit\n\nYour calculations stay on your device.",
+      "articleDisclaimer": "Educational only — not investment advice",
+      "schemaTypes": [
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/average-cost-calculator/",
+      "title": "Average Cost Calculator | YieldToolkit",
+      "description": "Calculate weighted average cost basis across stock or ETF purchase lots, with an optional market-price comparison.",
+      "canonical": "https://yieldtoolkit.com/average-cost-calculator/",
+      "lang": "en",
+      "ogTitle": "Average Cost Calculator | YieldToolkit",
+      "ogDescription": "Calculate weighted average cost basis across stock or ETF purchase lots, with an optional market-price comparison.",
+      "ogUrl": "https://yieldtoolkit.com/average-cost-calculator/",
+      "ogImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "Average Cost Calculator | YieldToolkit",
+      "twitterDescription": "Calculate weighted average cost basis across stock or ETF purchase lots, with an optional market-price comparison.",
+      "twitterImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "footer": "YieldToolkit\n\nClear, independent calculators for dividend income and long-term investing.\n\nUSD default\nBrowser-based\nDIVIDEND TOOLS\nSCHD Dividend Calculator\nDRIP Calculator\nMonthly Dividend Income Calculator\nPortfolio Dividend Yield Calculator\nSingle Stock Dividend Calculator\nDividend Nest Egg Calculator\nDividend Growth Calculator\nINVESTING & RETIREMENT\nCompound Interest Calculator\nFIRE Calculator\nSafe Withdrawal Rate Calculator\nDCA Calculator\nAverage Cost Calculator\n401(k) Calculator\nReal Return Calculator\nCapital Gains Calculator\nLEARN\nHow to Use Dividend Calculators\nSCHD Dividend Investing Basics\nFAQ\nCOMPANY\nHome\nAbout\nContact\nPrivacy Policy\nTerms & Disclaimer\n\nNot financial advice · Educational only · © 2026 YieldToolkit\n\nYour calculations stay on your device.",
+      "articleDisclaimer": "Educational only — not investment advice",
+      "schemaTypes": [
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/dividend-nest-egg-calculator/",
+      "title": "Dividend Nest Egg Calculator | YieldToolkit",
+      "description": "Estimate a portfolio target for dividend income or income from an assumed corpus and yield.",
+      "canonical": "https://yieldtoolkit.com/dividend-nest-egg-calculator/",
+      "lang": "en",
+      "ogTitle": "Dividend Nest Egg Calculator | YieldToolkit",
+      "ogDescription": "Estimate a portfolio target for dividend income or income from an assumed corpus and yield.",
+      "ogUrl": "https://yieldtoolkit.com/dividend-nest-egg-calculator/",
+      "ogImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "Dividend Nest Egg Calculator | YieldToolkit",
+      "twitterDescription": "Estimate a portfolio target for dividend income or income from an assumed corpus and yield.",
+      "twitterImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "footer": "YieldToolkit\n\nClear, independent calculators for dividend income and long-term investing.\n\nUSD default\nBrowser-based\nDIVIDEND TOOLS\nSCHD Dividend Calculator\nDRIP Calculator\nMonthly Dividend Income Calculator\nPortfolio Dividend Yield Calculator\nSingle Stock Dividend Calculator\nDividend Nest Egg Calculator\nDividend Growth Calculator\nINVESTING & RETIREMENT\nCompound Interest Calculator\nFIRE Calculator\nSafe Withdrawal Rate Calculator\nDCA Calculator\nAverage Cost Calculator\n401(k) Calculator\nReal Return Calculator\nCapital Gains Calculator\nLEARN\nHow to Use Dividend Calculators\nSCHD Dividend Investing Basics\nFAQ\nCOMPANY\nHome\nAbout\nContact\nPrivacy Policy\nTerms & Disclaimer\n\nNot financial advice · Educational only · © 2026 YieldToolkit\n\nYour calculations stay on your device.",
+      "articleDisclaimer": "Educational only — not investment advice",
+      "schemaTypes": [
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/401k-calculator/",
+      "title": "401(k) Calculator | YieldToolkit",
+      "description": "Project a 401(k) balance from salary contributions, employer match, current balance, and an assumed return.",
+      "canonical": "https://yieldtoolkit.com/401k-calculator/",
+      "lang": "en",
+      "ogTitle": "401(k) Calculator | YieldToolkit",
+      "ogDescription": "Project a 401(k) balance from salary contributions, employer match, current balance, and an assumed return.",
+      "ogUrl": "https://yieldtoolkit.com/401k-calculator/",
+      "ogImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "401(k) Calculator | YieldToolkit",
+      "twitterDescription": "Project a 401(k) balance from salary contributions, employer match, current balance, and an assumed return.",
+      "twitterImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "footer": "YieldToolkit\n\nClear, independent calculators for dividend income and long-term investing.\n\nUSD default\nBrowser-based\nDIVIDEND TOOLS\nSCHD Dividend Calculator\nDRIP Calculator\nMonthly Dividend Income Calculator\nPortfolio Dividend Yield Calculator\nSingle Stock Dividend Calculator\nDividend Nest Egg Calculator\nDividend Growth Calculator\nINVESTING & RETIREMENT\nCompound Interest Calculator\nFIRE Calculator\nSafe Withdrawal Rate Calculator\nDCA Calculator\nAverage Cost Calculator\n401(k) Calculator\nReal Return Calculator\nCapital Gains Calculator\nLEARN\nHow to Use Dividend Calculators\nSCHD Dividend Investing Basics\nFAQ\nCOMPANY\nHome\nAbout\nContact\nPrivacy Policy\nTerms & Disclaimer\n\nNot financial advice · Educational only · © 2026 YieldToolkit\n\nYour calculations stay on your device.",
+      "articleDisclaimer": "Educational only — not investment advice\nNot financial advice; consult a professional",
+      "schemaTypes": [
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/real-return-calculator/",
+      "title": "Real Return Calculator | YieldToolkit",
+      "description": "Adjust a nominal return for inflation with the Fisher equation and compare purchasing power over time.",
+      "canonical": "https://yieldtoolkit.com/real-return-calculator/",
+      "lang": "en",
+      "ogTitle": "Real Return Calculator | YieldToolkit",
+      "ogDescription": "Adjust a nominal return for inflation with the Fisher equation and compare purchasing power over time.",
+      "ogUrl": "https://yieldtoolkit.com/real-return-calculator/",
+      "ogImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "Real Return Calculator | YieldToolkit",
+      "twitterDescription": "Adjust a nominal return for inflation with the Fisher equation and compare purchasing power over time.",
+      "twitterImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "footer": "YieldToolkit\n\nClear, independent calculators for dividend income and long-term investing.\n\nUSD default\nBrowser-based\nDIVIDEND TOOLS\nSCHD Dividend Calculator\nDRIP Calculator\nMonthly Dividend Income Calculator\nPortfolio Dividend Yield Calculator\nSingle Stock Dividend Calculator\nDividend Nest Egg Calculator\nDividend Growth Calculator\nINVESTING & RETIREMENT\nCompound Interest Calculator\nFIRE Calculator\nSafe Withdrawal Rate Calculator\nDCA Calculator\nAverage Cost Calculator\n401(k) Calculator\nReal Return Calculator\nCapital Gains Calculator\nLEARN\nHow to Use Dividend Calculators\nSCHD Dividend Investing Basics\nFAQ\nCOMPANY\nHome\nAbout\nContact\nPrivacy Policy\nTerms & Disclaimer\n\nNot financial advice · Educational only · © 2026 YieldToolkit\n\nYour calculations stay on your device.",
+      "articleDisclaimer": "Educational only — not investment advice",
+      "schemaTypes": [
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/dividend-growth-calculator/",
+      "title": "Dividend Growth Calculator | YieldToolkit",
+      "description": "Illustrate future dividend per share, income, and cumulative payouts under a constant growth assumption.",
+      "canonical": "https://yieldtoolkit.com/dividend-growth-calculator/",
+      "lang": "en",
+      "ogTitle": "Dividend Growth Calculator | YieldToolkit",
+      "ogDescription": "Illustrate future dividend per share, income, and cumulative payouts under a constant growth assumption.",
+      "ogUrl": "https://yieldtoolkit.com/dividend-growth-calculator/",
+      "ogImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "Dividend Growth Calculator | YieldToolkit",
+      "twitterDescription": "Illustrate future dividend per share, income, and cumulative payouts under a constant growth assumption.",
+      "twitterImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "footer": "YieldToolkit\n\nClear, independent calculators for dividend income and long-term investing.\n\nUSD default\nBrowser-based\nDIVIDEND TOOLS\nSCHD Dividend Calculator\nDRIP Calculator\nMonthly Dividend Income Calculator\nPortfolio Dividend Yield Calculator\nSingle Stock Dividend Calculator\nDividend Nest Egg Calculator\nDividend Growth Calculator\nINVESTING & RETIREMENT\nCompound Interest Calculator\nFIRE Calculator\nSafe Withdrawal Rate Calculator\nDCA Calculator\nAverage Cost Calculator\n401(k) Calculator\nReal Return Calculator\nCapital Gains Calculator\nLEARN\nHow to Use Dividend Calculators\nSCHD Dividend Investing Basics\nFAQ\nCOMPANY\nHome\nAbout\nContact\nPrivacy Policy\nTerms & Disclaimer\n\nNot financial advice · Educational only · © 2026 YieldToolkit\n\nYour calculations stay on your device.",
+      "articleDisclaimer": "Educational only — not investment advice",
+      "schemaTypes": [
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/capital-gains-calculator/",
+      "title": "Capital Gains Calculator | YieldToolkit",
+      "description": "Estimate price-based gain or loss, total return, and annualized CAGR from a holding period.",
+      "canonical": "https://yieldtoolkit.com/capital-gains-calculator/",
+      "lang": "en",
+      "ogTitle": "Capital Gains Calculator | YieldToolkit",
+      "ogDescription": "Estimate price-based gain or loss, total return, and annualized CAGR from a holding period.",
+      "ogUrl": "https://yieldtoolkit.com/capital-gains-calculator/",
+      "ogImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "Capital Gains Calculator | YieldToolkit",
+      "twitterDescription": "Estimate price-based gain or loss, total return, and annualized CAGR from a holding period.",
+      "twitterImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "footer": "YieldToolkit\n\nClear, independent calculators for dividend income and long-term investing.\n\nUSD default\nBrowser-based\nDIVIDEND TOOLS\nSCHD Dividend Calculator\nDRIP Calculator\nMonthly Dividend Income Calculator\nPortfolio Dividend Yield Calculator\nSingle Stock Dividend Calculator\nDividend Nest Egg Calculator\nDividend Growth Calculator\nINVESTING & RETIREMENT\nCompound Interest Calculator\nFIRE Calculator\nSafe Withdrawal Rate Calculator\nDCA Calculator\nAverage Cost Calculator\n401(k) Calculator\nReal Return Calculator\nCapital Gains Calculator\nLEARN\nHow to Use Dividend Calculators\nSCHD Dividend Investing Basics\nFAQ\nCOMPANY\nHome\nAbout\nContact\nPrivacy Policy\nTerms & Disclaimer\n\nNot financial advice · Educational only · © 2026 YieldToolkit\n\nYour calculations stay on your device.",
+      "articleDisclaimer": "Educational only — not investment advice",
+      "schemaTypes": [
+        "FAQPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/about/",
+      "title": "About YieldToolkit",
+      "description": "Independent investing calculators with transparent assumptions. Learn how formulas are documented, tested, and reviewed.",
+      "canonical": "https://yieldtoolkit.com/about/",
+      "lang": "en",
+      "ogTitle": "About YieldToolkit",
+      "ogDescription": "Independent investing calculators with transparent assumptions. Learn how formulas are documented, tested, and reviewed.",
+      "ogUrl": "https://yieldtoolkit.com/about/",
+      "ogImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "About YieldToolkit",
+      "twitterDescription": "Independent investing calculators with transparent assumptions. Learn how formulas are documented, tested, and reviewed.",
+      "twitterImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "footer": "YieldToolkit\n\nClear, independent calculators for dividend income and long-term investing.\n\nUSD default\nBrowser-based\nDIVIDEND TOOLS\nSCHD Dividend Calculator\nDRIP Calculator\nMonthly Dividend Income Calculator\nPortfolio Dividend Yield Calculator\nSingle Stock Dividend Calculator\nDividend Nest Egg Calculator\nDividend Growth Calculator\nINVESTING & RETIREMENT\nCompound Interest Calculator\nFIRE Calculator\nSafe Withdrawal Rate Calculator\nDCA Calculator\nAverage Cost Calculator\n401(k) Calculator\nReal Return Calculator\nCapital Gains Calculator\nLEARN\nHow to Use Dividend Calculators\nSCHD Dividend Investing Basics\nFAQ\nCOMPANY\nHome\nAbout\nContact\nPrivacy Policy\nTerms & Disclaimer\n\nNot financial advice · Educational only · © 2026 YieldToolkit\n\nYour calculations stay on your device.",
+      "articleDisclaimer": "",
+      "schemaTypes": [
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/contact/",
+      "title": "Contact YieldToolkit",
+      "description": "Contact YieldToolkit about calculator bugs, formula corrections, accessibility, or editorial questions.",
+      "canonical": "https://yieldtoolkit.com/contact/",
+      "lang": "en",
+      "ogTitle": "Contact YieldToolkit",
+      "ogDescription": "Contact YieldToolkit about calculator bugs, formula corrections, accessibility, or editorial questions.",
+      "ogUrl": "https://yieldtoolkit.com/contact/",
+      "ogImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "Contact YieldToolkit",
+      "twitterDescription": "Contact YieldToolkit about calculator bugs, formula corrections, accessibility, or editorial questions.",
+      "twitterImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "footer": "YieldToolkit\n\nClear, independent calculators for dividend income and long-term investing.\n\nUSD default\nBrowser-based\nDIVIDEND TOOLS\nSCHD Dividend Calculator\nDRIP Calculator\nMonthly Dividend Income Calculator\nPortfolio Dividend Yield Calculator\nSingle Stock Dividend Calculator\nDividend Nest Egg Calculator\nDividend Growth Calculator\nINVESTING & RETIREMENT\nCompound Interest Calculator\nFIRE Calculator\nSafe Withdrawal Rate Calculator\nDCA Calculator\nAverage Cost Calculator\n401(k) Calculator\nReal Return Calculator\nCapital Gains Calculator\nLEARN\nHow to Use Dividend Calculators\nSCHD Dividend Investing Basics\nFAQ\nCOMPANY\nHome\nAbout\nContact\nPrivacy Policy\nTerms & Disclaimer\n\nNot financial advice · Educational only · © 2026 YieldToolkit\n\nYour calculations stay on your device.",
+      "articleDisclaimer": "",
+      "schemaTypes": [
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/privacy-policy/",
+      "title": "Privacy Policy | YieldToolkit",
+      "description": "Learn what YieldToolkit stores today, how browser calculations and theme preference work, and what changes before ads or analytics.",
+      "canonical": "https://yieldtoolkit.com/privacy-policy/",
+      "lang": "en",
+      "ogTitle": "Privacy Policy | YieldToolkit",
+      "ogDescription": "Learn what YieldToolkit stores today, how browser calculations and theme preference work, and what changes before ads or analytics.",
+      "ogUrl": "https://yieldtoolkit.com/privacy-policy/",
+      "ogImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "Privacy Policy | YieldToolkit",
+      "twitterDescription": "Learn what YieldToolkit stores today, how browser calculations and theme preference work, and what changes before ads or analytics.",
+      "twitterImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "footer": "YieldToolkit\n\nClear, independent calculators for dividend income and long-term investing.\n\nUSD default\nBrowser-based\nDIVIDEND TOOLS\nSCHD Dividend Calculator\nDRIP Calculator\nMonthly Dividend Income Calculator\nPortfolio Dividend Yield Calculator\nSingle Stock Dividend Calculator\nDividend Nest Egg Calculator\nDividend Growth Calculator\nINVESTING & RETIREMENT\nCompound Interest Calculator\nFIRE Calculator\nSafe Withdrawal Rate Calculator\nDCA Calculator\nAverage Cost Calculator\n401(k) Calculator\nReal Return Calculator\nCapital Gains Calculator\nLEARN\nHow to Use Dividend Calculators\nSCHD Dividend Investing Basics\nFAQ\nCOMPANY\nHome\nAbout\nContact\nPrivacy Policy\nTerms & Disclaimer\n\nNot financial advice · Educational only · © 2026 YieldToolkit\n\nYour calculations stay on your device.",
+      "articleDisclaimer": "",
+      "schemaTypes": [
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/terms-disclaimer/",
+      "title": "Terms and Disclaimer | YieldToolkit",
+      "description": "Review the educational-use terms and financial, investment, tax, and liability disclaimers for YieldToolkit.",
+      "canonical": "https://yieldtoolkit.com/terms-disclaimer/",
+      "lang": "en",
+      "ogTitle": "Terms and Disclaimer | YieldToolkit",
+      "ogDescription": "Review the educational-use terms and financial, investment, tax, and liability disclaimers for YieldToolkit.",
+      "ogUrl": "https://yieldtoolkit.com/terms-disclaimer/",
+      "ogImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "Terms and Disclaimer | YieldToolkit",
+      "twitterDescription": "Review the educational-use terms and financial, investment, tax, and liability disclaimers for YieldToolkit.",
+      "twitterImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "footer": "YieldToolkit\n\nClear, independent calculators for dividend income and long-term investing.\n\nUSD default\nBrowser-based\nDIVIDEND TOOLS\nSCHD Dividend Calculator\nDRIP Calculator\nMonthly Dividend Income Calculator\nPortfolio Dividend Yield Calculator\nSingle Stock Dividend Calculator\nDividend Nest Egg Calculator\nDividend Growth Calculator\nINVESTING & RETIREMENT\nCompound Interest Calculator\nFIRE Calculator\nSafe Withdrawal Rate Calculator\nDCA Calculator\nAverage Cost Calculator\n401(k) Calculator\nReal Return Calculator\nCapital Gains Calculator\nLEARN\nHow to Use Dividend Calculators\nSCHD Dividend Investing Basics\nFAQ\nCOMPANY\nHome\nAbout\nContact\nPrivacy Policy\nTerms & Disclaimer\n\nNot financial advice · Educational only · © 2026 YieldToolkit\n\nYour calculations stay on your device.",
+      "articleDisclaimer": "",
+      "schemaTypes": [
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/faq/",
+      "title": "YieldToolkit FAQ",
+      "description": "Answers about free browser-based calculators, formulas, privacy, mobile support, assumptions, and reporting a correction.",
+      "canonical": "https://yieldtoolkit.com/faq/",
+      "lang": "en",
+      "ogTitle": "YieldToolkit FAQ",
+      "ogDescription": "Answers about free browser-based calculators, formulas, privacy, mobile support, assumptions, and reporting a correction.",
+      "ogUrl": "https://yieldtoolkit.com/faq/",
+      "ogImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "YieldToolkit FAQ",
+      "twitterDescription": "Answers about free browser-based calculators, formulas, privacy, mobile support, assumptions, and reporting a correction.",
+      "twitterImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "footer": "YieldToolkit\n\nClear, independent calculators for dividend income and long-term investing.\n\nUSD default\nBrowser-based\nDIVIDEND TOOLS\nSCHD Dividend Calculator\nDRIP Calculator\nMonthly Dividend Income Calculator\nPortfolio Dividend Yield Calculator\nSingle Stock Dividend Calculator\nDividend Nest Egg Calculator\nDividend Growth Calculator\nINVESTING & RETIREMENT\nCompound Interest Calculator\nFIRE Calculator\nSafe Withdrawal Rate Calculator\nDCA Calculator\nAverage Cost Calculator\n401(k) Calculator\nReal Return Calculator\nCapital Gains Calculator\nLEARN\nHow to Use Dividend Calculators\nSCHD Dividend Investing Basics\nFAQ\nCOMPANY\nHome\nAbout\nContact\nPrivacy Policy\nTerms & Disclaimer\n\nNot financial advice · Educational only · © 2026 YieldToolkit\n\nYour calculations stay on your device.",
+      "articleDisclaimer": "",
+      "schemaTypes": [
+        "FAQPage"
+      ]
+    },
+    {
+      "route": "/guides/dividend-calculators-how-to/",
+      "title": "How to Use Dividend Calculators | YieldToolkit",
+      "description": "A practical guide to calculator inputs, dividend yield, income, reinvestment, worked examples, and investment risks.",
+      "canonical": "https://yieldtoolkit.com/guides/dividend-calculators-how-to/",
+      "lang": "en",
+      "ogTitle": "How to Use Dividend Calculators | YieldToolkit",
+      "ogDescription": "A practical guide to calculator inputs, dividend yield, income, reinvestment, worked examples, and investment risks.",
+      "ogUrl": "https://yieldtoolkit.com/guides/dividend-calculators-how-to/",
+      "ogImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "How to Use Dividend Calculators | YieldToolkit",
+      "twitterDescription": "A practical guide to calculator inputs, dividend yield, income, reinvestment, worked examples, and investment risks.",
+      "twitterImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "footer": "YieldToolkit\n\nClear, independent calculators for dividend income and long-term investing.\n\nUSD default\nBrowser-based\nDIVIDEND TOOLS\nSCHD Dividend Calculator\nDRIP Calculator\nMonthly Dividend Income Calculator\nPortfolio Dividend Yield Calculator\nSingle Stock Dividend Calculator\nDividend Nest Egg Calculator\nDividend Growth Calculator\nINVESTING & RETIREMENT\nCompound Interest Calculator\nFIRE Calculator\nSafe Withdrawal Rate Calculator\nDCA Calculator\nAverage Cost Calculator\n401(k) Calculator\nReal Return Calculator\nCapital Gains Calculator\nLEARN\nHow to Use Dividend Calculators\nSCHD Dividend Investing Basics\nFAQ\nCOMPANY\nHome\nAbout\nContact\nPrivacy Policy\nTerms & Disclaimer\n\nNot financial advice · Educational only · © 2026 YieldToolkit\n\nYour calculations stay on your device.",
+      "articleDisclaimer": "",
+      "schemaTypes": [
+        "Article",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/guides/schd-dividend-investing-basics/",
+      "title": "SCHD Dividend Investing Basics | YieldToolkit",
+      "description": "An educational guide to SCHD, dividend ETFs, distributions, reinvestment scenarios, and the risks of investing.",
+      "canonical": "https://yieldtoolkit.com/guides/schd-dividend-investing-basics/",
+      "lang": "en",
+      "ogTitle": "SCHD Dividend Investing Basics | YieldToolkit",
+      "ogDescription": "An educational guide to SCHD, dividend ETFs, distributions, reinvestment scenarios, and the risks of investing.",
+      "ogUrl": "https://yieldtoolkit.com/guides/schd-dividend-investing-basics/",
+      "ogImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "SCHD Dividend Investing Basics | YieldToolkit",
+      "twitterDescription": "An educational guide to SCHD, dividend ETFs, distributions, reinvestment scenarios, and the risks of investing.",
+      "twitterImage": "https://yieldtoolkit.com/og-yieldtoolkit.png",
+      "footer": "YieldToolkit\n\nClear, independent calculators for dividend income and long-term investing.\n\nUSD default\nBrowser-based\nDIVIDEND TOOLS\nSCHD Dividend Calculator\nDRIP Calculator\nMonthly Dividend Income Calculator\nPortfolio Dividend Yield Calculator\nSingle Stock Dividend Calculator\nDividend Nest Egg Calculator\nDividend Growth Calculator\nINVESTING & RETIREMENT\nCompound Interest Calculator\nFIRE Calculator\nSafe Withdrawal Rate Calculator\nDCA Calculator\nAverage Cost Calculator\n401(k) Calculator\nReal Return Calculator\nCapital Gains Calculator\nLEARN\nHow to Use Dividend Calculators\nSCHD Dividend Investing Basics\nFAQ\nCOMPANY\nHome\nAbout\nContact\nPrivacy Policy\nTerms & Disclaimer\n\nNot financial advice · Educational only · © 2026 YieldToolkit\n\nYour calculations stay on your device.",
+      "articleDisclaimer": "",
+      "schemaTypes": [
+        "Article",
+        "BreadcrumbList"
+      ]
+    }
+  ],
+  "errors": []
+}

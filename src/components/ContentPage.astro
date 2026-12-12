@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from './AdSlot.astro';
+import { breadcrumbSchema } from '../data/structured-data';
+import '../styles/content-pages.css';
+
+interface Props {
+  seoTitle: string;
+  description: string;
+  eyebrow: string;
+  heading: string;
+  intro: string;
+  pathname: string;
+  byline?: string;
+  lastUpdated?: string;
+  showAdSlots?: boolean;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>[];
+}
+const { seoTitle, description, eyebrow, heading, intro, pathname, byline, lastUpdated, showAdSlots = false, ogType = 'website', jsonLd = [breadcrumbSchema(heading, pathname)] } = Astro.props;
+---
+<BaseLayout title={seoTitle} titleIsComplete={true} description={description} pathname={pathname} jsonLd={jsonLd} ogType={ogType}>
+  <div class="content-page">
+    <header class="content-page__hero">
+      <div class="container content-page__hero-inner">
+        <p class="content-page__eyebrow">{eyebrow}</p>
+        <h1 class="content-page__title">{heading}</h1>
+        <p class="content-page__intro">{intro}</p>
+        {(byline || lastUpdated) && <div class="content-page__meta">{byline && <span>{byline}</span>}{lastUpdated && <span>Last updated: {lastUpdated}</span>}</div>}
+      </div>
+  </header>
+  <article class="container content-page__body" data-content-article>
+    <slot />
+  </article>
+  {showAdSlots && <div class="container"><AdSlot slotName="content-end" minHeight={90} /></div>}
+  </div>
+</BaseLayout>

@@ -1,0 +1,162 @@
+{
+  "generatedAt": "2026-12-12T06:34:47.356Z",
+  "baseURL": "http://127.0.0.1:4321",
+  "routes": [
+    {
+      "route": "/",
+      "status": 200,
+      "title": "YieldToolkit \u2014 Free Dividend & Investing Calculators",
+      "h1": "Dividend planning, down to the dollar.",
+      "calculatorHydrated": null
+    },
+    {
+      "route": "/schd-dividend-calculator/",
+      "status": 200,
+      "title": "SCHD Dividend Calculator \u2014 Free DRIP Tool | YieldToolkit",
+      "h1": "SCHD Dividend Calculator",
+      "calculatorHydrated": true
+    },
+    {
+      "route": "/drip-calculator/",
+      "status": 200,
+      "title": "DRIP Calculator \u2014 Dividend Reinvestment Growth | YieldToolkit",
+      "h1": "DRIP Calculator",
+      "calculatorHydrated": true
+    },
+    {
+      "route": "/monthly-dividend-income-calculator/",
+      "status": 200,
+      "title": "Monthly Dividend Income Calculator \u2014 Find Your Number | YieldToolkit",
+      "h1": "Monthly Dividend Income Calculator",
+      "calculatorHydrated": true
+    },
+    {
+      "route": "/portfolio-dividend-yield-calculator/",
+      "status": 200,
+      "title": "Portfolio Dividend Yield Calculator (Free Online) | YieldToolkit",
+      "h1": "Portfolio Dividend Yield Calculator",
+      "calculatorHydrated": true
+    },
+    {
+      "route": "/single-stock-dividend-calculator/",
+      "status": 200,
+      "title": "Single Stock Dividend Calculator \u2014 Yield & Income | YieldToolkit",
+      "h1": "Single Stock Dividend Calculator",
+      "calculatorHydrated": true
+    },
+    {
+      "route": "/compound-interest-calculator/",
+      "status": 200,
+      "title": "Compound Interest Calculator \u2014 Free Online with Chart | YieldToolkit",
+      "h1": "Compound Interest Calculator",
+      "calculatorHydrated": true
+    },
+    {
+      "route": "/fire-calculator/",
+      "status": 200,
+      "title": "FIRE Calculator \u2014 When Can You Retire? | YieldToolkit",
+      "h1": "FIRE Calculator",
+      "calculatorHydrated": true
+    },
+    {
+      "route": "/safe-withdrawal-rate-calculator/",
+      "status": 200,
+      "title": "Safe Withdrawal Rate Calculator (4% Rule) | YieldToolkit",
+      "h1": "Safe Withdrawal Rate Calculator",
+      "calculatorHydrated": true
+    },
+    {
+      "route": "/dca-calculator/",
+      "status": 200,
+      "title": "DCA Calculator \u2014 Dollar Cost Averaging Returns | YieldToolkit",
+      "h1": "DCA Calculator",
+      "calculatorHydrated": true
+    },
+    {
+      "route": "/average-cost-calculator/",
+      "status": 200,
+      "title": "Average Cost Calculator \u2014 Cost Basis Per Share | YieldToolkit",
+      "h1": "Average Cost Calculator",
+      "calculatorHydrated": true
+    }
+  ],
+  "mobileWidth": 320,
+  "routeCount": 11,
+  "allLiveRoutes200": true,
+  "allMobilePagesNoOverflow": true,
+  "sitemapUrlCount": 11,
+  "deferredTools": [
+    {
+      "title": "Dividend Nest Egg Calculator",
+      "route": "/dividend-nest-egg-calculator/",
+      "httpStatus": 404,
+      "liveFlag": false
+    },
+    {
+      "title": "401(k) Calculator",
+      "route": "/401k-calculator/",
+      "httpStatus": 404,
+      "liveFlag": false
+    },
+    {
+      "title": "Real Return Calculator",
+      "route": "/real-return-calculator/",
+      "httpStatus": 404,
+      "liveFlag": false
+    },
+    {
+      "title": "Dividend Growth Calculator",
+      "route": "/dividend-growth-calculator/",
+      "httpStatus": 404,
+      "liveFlag": false
+    },
+    {
+      "title": "Capital Gains Calculator",
+      "route": "/capital-gains-calculator/",
+      "httpStatus": 404,
+      "liveFlag": false
+    }
+  ],
+  "externalRequests": [],
+  "consoleProblems": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "plannedContentRoutes404": [
+    {
+      "title": "About",
+      "route": "/about/",
+      "httpStatus": 404
+    },
+    {
+      "title": "Contact",
+      "route": "/contact/",
+      "httpStatus": 404
+    },
+    {
+      "title": "Privacy Policy",
+      "route": "/privacy-policy/",
+      "httpStatus": 404
+    },
+    {
+      "title": "Terms & Disclaimer",
+      "route": "/terms-disclaimer/",
+      "httpStatus": 404
+    },
+    {
+      "title": "FAQ",
+      "route": "/faq/",
+      "httpStatus": 404
+    },
+    {
+      "title": "How to Use Dividend Calculators",
+      "route": "/guides/dividend-calculators-how-to/",
+      "httpStatus": 404
+    },
+    {
+      "title": "SCHD Dividend Investing Basics",
+      "route": "/guides/schd-dividend-investing-basics/",
+      "httpStatus": 404
+    }
+  ],
+  "allLinksValidOrIntentionallyDeferred": true
+}

@@ -1,0 +1,272 @@
+{
+  "liveRouteCount": 6,
+  "liveRoutes": [
+    "/",
+    "/schd-dividend-calculator/",
+    "/drip-calculator/",
+    "/monthly-dividend-income-calculator/",
+    "/portfolio-dividend-yield-calculator/",
+    "/single-stock-dividend-calculator/"
+  ],
+  "distHtml": [
+    "drip-calculator/index.html",
+    "index.html",
+    "monthly-dividend-income-calculator/index.html",
+    "portfolio-dividend-yield-calculator/index.html",
+    "schd-dividend-calculator/index.html",
+    "single-stock-dividend-calculator/index.html"
+  ],
+  "liveInternalTargetsChecked": 13,
+  "liveTargets": [
+    {
+      "target": "/",
+      "status": 200,
+      "anchorFound": null
+    },
+    {
+      "target": "/#featured-tools",
+      "status": 200,
+      "anchorFound": true
+    },
+    {
+      "target": "/#main-content",
+      "status": 200,
+      "anchorFound": true
+    },
+    {
+      "target": "/drip-calculator/",
+      "status": 200,
+      "anchorFound": null
+    },
+    {
+      "target": "/drip-calculator/#main-content",
+      "status": 200,
+      "anchorFound": true
+    },
+    {
+      "target": "/monthly-dividend-income-calculator/",
+      "status": 200,
+      "anchorFound": null
+    },
+    {
+      "target": "/monthly-dividend-income-calculator/#main-content",
+      "status": 200,
+      "anchorFound": true
+    },
+    {
+      "target": "/portfolio-dividend-yield-calculator/",
+      "status": 200,
+      "anchorFound": null
+    },
+    {
+      "target": "/portfolio-dividend-yield-calculator/#main-content",
+      "status": 200,
+      "anchorFound": true
+    },
+    {
+      "target": "/schd-dividend-calculator/",
+      "status": 200,
+      "anchorFound": null
+    },
+    {
+      "target": "/schd-dividend-calculator/#main-content",
+      "status": 200,
+      "anchorFound": true
+    },
+    {
+      "target": "/single-stock-dividend-calculator/",
+      "status": 200,
+      "anchorFound": null
+    },
+    {
+      "target": "/single-stock-dividend-calculator/#main-content",
+      "status": 200,
+      "anchorFound": true
+    }
+  ],
+  "deferredDirectoryContract": "Step 1 intentionally lists all planned tools/pages; deferred destinations remain 404 until their assigned prompts.",
+  "deferredDirectoryTargetsChecked": 17,
+  "deferredDirectoryTargets": [
+    {
+      "target": "/401k-calculator/",
+      "status": 404
+    },
+    {
+      "target": "/about/",
+      "status": 404
+    },
+    {
+      "target": "/average-cost-calculator/",
+      "status": 404
+    },
+    {
+      "target": "/capital-gains-calculator/",
+      "status": 404
+    },
+    {
+      "target": "/compound-interest-calculator/",
+      "status": 404
+    },
+    {
+      "target": "/contact/",
+      "status": 404
+    },
+    {
+      "target": "/dca-calculator/",
+      "status": 404
+    },
+    {
+      "target": "/dividend-growth-calculator/",
+      "status": 404
+    },
+    {
+      "target": "/dividend-nest-egg-calculator/",
+      "status": 404
+    },
+    {
+      "target": "/faq/",
+      "status": 404
+    },
+    {
+      "target": "/fire-calculator/",
+      "status": 404
+    },
+    {
+      "target": "/guides/dividend-calculators-how-to/",
+      "status": 404
+    },
+    {
+      "target": "/guides/schd-dividend-investing-basics/",
+      "status": 404
+    },
+    {
+      "target": "/privacy-policy/",
+      "status": 404
+    },
+    {
+      "target": "/real-return-calculator/",
+      "status": 404
+    },
+    {
+      "target": "/safe-withdrawal-rate-calculator/",
+      "status": 404
+    },
+    {
+      "target": "/terms-disclaimer/",
+      "status": 404
+    }
+  ],
+  "clusterLinks": {
+    "/schd-dividend-calculator/": [
+      "/drip-calculator/"
+    ],
+    "/drip-calculator/": [
+      "/schd-dividend-calculator/"
+    ],
+    "/monthly-dividend-income-calculator/": [
+      "/portfolio-dividend-yield-calculator/",
+      "/single-stock-dividend-calculator/"
+    ],
+    "/portfolio-dividend-yield-calculator/": [
+      "/monthly-dividend-income-calculator/",
+      "/single-stock-dividend-calculator/"
+    ],
+    "/single-stock-dividend-calculator/": [
+      "/monthly-dividend-income-calculator/",
+      "/portfolio-dividend-yield-calculator/"
+    ]
+  },
+  "incomingLiveToolLinks": {
+    "/schd-dividend-calculator/": 18,
+    "/drip-calculator/": 18,
+    "/monthly-dividend-income-calculator/": 19,
+    "/portfolio-dividend-yield-calculator/": 19,
+    "/single-stock-dividend-calculator/": 18
+  },
+  "deferredCount": 10,
+  "deferredStatuses": [
+    {
+      "tool": "Compound Interest Calculator",
+      "href": "/compound-interest-calculator/",
+      "liveFlag": false,
+      "status": 404,
+      "sourceDirectoryExists": false,
+      "distDirectoryExists": false
+    },
+    {
+      "tool": "FIRE Calculator",
+      "href": "/fire-calculator/",
+      "liveFlag": false,
+      "status": 404,
+      "sourceDirectoryExists": false,
+      "distDirectoryExists": false
+    },
+    {
+      "tool": "Safe Withdrawal Rate Calculator",
+      "href": "/safe-withdrawal-rate-calculator/",
+      "liveFlag": false,
+      "status": 404,
+      "sourceDirectoryExists": false,
+      "distDirectoryExists": false
+    },
+    {
+      "tool": "DCA Calculator",
+      "href": "/dca-calculator/",
+      "liveFlag": false,
+      "status": 404,
+      "sourceDirectoryExists": false,
+      "distDirectoryExists": false
+    },
+    {
+      "tool": "Average Cost Calculator",
+      "href": "/average-cost-calculator/",
+      "liveFlag": false,
+      "status": 404,
+      "sourceDirectoryExists": false,
+      "distDirectoryExists": false
+    },
+    {
+      "tool": "Dividend Nest Egg Calculator",
+      "href": "/dividend-nest-egg-calculator/",
+      "liveFlag": false,
+      "status": 404,
+      "sourceDirectoryExists": false,
+      "distDirectoryExists": false
+    },
+    {
+      "tool": "401(k) Calculator",
+      "href": "/401k-calculator/",
+      "liveFlag": false,
+      "status": 404,
+      "sourceDirectoryExists": false,
+      "distDirectoryExists": false
+    },
+    {
+      "tool": "Real Return Calculator",
+      "href": "/real-return-calculator/",
+      "liveFlag": false,
+      "status": 404,
+      "sourceDirectoryExists": false,
+      "distDirectoryExists": false
+    },
+    {
+      "tool": "Dividend Growth Calculator",
+      "href": "/dividend-growth-calculator/",
+      "liveFlag": false,
+      "status": 404,
+      "sourceDirectoryExists": false,
+      "distDirectoryExists": false
+    },
+    {
+      "tool": "Capital Gains Calculator",
+      "href": "/capital-gains-calculator/",
+      "liveFlag": false,
+      "status": 404,
+      "sourceDirectoryExists": false,
+      "distDirectoryExists": false
+    }
+  ],
+  "jsonLdCount": 0,
+  "externalRequests": [],
+  "consoleProblems": []
+}

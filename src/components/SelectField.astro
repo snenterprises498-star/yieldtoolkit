@@ -1,0 +1,99 @@
+---
+import Icon from './Icon.astro';
+
+export interface SelectOption {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  value: string;
+  options: SelectOption[];
+  helper?: string;
+}
+
+const { id, name, label, value, options, helper } = Astro.props;
+const hintId = `${id}-hint`;
+---
+
+<div class="select-field">
+  <label class="select-field__label" for={id}>{label}</label>
+  {helper && <p class="select-field__hint" id={hintId}>{helper}</p>}
+  <div class="select-field__control">
+    <select
+      class="select-field__input"
+      id={id}
+      name={name}
+      data-field={name}
+      aria-describedby={helper ? hintId : undefined}
+    >
+      {options.map((option) => <option value={option.value} selected={option.value === value}>{option.label}</option>)}
+    </select>
+    <Icon name="chevron-down" size={18} />
+  </div>
+</div>
+
+<style>
+  .select-field {
+    min-width: 0;
+  }
+
+  .select-field__label {
+    display: block;
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    font-weight: 650;
+    line-height: 1.4;
+  }
+
+  .select-field__hint {
+    margin-top: var(--space-1);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    line-height: 1.5;
+  }
+
+  .select-field__control {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 52px;
+    align-items: center;
+    margin-top: var(--space-2);
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    transition: border-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .select-field__control:focus-within {
+    border-color: var(--color-accent);
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .select-field__input {
+    width: 100%;
+    min-width: 0;
+    height: 50px;
+    padding: 0 var(--space-8) 0 var(--space-3);
+    border: 0;
+    outline: 0;
+    appearance: none;
+    background: transparent;
+    color: var(--color-text);
+    font-size: var(--text-base);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .select-field__control > svg {
+    position: absolute;
+    right: var(--space-3);
+    color: var(--color-text-muted);
+    pointer-events: none;
+  }
+</style>

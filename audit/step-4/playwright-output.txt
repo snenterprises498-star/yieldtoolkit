@@ -1,0 +1,40 @@
+
+> yieldtoolkit@0.1.0 test:e2e
+> playwright test --trace off
+
+
+Running 29 tests using 1 worker
+
+  ✓   1 tests/foundation.spec.ts:71:1 › site map integrity: 15 dropdown tools, 23 unique footer destinations, required home sections (954ms)
+  ✓   2 tests/foundation.spec.ts:114:1 › theme follows system on first visit, follows OS changes until manual choice, and persists overrides (904ms)
+  ✓   3 tests/foundation.spec.ts:155:1 › zero external runtime requests, self-hosted fonts load, and no browser errors (1.7s)
+  ✓   4 tests/foundation.spec.ts:218:1 › 320 / 768 / 1440 / 1920 layouts have no horizontal overflow, header overlap, or undersized targets (5.3s)
+  ✓   5 tests/foundation.spec.ts:277:1 › axe WCAG A/AA scans pass for full pages and open menus in both themes (6.9s)
+  ✓   6 tests/foundation.spec.ts:333:1 › step discipline: only the homepage and Tools 1–10 routes exist; Tools 11–15 stay deferred (291ms)
+  ✓   7 tests/schd.spec.ts:90:1 › SCHD recalculates after a 150ms debounce, models standard quarterly DRIP, and toggles modes (1.1s)
+  ✓   8 tests/schd.spec.ts:150:1 › validation retains the last valid projection, huge values stay finite, and Reset restores everything (821ms)
+  ✓   9 tests/schd.spec.ts:195:1 › Copy writes a complete plain-English result; SEO, 400–800 words, worked example, and FAQ are present (486ms)
+  ✓  10 tests/schd.spec.ts:238:1 › Copy falls back safely when the async Clipboard API is unavailable (318ms)
+  ✓  11 tests/schd.spec.ts:251:1 › 320 / 768 / 1440 layouts and light/dark charts have no page overflow, small targets, or unreadable curves (5.1s)
+  ✓  12 tests/schd.spec.ts:301:1 › axe WCAG A/AA scans pass with all SCHD content expanded and in validation state (9.5s)
+  ✓  13 tests/tools-2-5.spec.ts:60:1 › Tool 2 DRIP: 150ms recalc, locked quarterly convention, investment mode, Reset and Copy (2.3s)
+  ✓  14 tests/tools-2-5.spec.ts:109:1 › Tool 3 Monthly Income: both modes, exact yield guard, Reset and Copy (1.3s)
+  ✓  15 tests/tools-2-5.spec.ts:152:1 › Tool 4 Portfolio Yield: benchmark verdicts, optional fields, guards, Reset and Copy (1.3s)
+  ✓  16 tests/tools-2-5.spec.ts:200:1 › Tool 5 Single Stock: derived quarterly DPS, confirmed $40 per $1,000, guard, Reset and Copy (1.0s)
+  ✓  17 tests/tools-2-5.spec.ts:242:1 › all four tools use the shared selection-based Copy fallback and remove its temporary textarea (772ms)
+  ✓  18 tests/tools-2-5.spec.ts:267:1 › content, cluster cross-links, homepage reachability, and eleven-route sitemap leave no orphan tools (1.3s)
+  ✓  19 tests/tools-2-5.spec.ts:317:1 › all four tools: 320 / 768 / 1440 in light and dark have clean layouts and presentation captures (3.0m)
+  ✓  20 tests/tools-2-5.spec.ts:376:1 › axe WCAG A/AA passes all four tools in both themes, expanded content, and validation states (4.5m)
+  ✓  21 tests/tools-6-10.spec.ts:117:1 › Tool 6 Compound Interest: exact anchors, frequency conversion, zero edges, guards, Reset and Copy (4.9s)
+  ✓  22 tests/tools-6-10.spec.ts:178:1 › Tool 7 FIRE: exact target/progress/crossing, funded and unreachable edges, guards, Reset and Copy (5.1s)
+  ✓  23 tests/tools-6-10.spec.ts:239:1 › Tool 8 Safe Withdrawal: 30-row schedule, final balance, depletion, guards, Reset and Copy (4.9s)
+  ✓  24 tests/tools-6-10.spec.ts:297:1 › Tool 9 DCA: ordinary-annuity anchors, all frequencies, zero edges, guards, Reset and Copy (5.9s)
+  ✓  25 tests/tools-6-10.spec.ts:364:1 › Tool 10 Average Cost: dynamic lots, exact basis/gain, non-contiguous keys, guards, Reset and Copy (11.6s)
+  ✓  26 tests/tools-6-10.spec.ts:450:1 › all five tools use the shared selection-based Copy fallback and remove its temporary textarea (31.5s)
+  ✓  27 tests/tools-6-10.spec.ts:476:1 › SSR content, formula examples, reciprocal clusters, eleven-route sitemap, and deferred Tool 11–15 scope (20.4s)
+  ✓  28 tests/tools-6-10.spec.ts:571:1 › all five tools: 320 / 768 / 1440 in light and dark have clean layouts and 30 responsive captures (49.6s)
+  ✓  29 tests/tools-6-10.spec.ts:642:1 › axe WCAG A/AA passes all five tools in both themes, expanded tables/FAQs, and validation states (29.2s)
+
+  Slow test file: tests/tools-2-5.spec.ts (7.6m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  29 passed (10.9m)

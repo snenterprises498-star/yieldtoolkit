@@ -1,0 +1,52 @@
+=== CARRY-OVER: npm run test ===
+
+> yieldtoolkit@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/user[39m
+
+ [32m✓[39m src/lib/calculators/schd.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m src/lib/chart.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m src/lib/calculators/monthly-income.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/lib/calculators/drip.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/lib/calculators/portfolio-yield.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/lib/calculators/single-stock.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m34 passed[39m[22m[90m (34)[39m
+[2m   Start at [22m 05:25:39
+[2m   Duration [22m 4.83s[2m (transform 85%, import 9%, tests 4%, worker 3%)[22m
+
+[2m    Isolate [22m [33m6 workers spawned[39m[2m · ~420ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~2.10s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+=== CARRY-OVER: npm run build ===
+
+> yieldtoolkit@0.1.0 build
+> ASTRO_TELEMETRY_DISABLED=1 astro build
+
+05:25:49 [types] Generated 102ms
+05:25:49 [build] output: "static"
+05:25:49 [build] mode: "static"
+05:25:49 [build] directory: /home/user/dist/
+05:25:49 [build] Collecting build info...
+05:25:49 [build] ✓ Completed in 166ms.
+05:25:49 [build] Building static entrypoints...
+05:25:54 [vite] ✓ built in 4.86s
+05:25:54 [vite] ✓ built in 162ms
+05:25:55 [build] Rearranging server assets...
+
+ generating static routes 
+05:25:55   ├─ /drip-calculator/index.html (+48ms) 
+05:25:55   ├─ /monthly-dividend-income-calculator/index.html (+14ms) 
+05:25:55   ├─ /portfolio-dividend-yield-calculator/index.html (+18ms) 
+05:25:55   ├─ /schd-dividend-calculator/index.html (+17ms) 
+05:25:55   ├─ /single-stock-dividend-calculator/index.html (+23ms) 
+05:25:55   ├─ /index.html (+13ms) 
+05:25:55 ✓ Completed in 183ms.
+
+05:25:55 [build] ✓ Completed in 6.21s.
+05:25:55 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+05:25:55 [build] 6 page(s) built in 6.45s
+05:25:55 [build] Complete!

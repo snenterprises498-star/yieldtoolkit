@@ -1,0 +1,172 @@
+{
+  "interaction": {
+    "debounceImmediateSnapshot": {
+      "primary": "$7,270.98",
+      "busy": "true"
+    },
+    "updateWaitMs": 188,
+    "doubledSharesPrimary": "$14,541.95",
+    "fixedPriceQuarterlyDrip": {
+      "endingShares": "104.0604",
+      "value": "$2,601.51",
+      "dividends": "$101.51"
+    },
+    "dripOffPrimary": "$2,500.00"
+  },
+  "network": {
+    "externalRequests": [],
+    "consoleProblems": [],
+    "failedRequests": []
+  },
+  "validationAndReset": {
+    "negativeMessage": "Enter a number greater than 0.",
+    "emptyMessage": "Enter the number of SCHD shares.",
+    "retainedPrimaryOnInvalid": "$7,270.98",
+    "billionShareAnnualIncome": "$1,120,000,000.00",
+    "billionSharePrimary": "$72,709,766,570.30",
+    "resetRestoredAllDefaults": true,
+    "resetFocusedFirstInput": true
+  },
+  "copyAndContent": {
+    "clipboardVerified": true,
+    "clipboardCharacters": 659,
+    "articleWords": 556,
+    "articleHomeLinks": 2,
+    "faqItems": 5,
+    "workedExampleVerified": true,
+    "seoTitle": "SCHD Dividend Calculator — Free DRIP Tool | YieldToolkit"
+  },
+  "clipboardFallback": {
+    "asyncClipboardUnavailable": true,
+    "legacyCopySucceeded": true,
+    "temporaryTextareaRemoved": true
+  },
+  "responsiveAndCharts": [
+    {
+      "width": 320,
+      "theme": "light",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "curveContrasts": [
+        7.96,
+        5.64
+      ],
+      "tableRows": 11
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "curveContrasts": [
+        7.96,
+        5.64
+      ],
+      "tableRows": 11
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "curveContrasts": [
+        7.96,
+        5.64
+      ],
+      "tableRows": 11
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "curveContrasts": [
+        8.92,
+        8.62
+      ],
+      "tableRows": 11
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "curveContrasts": [
+        8.92,
+        8.62
+      ],
+      "tableRows": 11
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "curveContrasts": [
+        8.92,
+        8.62
+      ],
+      "tableRows": 11
+    }
+  ],
+  "axe": [
+    {
+      "width": 320,
+      "theme": "light",
+      "state": "expanded",
+      "violationCount": 0,
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "state": "expanded",
+      "violationCount": 0,
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "state": "expanded",
+      "violationCount": 0,
+      "violations": [],
+      "passedRules": 34
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "state": "expanded",
+      "violationCount": 0,
+      "violations": [],
+      "passedRules": 34
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "state": "validation-error",
+      "violationCount": 0,
+      "violations": [],
+      "passedRules": 35
+    }
+  ]
+}

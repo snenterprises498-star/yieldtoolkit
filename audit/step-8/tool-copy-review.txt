@@ -1,0 +1,534 @@
+
+## schd-dividend-calculator
+This is a planning model, not a price forecast. It connects your share count and annual dividend per share (DPS) to explicit growth assumptions, so you can inspect both spendable income and reinvestment.
+How to use the calculator
+Enter your position. Add whole or fractional shares, a USD share price, and annual DPS. For a changing payout, sum the latest four distributions rather than multiplying one payment by four.
+Choose growth and time. The 5% price assumption is an illustration, not an expected return. Set dividend growth to 0% to isolate reinvestment, then choose a horizon.
+Set the DRIP switch. It changes the highlighted result. The comparison rows and chart always show both choices.
+Separate cash flow from growth. Annual, quarterly, and monthly figures describe today’s shares without DRIP. SCHD pays quarterly; monthly income is annual income divided by 12.
+The formula, with real numbers
+For current cash income, multiply shares by annual DPS:
+Annual = 100 × $1.12 = $112.00
+Quarterly = $112.00 ÷ 4 = $28.00
+Monthly average = $112.00 ÷ 12 = $9.33
+Without DRIP, price compounds annually: $34.50 × 1.0510 = $56.1969. The 100-share position is therefore 100 × $56.1969 = $5,619.69, before counting cash payouts.
+With DRIP, the engine walks through 40 quarters. In quarter q, price equals $34.50 × 1.05(q/4); the payout equals current shares × that year’s DPS ÷ 4. Dividing the payout by quarter price gives new fractional shares, which earn dividends from the next quarter.
+Worked example: defaults after 10 years
+The starting position is $3,450 and produces $112.00 a year. Price grows 5% annually while DPS stays at $1.12.
+DRIP reinvests $1,286.70 of dividends and finishes $531.29 ahead of taking cash with no interest. Its Year 10 run-rate is $36.23 quarterly or $12.08 monthly on average. Because price rises while DPS stays flat, yield on market price falls from 3.25% to 1.99%; later dollars buy fewer shares.
+What the model leaves out
+Actual SCHD distributions vary by quarter, and prices do not grow smoothly. This model assumes equal quarterly DPS, fractional shares, no fees or taxes, and zero interest on cash. It does not predict dividend cuts or negative returns; test several nonnegative scenarios instead of relying on one outcome.
+Continue your calculation
+Related calculators
+01DRIP CalculatorApply the same quarterly reinvestment model to any stock or ETF.
+02Dividend Growth CalculatorIllustrate how a changing payout assumption affects future income.
+Learn the assumptions
+Guides and definitions
+01How to Use Dividend CalculatorsChoose inputs and interpret yield, income, and projections.
+02SCHD Dividend Investing BasicsUnderstand an ETF example, distributions, reinvestment, and risks.
+SCHD calculator FAQ
+No. SCHD normally distributes dividends quarterly. The monthly figure is a budgeting average—annual income divided by 12—not a promise of equal monthly deposits.
+No. It is a neutral illustration that makes the formula easy to verify. SCHD’s future price and distributions can be higher or lower; rerun the tool with several assumptions.
+Reinvested payouts buy additional shares, and those shares receive dividends from the next quarter. The growing share count produces more dividend dollars over the projection.
+The curve compares the market value of shares held. Cash payouts are shown separately, and “No-DRIP total incl. cash” adds them back with no assumed interest.
+No. Results are before tax, which depends on your account and jurisdiction. Price and DPS defaults are static constants reviewed Dec 2026; the calculator makes no live market-data request.
+Educational only — not investment advice
+
+## drip-calculator
+A dividend reinvestment plan turns cash payouts into more shares, which can then generate payouts of their own. This calculator makes that quarter-by-quarter chain visible for any dividend-paying stock or ETF.
+How to use the DRIP calculator
+Choose your starting point. Enter shares you already own, or switch to an investment amount. The tool converts dollars to fractional shares using the starting price.
+Enter price and annual DPS. Add the latest four declared dividends per share rather than assuming every quarter pays the same amount. Use $0 to isolate price growth.
+Set price growth and years. The default 5% is an illustration. Compare 0%, a moderate assumption, and your horizon rather than treating one path as a forecast.
+Compare like for like. DRIP ends as share value. The no-DRIP total adds cash dividends to share value, and “Extra $ gained by DRIP” subtracts that combined total from the DRIP result.
+The quarterly reinvestment formula
+Annual DPS is divided into four equal modeling payments. Each payment uses the shares held at the start of that quarter:
+Starting shares = $2,500 ÷ $25.00 = 100
+Quarter dividend = current shares × ($1.00 ÷ 4)
+New shares = quarter dividend ÷ quarter price
+Quarter price = $25.00 × 1.05(q/4)
+In the first default quarter, 100 shares generate $25.00, buying one added share at $25. The next quarter therefore pays on 101 shares. New fractional shares begin earning in the following quarter—the same standard convention used by the SCHD tool.
+Without DRIP, ending price is $25 × 1.0510 = $40.7224. Share value is $4,072.24 and ten years of $100 payouts add $1,000 cash, for $5,072.24 total.
+Worked example: 100 shares for 10 years
+The defaults start with $2,500, a 4.00% yield on price, $100 of first-year income, and 40 quarterly reinvestments.
+Reinvestment adds 37.3246 shares and raises the annual income run-rate from $100 to $137.32. Because DPS stays at $1 while price rises, yield on market price falls to 2.46%; later dividends buy fewer shares than early ones.
+Assumptions worth checking
+Real distributions can change or stop, and prices do not compound smoothly. The model assumes fractional shares, no taxes or transaction costs, equal quarterly DPS, and zero interest on cash. It does not model negative price returns, so use it to understand mechanics—not to rank securities or predict a guaranteed balance.
+Continue your calculation
+Related calculators
+01SCHD Dividend CalculatorAdd dividend growth and inspect an SCHD-specific worked projection.
+02Dividend Growth CalculatorIsolate how an assumed growing payout changes future income.
+Learn the assumptions
+Guides and definitions
+01How to Use Dividend CalculatorsChoose inputs and interpret yield, income, and projections.
+02SCHD Dividend Investing BasicsUnderstand an ETF example, distributions, reinvestment, and risks.
+DRIP calculator FAQ
+Yes. Enter the security’s share price and annual dividends per share. The math is security-agnostic; it does not fetch a ticker or assume SCHD’s holdings, fees, or distribution schedule.
+Reinvested dividends buy fractional shares. Those added shares earn dividends from the following quarter, so later payouts are calculated on a growing share count rather than only your original position.
+The calculator divides your dollar investment by the starting share price to find initial shares. At the defaults, $2,500 ÷ $25 equals 100 shares, so either starting mode produces the same projection.
+This page compares total ending economic value. The dashed curve adds non-interest-bearing cash dividends to share value, making the extra value gained by DRIP a like-for-like comparison.
+Neither. In a taxable account, reinvested dividends can still be taxable. Future prices and payouts can fall, and this nonnegative illustration does not promise that DRIP will beat every alternative use of cash.
+Educational only — not investment advice
+
+## monthly-dividend-income-calculator
+A monthly income goal becomes more useful when translated into annual dollars, portfolio yield, and required principal. Work in either direction, then stress-test the yield instead of treating it as fixed.
+How to find your number
+Start with your question. Leave the switch off to size a portfolio for a monthly goal. Turn it on to estimate income from an investment you already have in mind.
+Use an annual portfolio yield. Divide trailing 12-month dividends by current portfolio value, then multiply by 100. A weighted portfolio yield is more useful than one holding’s advertised rate.
+Read monthly as an average. Most US dividend stocks and many ETFs pay quarterly. Annual ÷ 12 smooths that rhythm for budgeting; it does not create twelve equal deposits.
+Test a yield range. A lower yield requires more capital for the same target. Compare several yields and leave room for taxes, payout cuts, and inflation.
+The two formulas, with real math
+Needed = $500 × 12 ÷ (4 ÷ 100) = $150,000
+Reverse annual = $150,000 × 0.04 = $6,000
+Monthly average = $6,000 ÷ 12 = $500
+Quarterly average = $6,000 ÷ 4 = $1,500
+At 4%, each $1 of annual income requires $25 of principal, because 1 ÷ 0.04 = 25. A $6,000 annual goal therefore needs 25 × $6,000 = $150,000. The same ratio works for any positive yield.
+For a second check, $1,000 × 12 ÷ 0.06 = $200,000. Doubling the monthly target from $500 to $1,000 while moving from 4% to 6% does not halve the capital requirement; both changes affect the answer.
+Worked example and yield sensitivity
+The default plan targets $500 per month, or $6,000 per year, before taxes. Holding that goal constant shows how sensitive the required portfolio is to yield:
+Switching to investment mode with the default $150,000 reverses the example: $500 monthly, $1,500 quarterly on average, and $6,000 annually. At this yield, every $10,000 of principal represents $400 of annual dividends.
+Do not chase a smaller capital requirement by assuming the highest available yield. Price declines, dividend cuts, concentration, and taxes can matter more than the starting percentage.
+What this planning number leaves out
+The calculation holds principal and yield steady and ignores taxes, fees, dividend growth, and inflation. It does not project portfolio market value or promise that income will continue. Treat the result as a transparent planning baseline, then pair it with diversification and a cash-flow buffer.
+Continue your calculation
+Related calculators
+01Portfolio Dividend Yield CalculatorCheck the yield and yield on cost of your current holdings.
+02Single Stock Dividend CalculatorTranslate one stock’s price and payout into income per investment.
+03Dividend Nest Egg CalculatorEstimate a corpus from an income goal or income from invested capital.
+Learn the assumptions
+Guides and definitions
+01How to Use Dividend CalculatorsChoose inputs and interpret yield, income, and projections.
+02SCHD Dividend Investing BasicsUnderstand an ETF example, distributions, reinvestment, and risks.
+Monthly dividend income FAQ
+No. Monthly income is annual income divided by 12, which is useful for budgeting. A quarterly payer may deposit larger amounts four times a year, so a cash buffer can help smooth spending.
+No. The 4% default is a round illustration, not a recommendation. Yields vary across assets and over time, and an unusually high yield can reflect a falling price or an expected payout cut.
+Finding capital requires dividing by yield, so a 0% yield would require division by zero. Enter a positive yield; if an investment pays no dividends, it cannot fund this income goal through payouts alone.
+No. It is the principal that could generate your target at the entered yield before taxes. It is not an annual spending allowance, and the calculator does not assume you sell shares to fund income.
+Results are gross of taxes, fees, and inflation. Your spendable income may be lower after tax, while a fixed dollar goal buys less over time. Consider a separate after-tax and inflation-adjusted margin.
+Educational only — not investment advice
+
+## portfolio-dividend-yield-calculator
+Portfolio yield connects the cash your holdings generate with the capital they represent today. Cost basis adds a second perspective, while the monthly figure turns an uneven payment calendar into a budgeting average.
+How to calculate portfolio yield
+Total a full year of dividends. Add trailing 12-month distributions from every holding. Summing actual cash received naturally accounts for different payment schedules and position sizes.
+Use current market value for current yield. Combine the holdings’ present values. Do not use original cost in the primary field; cost belongs in the optional yield-on-cost calculation.
+Add cost basis if useful. Yield on cost shows income relative to your original purchase dollars. Clear the optional field if you do not have a reliable basis.
+Use months held only for period context. If the entered dividends cover a shorter period, that optional field shows a separate monthly and annualized pace without silently changing the main formula.
+The formulas with default numbers
+Current yield = $1,200 ÷ $30,000 × 100 = 4.00%
+Monthly average = $1,200 ÷ 12 = $100.00
+Quarterly average = $1,200 ÷ 4 = $300.00
+Yield on cost = $1,200 ÷ $35,000 × 100 = 3.4286%
+The portfolio is worth less than its $35,000 cost basis, so its 4.00% current yield is higher than its 3.43% yield on cost. Neither figure includes the unrealized price loss; yield measures cash payout relative to one chosen denominator, not total return.
+As a weighted-yield check, imagine $18,000 yielding 3% ($540) and $12,000 yielding 5.5% ($660). Together they produce $1,200 on $30,000—exactly the default 4.00% portfolio yield.
+Worked example and benchmark reading
+At the defaults, the verdict places 4.00% at the top of the common 3–4% reference range. Below 3% reads “below,” while above 4% reads “above.” That description is context, not a grade: a sustainable payout and suitable diversification matter more than landing inside a band.
+If $1,200 instead represented six months of payouts, entering 6 in months held would add a $200 monthly period average and an 8.00% annualized pace. To make 8.00% the primary annual yield, you would enter the $2,400 annualized dividend total.
+Why yield is only one number
+A high yield can reflect a falling share price or an expected dividend cut; a low yield can accompany dividend growth. Results exclude taxes, fees, special distributions, and future payout changes. Review each holding’s payout history and role in the portfolio rather than using yield alone as a buy or sell signal.
+Continue your calculation
+Related calculators
+01Monthly Dividend Income CalculatorTurn a monthly income goal into required portfolio principal.
+02Single Stock Dividend CalculatorInspect the yield and income from one stock position.
+Learn the assumptions
+Guides and definitions
+01How to Use Dividend CalculatorsChoose inputs and interpret yield, income, and projections.
+02SCHD Dividend Investing BasicsUnderstand an ETF example, distributions, reinvestment, and risks.
+Portfolio dividend yield FAQ
+Current yield divides annual dividends by today’s portfolio value. Yield on cost divides the same dividends by what you originally paid. Current yield is more relevant when comparing a new use of today’s capital.
+No. The 3–4% range is only an educational reference. A higher yield can come with greater concentration, slower growth, or payout-cut risk. A lower yield is not automatically safer either; inspect the underlying holdings.
+Add each holding’s trailing 12-month cash distributions, or sum shares × annual DPS across holdings. Use consistent USD amounts and include only dividends, not interest or capital-gains distributions unless you intend them in the total.
+Not necessarily. It is annual dividends divided by 12 for budgeting. Actual deposits follow each holding’s schedule, so quarter-end months may be larger while other months are smaller or have no payment.
+It adds a separate period average and annualized pace if the dividend figure represents fewer or more than 12 months. It does not alter the primary yield, which always treats the main input as annual dividends.
+Educational only — not investment advice
+
+## single-stock-dividend-calculator
+Before buying a dividend stock, translate its per-share payout into income on the dollars you actually plan to invest. Price, share count, and yield are three views of the same arithmetic.
+How to use the single-stock calculator
+Enter an entry price. Use the price at which you expect to buy, or your actual cost for an existing position. A different price changes both share count and yield.
+Add annual DPS. Sum the four latest regular dividends per share. Quarterly DPS updates automatically as annual ÷ 4; adjust for a declared increase or cut rather than assuming the old rate continues.
+Enter your investment. The tool allows fractional shares to four decimals. If your broker requires whole shares, round down and account for leftover cash.
+Compare income per $1,000. This normalizes positions of different sizes at their own entry prices. It remains a pre-tax cash-yield measure, not a forecast of total return.
+The formulas with real math
+Shares = $10,000 ÷ $50.00 = 200.0000
+Yield = $2.00 ÷ $50.00 × 100 = 4.00%
+Annual income = 200 × $2.00 = $400.00
+Quarterly = $400 ÷ 4 = $100; monthly avg. = $33.33
+Per $1,000 = ($1,000 ÷ $50) × $2.00 = $40.00
+The $1,000 check follows directly from the 4.00% yield: $1,000 × 0.04 = $40. Equivalently, $1,000 buys 20 shares at $50, and each of those shares pays $2 annually.
+Quarterly DPS is $2.00 ÷ 4 = $0.50 per share, so 200 shares receive 200 × $0.50 = $100 in an average quarter. Monthly income is a budgeting average even though the modeled company pays quarterly.
+Worked example and price sensitivity
+Holding annual DPS at $2 illustrates why entry price matters. At a $40 price, $10,000 buys 250 shares, yield is 5.00%, and annual income is $500. At a $60 price, it buys 166.6667 shares, yield is 3.33%, and annual income is $333.33.
+That inverse price–yield relationship does not mean a falling price is good news by itself. A lower quote can reflect weaker business expectations or an anticipated dividend reduction.
+What the estimate leaves out
+The result assumes the entered DPS continues, fractional shares are available, and no dividends are reinvested. It excludes taxes, commissions, foreign withholding, special payouts, dividend growth, and price changes after purchase. Single-stock income can be concentrated, so consider how one position fits your wider portfolio.
+Continue your calculation
+Related calculators
+01Monthly Dividend Income CalculatorWork out the total portfolio needed for a monthly goal.
+02Portfolio Dividend Yield CalculatorCombine holdings into current yield and yield on cost.
+03Average Cost CalculatorCombine purchase lots into weighted cost basis per share.
+04Capital Gains CalculatorEstimate price-based gains, losses, and annualized returns.
+Learn the assumptions
+Guides and definitions
+01How to Use Dividend CalculatorsChoose inputs and interpret yield, income, and projections.
+02SCHD Dividend Investing BasicsUnderstand an ETF example, distributions, reinvestment, and risks.
+Single stock dividend FAQ
+The read-only quarterly field divides annual DPS by four. It is a modeling average; companies can change quarterly payments, pay special dividends, or use a different schedule.
+Round the calculated shares down to a whole number and leave the unused cash aside. At the defaults $10,000 divides evenly into 200 shares, but a different price or investment may not.
+At $50 per share, $1,000 buys 20 shares. Twenty shares × $2 annual DPS = $40 per year, which is 4% of $1,000. The full $10,000 buys 200 shares and earns $400.
+This tool calculates yield at the entered purchase price: annual DPS ÷ price. If you already own the stock, that entered price can be your cost basis; using today’s market price instead gives current yield.
+No. It shows cash income from the initial purchase only, with no DRIP, dividend growth, taxes, or later contributions. Use the DRIP or SCHD calculator to model reinvestment over time.
+Educational only — not investment advice
+
+## compound-interest-calculator
+Compound growth has two engines: the capital you commit and the interest that remains invested long enough to earn more interest. Separating those engines makes a long-term projection easier to audit.
+How to use the compound interest calculator
+Enter starting principal. This is the balance present before the first compounding period. Use $0 if you are building a balance entirely from later contributions.
+Set the nominal annual rate and frequency. The calculator divides the annual rate by 12 for monthly, 4 for quarterly, or 1 for annual compounding, then applies that periodic rate over time.
+Choose whole years. Ten years creates 120 monthly periods, 40 quarterly periods, or 10 annual periods. Zero years is a useful check that returns principal unchanged.
+Add an optional monthly amount. Leave it at $0 for a lump-sum calculation, or enter a recurring deposit. Read total contributed alongside interest so growth is never mistaken for money you added yourself.
+The formula, with real default numbers
+FV = P(1 + r/n)^(nt) + C × [((1 + r/n)^(nt) − 1) ÷ (r/n)]
+Monthly rate = 0.07 ÷ 12 = 0.005833333…; periods = 12 × 10 = 120
+Principal FV = $10,000 × (1 + 0.07/12)^120 = $20,096.61
+With $500/month: $20,096.61 + $500 × 173.084807 = $106,639.02
+In the contribution term, C is the deposit per compounding period, not always the monthly entry. Monthly compounding uses C = $500. Quarterly compounding converts that to $1,500 at each quarter end; annual compounding uses $6,000 at each year end. This timing convention is deliberate: a period’s deposit does not earn interest until the next period.
+If the rate is zero, the fractional annuity term would divide by zero. The engine handles that case directly as payment × periods, producing principal plus contributions with no artificial growth. Annual compounding provides another check: $10,000 × 1.0710 = $19,671.51, slightly below the monthly result.
+Worked example: $10,000 for 10 years
+Adding $500 at every month end supplies another $60,000 over 120 months. Total contributions therefore become $70,000: the original $10,000 plus $60,000 of deposits. Interest rises to $36,639.02, and $70,000 + $36,639.02 reconciles exactly to $106,639.02.
+The chart plots those two components separately. Its solid line is principal plus accumulated deposits; its dashed line is cumulative interest. At Year 0 interest starts at $0, while the capital line starts at your principal. Comparing their slopes shows when growth on prior interest becomes more visible.
+What a smooth projection leaves out
+A fixed 7% illustration credits the same rate every period. Real savings accounts can change rates, and market investments move unevenly, sometimes losing value. The nominal rate here is not an effective-yield quote or a promise of investment performance. Account type also matters: taxable interest, tax-deferred growth, expense ratios, and advisory fees can produce materially different outcomes.
+Inflation changes what the ending balance can buy. A $20,096.61 nominal balance ten years from now does not have the same purchasing power as $20,096.61 today. Treat the answer as a transparent baseline, then test lower rates, fewer contributions, and the effect of costs before making a financial commitment.
+Continue your calculation
+Related calculators
+01DCA CalculatorCompare recurring weekly, biweekly, or monthly investments with projected portfolio value.
+02Real Return CalculatorAdjust a nominal growth scenario for inflation and purchasing power.
+Learn the assumptions
+Guides and definitions
+01How to Use Dividend CalculatorsChoose inputs and interpret yield, income, and projections.
+02SCHD Dividend Investing BasicsUnderstand an ETF example, distributions, reinvestment, and risks.
+Compound interest FAQ
+Monthly compounding divides the nominal annual rate by 12 and applies it 12 times each year, so interest begins earning interest sooner. At the same 7% nominal rate, monthly compounding produces slightly more than one annual credit.
+Contributions arrive at the end of each compounding period. With monthly compounding, a deposit earns its first interest in the following month. For quarterly or annual compounding, the calculator converts the monthly amount to 3× or 12× per period.
+The breakdown defines total contributions as every dollar you supplied: starting principal plus all later deposits. That makes future value minus total contributions equal to total interest, with no missing principal.
+Yes. A 0% rate removes interest entirely, so future value equals principal plus scheduled contributions exactly. Setting years to 0 shows only your starting principal because no period-end deposits have occurred yet.
+No. The result is a nominal mathematical projection before taxes, account fees, fund expenses, and inflation. Use a lower net return or a separate inflation adjustment for a more conservative purchasing-power illustration.
+Educational only — not investment advice
+
+## fire-calculator
+FIRE planning connects three questions: how much annual spending must your portfolio support, how large should that portfolio be, and how long will your current saving rate take to get there?
+How to find your FIRE timeline
+Start with annual retirement expenses. Use a realistic full-year budget rather than current take-home pay. Include housing, insurance, healthcare, travel, and irregular repairs; the field must be greater than $0.
+Enter invested savings and monthly additions. Count assets intended to fund retirement, not an emergency cash buffer you plan to keep separate. Monthly savings are invested at each month end.
+Choose a return assumption. The engine divides the annual return by 12 for monthly compounding. Try 0% to see a savings-only timeline, then compare a conservative and optimistic return rather than anchoring on one number.
+Set the withdrawal rate. Dividing expenses by this rate determines the FIRE number. A lower rate produces a larger target and may reflect a longer retirement, while a higher rate increases withdrawal risk.
+The target formula and monthly simulation
+FIRE number = annual expenses ÷ (withdrawal rate ÷ 100)
+$40,000 ÷ 0.04 = $1,000,000
+Starting progress = $100,000 ÷ $1,000,000 × 100 = 10.00%
+Each month: balance = balance × (1 + 0.07/12) + $2,500
+The loop repeats that monthly update until balance is at least $1,000,000. After 170 months the balance is still below the line; after 171 months it reaches $1,000,499.54. That is 14 complete years plus 3 months, or 14.25 years. Stopping on the crossing month avoids rounding the answer up to 15 full years.
+Over those 171 months, you supplied the original $100,000 plus $427,500 of monthly deposits—$527,500 altogether. The remaining $472,999.54 is illustrative investment growth. If current savings already meet the target, the loop does not run and the result reads exactly “0 months — FIRE achieved.”
+Worked example and milestone check
+Milestones make a long plan easier to review. The first $250,000 arrives at Month 43, half the target at Month 97, and $750,000 at Month 138. Notice that each later quarter of the target takes fewer additional months than the same dollar amount would from a standing start: both ongoing savings and a larger invested base contribute.
+The dashed chart line stays fixed at the calculated FIRE number while the solid portfolio line rises toward it. The final chart checkpoint at Year 14.25 is the actual crossing, not a rounded year-end estimate.
+What this retirement estimate cannot decide
+The traditional 4% guideline comes from particular historical markets and retirement horizons. It does not promise success for every asset allocation, country, tax situation, or early-retirement duration. This accumulation model also holds expenses and returns constant; it does not simulate bear markets, inflation surprises, job interruptions, or changing contribution rates.
+Reaching a mathematical target is therefore a planning milestone, not an instruction to resign. Revisit the expense budget, diversify appropriately, maintain cash reserves, and test the withdrawal phase separately. A qualified fiduciary or financial professional can help evaluate personal tax, pension, insurance, and longevity considerations.
+Continue your calculation
+Related calculators
+01Safe Withdrawal Rate CalculatorStress-test inflation-adjusted retirement withdrawals against a year-by-year corpus schedule.
+02401(k) CalculatorProject employee contributions, employer match, and retirement balance.
+03Dividend Nest Egg CalculatorTranslate an income target into an illustrative portfolio corpus.
+Learn the assumptions
+Guides and definitions
+01How to Use Dividend CalculatorsChoose inputs and interpret yield, income, and projections.
+02SCHD Dividend Investing BasicsUnderstand an ETF example, distributions, reinvestment, and risks.
+FIRE calculator FAQ
+It is the invested balance obtained by dividing annual retirement expenses by your chosen withdrawal-rate ratio. At $40,000 of expenses and 4%, the target is $1,000,000. It is a planning benchmark, not a guarantee of retirement security.
+Monthly savings arrive throughout the year rather than as one year-end deposit. The loop credits one-twelfth of the annual return, adds the end-of-month savings, and stops in the first month the balance reaches the target.
+When current savings equal or exceed the FIRE number, no projection is needed. The calculator reports “0 months — FIRE achieved” and marks all milestones as already funded.
+Yes. A 0% return isolates the effect of saving: each month adds only your contribution. The withdrawal rate itself must remain greater than 0% because dividing annual expenses by zero cannot produce a finite target.
+No. Expenses, savings, and return are held constant in nominal terms. Build a buffer for taxes, healthcare, housing repairs, and inflation, and consult a qualified professional for personalized retirement decisions.
+Educational only — not investment adviceNot financial advice; consult a professional
+
+## safe-withdrawal-rate-calculator
+A retirement withdrawal plan must fund spending without losing sight of purchasing power. This calculator turns a starting withdrawal rate into an explicit annual ledger of income, portfolio return, and remaining corpus.
+How to read a safe withdrawal projection
+Enter the invested retirement corpus. Use assets available to generate retirement withdrawals. Keep emergency reserves or separately earmarked spending out if they follow another plan.
+Choose the initial withdrawal rate. Four percent of $1,000,000 creates a $40,000 first-year withdrawal. The rate applies to starting corpus, not recalculated as a fixed percentage of every later balance.
+Set inflation and the retirement horizon. Inflation increases each later nominal withdrawal to target level real purchasing power. Thirty years produces exactly 30 rows in the year-by-year table.
+Stress the return and rate. Compare a lower or negative return with your baseline, then test a higher withdrawal rate. A plan that only works under one optimistic assumption deserves closer review.
+The annual sequence, with real math
+Year-1 withdrawal = $1,000,000 × 4% = $40,000
+Year-t ending balance = prior balance × (1 + return) − withdrawalₜ
+Year-1 balance = $1,000,000 × 1.07 − $40,000 = $1,030,000
+Year-2 withdrawal = $40,000 × 1.025 = $41,000
+Year-2 balance = $1,030,000 × 1.07 − $41,000 = $1,061,100
+After each year, the next scheduled withdrawal is multiplied by 1 + inflation. Thus Year-2 spending is exactly $41,000, while the initial monthly budgeting average is $40,000 ÷ 12 = $3,333.33. Later monthly equivalents rise alongside the annual nominal withdrawal.
+The order inside each year matters. This model credits the full annual return to the opening balance and then subtracts spending. Monthly withdrawals, intra-year market moves, and different crediting conventions would produce different balances, so the table is an annual approximation rather than a cash-management calendar.
+Worked example: 4% over 30 years
+At a steady 7% return and 2.5% inflation, return credited exceeds withdrawals throughout the schedule. The final balance is therefore greater than zero—$2,710,310.63—and the verdict reads “Corpus lasts 30 years ✓.” That outcome does not mean 4% is universally safe; it follows from these particular smooth inputs.
+For the opposite edge, change the initial withdrawal rate to 100%. Year 1 withdraws $1,000,000 after return, leaving $70,000. Year 2 schedules $1,025,000, so the engine flags Projected depletion in Year 2 and clamps subsequent balances to $0 without producing negative or non-finite values.
+Sequence risk and real retirement decisions
+Average return is not the whole retirement story. A severe loss in the first few years combines with withdrawals to leave less capital available for any later recovery, an effect called sequence-of-returns risk. Taxes, fund costs, advisory fees, uneven inflation, long-term care, and legacy goals also change sustainable spending.
+Use the table to understand trade-offs, then consider flexible spending rules, cash buffers, diversified assets, and guaranteed income sources where appropriate. Because retirement decisions can be difficult to reverse, review personal assumptions with a qualified financial, tax, or retirement professional.
+Continue your calculation
+Related calculators
+01FIRE CalculatorEstimate the portfolio target and monthly savings timeline needed to reach financial independence.
+02401(k) CalculatorProject workplace contributions and an illustrative retirement balance.
+Learn the assumptions
+Guides and definitions
+01How to Use Dividend CalculatorsChoose inputs and interpret yield, income, and projections.
+02SCHD Dividend Investing BasicsUnderstand an ETF example, distributions, reinvestment, and risks.
+Safe withdrawal rate FAQ
+Year-1 spending equals 4% of the starting corpus, or $40,000 on $1,000,000. Later withdrawals rise with your inflation input so the nominal amount is intended to preserve the same real purchasing power.
+When portfolio earnings exceed the scheduled withdrawal, the remaining balance grows. Each year the model credits the assumed annual return first and then subtracts that year’s withdrawal.
+Neither. It is a constant annual illustration. Real returns vary, and poor returns early in retirement can cause much worse outcomes than the same average return arriving in a different order.
+It is the first year the balance cannot cover the modeled return-and-withdrawal schedule and falls to zero. Later rows retain a zero balance and show scheduled withdrawals only to illustrate the unfunded spending path.
+No. Time horizon, asset allocation, fees, taxes, flexibility, guaranteed income, and legacy goals all matter. Early retirees or conservative investors often explore lower initial rates with a professional.
+Educational only — not investment adviceNot financial advice; consult a professional
+
+## dca-calculator
+Dollar cost averaging turns investing into a repeatable schedule. The central comparison is simple: how much cash did you put in, and how much additional value did time and compounding add?
+How to use the DCA calculator
+Enter the amount and schedule. Use the amount you can realistically repeat. Weekly means 52 annual deposits, biweekly means 26, and monthly means 12; changing frequency also changes how much you invest each year.
+Add starting capital if you already have some. This optional lump sum compounds from Year 0. It is included in total invested, so gains remain future value minus every dollar you supplied.
+Choose a horizon and return. A long timeline shows more compounding, but the rate is only a smooth assumption. Test a lower figure and a 0% figure to separate saving discipline from market growth.
+Compare the two chart lines. The gap between portfolio value and total invested is projected gain. Early on the lines are close; over decades, growth on earlier deposits can widen that gap.
+The annuity formula with real math
+Periodic rate i = annual return ÷ contributions per year
+FV = Start × (1 + i)^(ft) + A × [((1 + i)^(ft) − 1) ÷ i]
+i = 0.07 ÷ 12 = 0.005833333…; ft = 12 × 20 = 240
+$500 × [((1.005833333…)^240 − 1) ÷ 0.005833333…] = $260,463.33
+A is the recurring contribution and f is 52, 26, or 12. With zero starting capital, the first term disappears. At 0% return, the engine uses A × number of periods instead of dividing by zero, so future value equals total invested exactly. Setting years to 0 leaves only the optional starting amount because no recurring period has completed.
+For a second independent check, $100 per month for 10 years creates 120 deposits of $100. The annuity factor is 173.084807, so projected value is $17,308.48 on $12,000 invested. That smaller example uses exactly the same end-of-month timing as the default.
+Worked example: $500 per month for 20 years
+At the halfway point, 120 deposits total $60,000 and the illustrated balance is $86,542.40, meaning $26,542.40 of gains. In the second decade, the existing Year-10 balance continues compounding while another $60,000 is added. Consequently, total gains reach $140,463.33 rather than merely doubling the first decade’s gain.
+If you switch to weekly or biweekly mode while leaving $500 in the amount field, you are modeling $500 every week or every two weeks, not splitting $500 monthly into smaller pieces. To keep annual savings comparable, adjust the periodic amount at the same time as the selector.
+Why the chart is not a price history
+Actual DCA purchases happen at different market prices, so each lot acquires a different number of shares. Real returns arrive out of order, with rallies, drawdowns, dividends, fees, and taxes. A smooth 7% curve cannot show sequence risk or the emotional difficulty of continuing contributions through a decline.
+Use this projection to test affordability and understand compounding mechanics, not to rank securities. For purchase-level math after you invest, an average-cost calculator can combine actual share lots. Before then, keep the return assumption conservative and remember that recurring investing does not prevent loss.
+Continue your calculation
+Related calculators
+01Compound Interest CalculatorCompare compounding frequencies and convert monthly deposits to each compounding period.
+02Real Return CalculatorAdjust a nominal compounding scenario for inflation and purchasing power.
+Learn the assumptions
+Guides and definitions
+01How to Use Dividend CalculatorsChoose inputs and interpret yield, income, and projections.
+02SCHD Dividend Investing BasicsUnderstand an ETF example, distributions, reinvestment, and risks.
+Dollar cost averaging FAQ
+No. DCA spreads purchase timing, but the investment can still fall in value or end below your total contributions. The calculator uses a smooth illustrative return to show mechanics, not to predict an actual security.
+Weekly mode schedules 52 period-end contributions per year. Biweekly mode schedules 26, meaning one contribution every two weeks—not two per month. Monthly mode schedules 12.
+At the end. The first recurring deposit begins earning the assumed return in the second period. An optional starting amount is invested at Year 0 and compounds for the full timeline.
+The model applies a constant nominal periodic rate: annual return ÷ 12, 26, or 52. That matches the ordinary-annuity formula and makes the schedule transparent, though real market returns are neither constant nor evenly compounded.
+Not always. When markets rise, earlier lump-sum exposure can outperform because more money spends more time invested. DCA can still help manage cash flow and timing regret; the choice depends on available capital and risk tolerance.
+Educational only — not investment advice
+
+## average-cost-calculator
+When you buy the same investment more than once, each purchase can have a different price and share count. Weighted average cost combines those lots into one clear cost-basis figure without ignoring the size of any purchase.
+How to calculate weighted average cost
+Enter each purchase on its own row. Add the shares acquired and price paid per share for that lot. Fractional shares are valid; every included row must contain shares and price greater than zero.
+Add or remove rows as needed. A newly added row starts blank and shows friendly required-field guidance until both values are entered. One row must remain so the calculator always has a valid position to measure.
+Read both precision formats. The four-decimal result preserves calculation detail—useful for recurring or fractional purchases—while the two-decimal figure matches the cents format commonly used for share quotes.
+Optionally add today’s price. Current price does not change cost basis. It simply lets the tool compare current market value with total historical cost and show unrealized gain or loss.
+The weighted formula with default lots
+Total shares = 10 + 5 = 15 shares
+Total cost = (10 × $50) + (5 × $60) = $500 + $300 = $800
+Average cost = $800 ÷ 15 = $53.333333…
+Display: $53.3333 (4 decimals) · $53.33 (rounded to cents)
+The weighted answer is $53.33, not $55.00. A simple average of $50 and $60 would give each price equal weight even though the $50 purchase contains twice as many shares. Multiplying price by shares before dividing gives the larger lot its proper influence.
+With a single row of 7 shares at $40, total cost is $280 and average cost is simply $40.00. If total shares were zero, average cost would be undefined; the form therefore rejects zero or negative shares inline rather than displaying NaN or Infinity.
+Worked example: gain at a $55 current price
+Both gain formulas reconcile: $825 current value minus $800 cost equals $25, and the per-share gain multiplied by all 15 shares also equals $25. The return relative to invested cost is exactly 3.125%, displayed as 3.13% with standard percentage rounding.
+If the entered current price falls below $53.3333, the same calculation produces a negative unrealized figure and the result label changes to “Unrealized loss.” Clearing the optional field hides those market-comparison rows while leaving the weighted cost calculation intact.
+Average cost versus your official tax basis
+A portfolio average is useful for understanding a position, but brokerage tax accounting can be more specific. Selling shares may use FIFO, specific identification, or another permitted lot method. Trading commissions, reinvested distributions, return-of-capital payments, stock splits, mergers, and wash-sale rules can also adjust basis.
+Keep original trade confirmations and consult your brokerage tax statement before reporting a sale. Use this calculator for quick weighted math and scenario checks, then pair the position with an income calculator if you also want to understand the dividends those shares may generate.
+Continue your calculation
+Related calculators
+01Single Stock Dividend CalculatorTurn one stock’s price and annual payout into yield, fractional shares, and expected dividend income.
+02Capital Gains CalculatorEstimate gain or loss from a purchase and sale price.
+Learn the assumptions
+Guides and definitions
+01How to Use Dividend CalculatorsChoose inputs and interpret yield, income, and projections.
+02SCHD Dividend Investing BasicsUnderstand an ETF example, distributions, reinvestment, and risks.
+Average cost FAQ
+A simple average treats every row equally even when you bought different share counts. Weighted average cost multiplies each price by its shares, so larger purchases correctly have more influence on cost basis.
+Yes. Shares can be whole or fractional, and the average is shown to four decimal places as well as rounded to two. Every included row still needs a share count and purchase price greater than zero.
+The calculator still reports total shares, total cost, and average cost per share. It simply hides current value and unrealized gain/loss rows because no market-price comparison was requested.
+No. A new lot lowers the average only when its purchase price is below your prior weighted average. Buying above the prior average raises it; buying at the same price leaves it unchanged.
+Not necessarily. Brokers may track individual tax lots, fees, wash-sale adjustments, reinvested dividends, splits, and specific-share sales. This tool computes a weighted educational average, not official tax reporting.
+Educational only — not investment advice
+
+## dividend-nest-egg-calculator
+A dividend nest egg is the portfolio capital associated with an income goal at an assumed yield. This calculator makes the arithmetic visible in both directions: estimate gross income from a target corpus, or estimate the corpus associated with an annual or monthly income goal.
+How to use the estimate
+Choose the direction. Keep the switch off when you know the portfolio value and want an income estimate. Turn it on when the income goal is the starting point.
+Enter a yield you can explain. A portfolio yield is annual distributions divided by current portfolio value. Prefer a portfolio-level estimate over a single holding’s headline rate.
+Choose annual or monthly for a goal. Monthly goals are converted to annual dollars before the reverse calculation. In either mode, monthly income is annual income divided by twelve.
+Stress-test the assumptions. Try a lower yield and compare the resulting corpus. Leave room for tax, inflation, fees, and possible distribution reductions.
+The formula with real math
+Annual income = corpus × (yield ÷ 100)
+Corpus needed = annual goal ÷ (yield ÷ 100)
+Monthly average = annual income ÷ 12
+For the default $500,000 corpus and 4% yield, annual income is $500,000 × 0.04 = $20,000. Dividing by twelve gives $1,666.67 per month on average. The monthly display smooths a yearly amount; it does not predict payment dates.
+Reverse the same calculation for a $20,000 annual goal: $20,000 ÷ 0.04 = $500,000. If the goal is $500 per month, annualize it first: $500 × 12 ÷ 0.04 = $150,000. Both modes use the same yield assumption and do not forecast price performance.
+Worked example and interpretation
+At a 3% yield, the same corpus illustrates $15,000 annually. At 5%, it illustrates $25,000. These are arithmetic scenarios, not competing forecasts or recommendations. Higher yields can accompany higher risks, and future distributions can differ from recent payouts.
+Use the output as a starting point for a more complete plan. A portfolio may include different asset types, payout schedules, cash reserves, taxes, and growth needs. If income is spent rather than reinvested, portfolio value and future income can respond differently to market conditions. This calculator holds the yield constant and assumes no taxes, fees, dividend growth, or withdrawals from principal.
+Important limits
+The calculation does not assess diversification, security selection, distribution coverage, or whether an income target is sustainable. It does not promise any yield. Compare conservative assumptions, verify current distribution information independently, and consider professional advice for personal decisions.
+Continue your calculation
+Related calculators
+01Monthly Dividend Income CalculatorTranslate a monthly target into invested capital using a yield.
+02FIRE CalculatorExplore a broader savings and financial-independence timeline.
+03Dividend Growth CalculatorIllustrate how a changing payout could affect future income.
+Learn the assumptions
+Guides and definitions
+01How to Use Dividend CalculatorsChoose inputs and interpret yield, income, and projections.
+02SCHD Dividend Investing BasicsUnderstand an ETF example, distributions, reinvestment, and risks.
+Dividend nest egg FAQ
+It multiplies portfolio value by the entered annual yield to estimate gross annual cash flow. In reverse mode, it divides an annual income target by the yield to estimate required principal.
+Yes. Select monthly and enter a monthly goal; the calculator annualizes it by multiplying by 12 before sizing the corpus. The displayed monthly amount is still an average, not a promise of monthly payouts.
+No. Four percent is only the starting illustration. A portfolio yield can change with market prices and distributions, and an unusually high yield may signal additional risk.
+No. Income is gross before taxes and ignores fees, payout changes, and inflation. A real plan may require a larger reserve and a separate after-tax estimate.
+No. It estimates dividend income from a yield assumption. It does not model selling holdings, reinvesting distributions, portfolio volatility, or the sustainability of any particular asset.
+Educational only — not investment advice
+
+## 401k-calculator
+A workplace retirement account combines your own contributions, any employer match, and investment returns. This calculator separates those sources so you can see what the assumptions contribute to a projected account balance. It is an educational illustration, not a plan-specific forecast.
+How to use the calculator
+Enter salary and contribution rates. Employee contributions and the employer match are each modeled as a percentage of the entered salary. Confirm the match formula in your plan documents.
+Add your current balance. The account balance compounds alongside future deposits. If you have multiple accounts, decide whether to combine them or run separate scenarios.
+Choose a return and time horizon. The return is held constant each year and contributions arrive at year-end. Try lower and higher assumptions rather than treating one estimate as certain.
+Check the breakdown. Employee deposits, employer match, and modeled investment growth are shown separately. The optional chart gives annual balance checkpoints.
+Future-value formula
+Annual contribution = salary × (employee rate + match rate)
+FV = balance × (1+r)^n + annual contribution × [((1+r)^n−1) ÷ r]
+For the defaults, annual employee contributions are $80,000 × 10% = $8,000, and the modeled match is $80,000 × 5% = $4,000. Together they add $12,000 per year. Over twenty years, the employee total is $160,000 and the employer total is $80,000.
+With a $50,000 starting balance and 7% annual return, the formula produces an illustrative final balance near $685,430. The difference after subtracting starting balance and total deposits is modeled growth. If the return is 0%, the annuity portion becomes annual contributions multiplied by years; the calculator uses that safe limit rather than dividing by zero.
+Worked example and employer match
+The match can add meaningful contributions, but the real benefit depends on the plan. Some employers match only part of each employee dollar up to a threshold; some require employment through a vesting date. This calculator applies the entered percentage directly to salary for the full modeled term, so use it as a comparison aid rather than an interpretation of plan language.
+No employee deferral limit is hard-coded because IRS limits can change. Verify the current annual limit with IRS.gov and confirm how your plan handles eligible compensation, catch-up contributions, and payroll elections.
+What is not included
+Salary growth, bonuses, contribution timing during the year, fees, taxes, contribution limits, vesting, withdrawals, and market volatility are omitted. A smooth line is not how an account is likely to behave each year. Compare a range of scenarios and review plan documents with a qualified professional.
+Educational only — not tax or financial advice.
+Continue your calculation
+Related calculators
+01FIRE CalculatorRelate your savings to a target and estimated time to financial independence.
+02Safe Withdrawal Rate CalculatorExplore an illustrative withdrawal path after retirement.
+Learn the assumptions
+Guides and definitions
+01How to Use Dividend CalculatorsChoose inputs and interpret yield, income, and projections.
+02SCHD Dividend Investing BasicsUnderstand an ETF example, distributions, reinvestment, and risks.
+401(k) calculator FAQ
+The illustration treats the entered match percentage as an additional percentage of salary contributed each year. Actual plan matches often depend on a formula, vesting schedule, eligible compensation, and employee contribution rules.
+No dollar limit is assumed. The result panel notes that the annual employee deferral limit must be verified with IRS.gov for the current year. Catch-up contributions and plan-specific restrictions are not modeled.
+For the future-value illustration, combined employee and employer contributions are modeled as an annual end-of-year contribution. Real payroll deposits happen throughout the year, so actual compounding may differ.
+No. A constant annual return is only a simplifying assumption. Account balances can fluctuate and may lose value; fees and asset allocation also affect realized performance.
+No. Tax treatment depends on account type and individual circumstances. The calculator projects an account balance only and does not model taxes, withdrawals, matching eligibility, or employer plan terms.
+Educational only — not investment adviceNot financial advice; consult a professional
+
+## real-return-calculator
+A nominal return describes how an account balance changes in dollars. A real return asks what those dollars can buy after prices change. Inflation-adjusting returns helps compare long-term scenarios in purchasing-power terms rather than relying on a nominal percentage alone.
+How to use this calculator
+Enter the nominal return. This is the annual growth rate before inflation. Use a scenario rather than a promise about future performance.
+Enter inflation. Inflation can be positive, zero, or negative. Rates at or below −100% do not produce a meaningful positive price-level divisor and are rejected.
+Set an amount and horizon. The optional illustration compounds the real return for the selected whole number of years. The chart compares nominal dollars and estimated purchasing power.
+Interpret both values. Nominal value answers what the account could read in future dollars. Real value restates that amount in today’s purchasing power under the same constant assumptions.
+The Fisher equation with real math
+Real return = (1 + nominal return) ÷ (1 + inflation) − 1
+Real value = starting amount × (1 + real return)^years
+With an 8% nominal return and 3% inflation, the exact relationship is 1.08 ÷ 1.03 − 1 = 0.0485437, or approximately 4.8544% real return. Simply subtracting 3 from 8 gives 5%, which is close but not identical because the rates compound.
+For a $100,000 amount over ten years, the real-value calculation is $100,000 × (1.0485437)^10, approximately $160,644 in today’s dollars. The nominal projection is $100,000 × 1.08^10, about $215,892. The gap illustrates why nominal and inflation-adjusted dollars answer different questions.
+Worked example and purchasing power
+A negative real return can occur when nominal returns trail inflation. For example, with 0% nominal growth and 3% inflation, the real rate is 1 ÷ 1.03 − 1, approximately −2.9126%. The account’s nominal balance might hold steady, while its purchasing power falls.
+If inflation is 0%, real return equals nominal return. If both rates are 0%, the real rate is also 0%, and the real value remains equal to the starting amount. These cases are important checks for any inflation-adjustment model.
+Limits of a constant-rate illustration
+Inflation and investment returns vary from year to year. The sequence of returns can matter, especially when contributions or withdrawals occur. This calculator assumes one constant nominal rate and one constant inflation rate, and it does not include deposits, fees, taxes, or changing asset values. Use multiple scenarios and treat the result as an explanation of arithmetic, not a forecast.
+Continue your calculation
+Related calculators
+01Compound Interest CalculatorProject a balance from contributions and a nominal growth assumption.
+02DCA CalculatorModel recurring contributions before comparing nominal and real outcomes.
+Learn the assumptions
+Guides and definitions
+01How to Use Dividend CalculatorsChoose inputs and interpret yield, income, and projections.
+02SCHD Dividend Investing BasicsUnderstand an ETF example, distributions, reinvestment, and risks.
+Real return FAQ
+A real return adjusts a nominal investment return for inflation. It approximates the change in purchasing power rather than the change in the account’s unadjusted dollar balance.
+Subtracting inflation is a convenient approximation for small percentages. The Fisher relation divides the growth factors, so it captures the compounding interaction between nominal return and inflation.
+Yes. If inflation exceeds the nominal return, purchasing power declines even when the account balance grows in nominal dollars. This is a useful downside scenario, not a calculation error.
+No. The projection only compares the nominal annual return and annual inflation assumption. Taxes, investment fees, deposits, and withdrawals are not modeled.
+The real value expresses the amount in today’s purchasing-power terms under the constant assumptions. The separate nominal value shows the unadjusted dollar projection for comparison.
+Educational only — not investment advice
+
+## dividend-growth-calculator
+Dividend growth can change the income produced by a fixed share count, but historical increases are not promises about future payouts. This calculator makes one constant annual growth assumption visible across future per-share dividends, annual income, and the sum of distributions received.
+How to use the projection
+Enter current annual DPS. Use the annualized dividend per share, not a quarterly amount, unless the input is converted to a full year.
+Choose a growth scenario. A positive percentage raises future payouts; zero holds DPS constant; a negative percentage represents a cut scenario. Rates above −100% keep the mathematical payout non-negative.
+Set years and share count. The model uses a fixed number of shares. It does not reinvest dividends to acquire more shares.
+Compare annual and cumulative results. Future annual income is the payout in Year N multiplied by shares; total received adds the separate payouts for Years 1 through N.
+Per-year formula with real math
+Year-k dividend = DPS₀ × (1+g)^(k−1)
+Future DPS after N years = DPS₀ × (1+g)^N
+Total received = shares × DPS₀ × [((1+g)^N−1) ÷ g]
+The current $1.12 DPS is at Year 0. At 6% growth, Year 1 payout is $1.12 × 1.06 = $1.1872 per share. Year 10’s annual payout uses ten growth steps: $1.12 × 1.06^10 ≈ $2.0057. For 100 shares, that is about $200.57 of annual income in Year 10.
+The total-received formula sums Year 1 through Year 10 payouts. With 6% growth, it is 100 × $1.12 × [(1.06^10−1) ÷ 0.06], or approximately $1,476.25. This is the sum of cash distributions, not the account value and not an amount compounded by reinvestment.
+Worked example and zero-growth check
+At zero growth, each year's dividend remains $1.12 per share. One hundred shares receive $112 in each of ten years, for $1,120 total, and future DPS remains $1.12. At negative growth, both future annual income and cumulative receipts are lower than the flat-payout case.
+The chart plots annual income by year, starting at the current run-rate in Year 0. Its accessible table provides each annual checkpoint. Because the share count is fixed, the chart does not include purchases, sales, or share accumulation from dividend reinvestment.
+Risks and omissions
+Actual dividend growth is uneven and can stop. The illustration does not inspect earnings, cash flow, payout ratios, taxes, share-price changes, or inflation. Do not extrapolate a past growth rate as a forecast. Use a range of lower, flat, and cut scenarios, and verify distributions independently.
+Continue your calculation
+Related calculators
+01SCHD Dividend CalculatorExplore an ETF-specific dividend and reinvestment illustration.
+02Dividend Nest Egg CalculatorRelate a portfolio yield to an income or corpus goal.
+03DRIP CalculatorSee how reinvested distributions change the share-count path.
+Learn the assumptions
+Guides and definitions
+01How to Use Dividend CalculatorsChoose inputs and interpret yield, income, and projections.
+02SCHD Dividend Investing BasicsUnderstand an ETF example, distributions, reinvestment, and risks.
+Dividend growth FAQ
+No. It models the stated per-share dividend growing at a constant rate and multiplies by a fixed share count. The cumulative total assumes cash distributions are received and not reinvested.
+The current DPS is the starting point at Year 0. The Year 1 payment is current DPS times one growth factor; the dividend after ten full years applies ten factors.
+Yes. Negative annual growth rates are allowed down to, but not including, −100%. A negative rate reduces the illustrated per-share payout over time; it does not represent a prediction.
+It sums the annual payouts for Years 1 through N using each year’s beginning-of-year DPS and the entered fixed share count. It does not include an assumed dividend on additional shares from reinvestment.
+No. Companies and funds can increase, reduce, suspend, or discontinue distributions. Constant growth is a simple scenario assumption and does not assess financial sustainability.
+Educational only — not investment advice
+
+## capital-gains-calculator
+A price gain is only one part of an investment outcome. This calculator estimates the change between a purchase and sale price, scales it by shares, and expresses the price return over the holding period. It does not determine taxable gain or account for costs.
+How to use the calculator
+Enter the purchase and sale prices. The buy price must be greater than zero; the sale price may be zero but cannot be negative.
+Enter the number of shares. Fractional shares are supported. The estimate multiplies per-share price change by this quantity.
+Choose the holding period method. Enter years directly, including zero for a short holding period, or switch to dates. Date mode calculates elapsed days using a 365.25-day year.
+Compare the measures. Total gain is dollars before costs, total return is the overall price change, and CAGR annualizes that ratio when time is positive.
+Gain, return, and CAGR formulas
+Gain = (sell price − buy price) × shares
+Total return = (sell price ÷ buy price − 1) × 100
+CAGR = ((sell price ÷ buy price)^(1 ÷ years) − 1) × 100
+For a purchase at $30 and sale at $45, the price ratio is 45 ÷ 30 = 1.5, or a 50.00% total return. With 100 shares, the gain is ($45 − $30) × 100 = $1,500.
+Over two years, the compound annualized rate is 1.5^(1/2) − 1, approximately 22.4745% per year. CAGR is a mathematical average rate that connects the beginning and ending prices. It does not imply the investment rose smoothly or earned the same return each year.
+Worked example and loss scenario
+The same method handles a loss. Buying at $45 and selling at $30 produces ($30 − $45) × 100 = −$1,500. Total return is approximately −33.33%, and two-year CAGR is approximately −18.3503%. A negative result is shown as a loss rather than being discarded.
+If the holding period is zero, total gain and total return can still be calculated, but annualization is not meaningful. The result therefore displays N/A (under 1 year) for CAGR rather than dividing by zero. In date mode, a sale date before purchase is an inline validation error. Same-day dates are accepted as a zero-duration period and display N/A for CAGR.
+Tax and transaction limits
+This is a price-only arithmetic illustration. It excludes commissions, bid-ask spreads, dividends, reinvestment, cost-basis adjustments, taxes, wash-sale rules, and jurisdiction-specific treatment. Illustrative only — not tax advice; consult a tax professional.
+Continue your calculation
+Related calculators
+01Single Stock Dividend CalculatorEstimate dividend yield and income for one share position.
+02Average Cost CalculatorCalculate a per-share cost basis across multiple purchases.
+Learn the assumptions
+Guides and definitions
+01How to Use Dividend CalculatorsChoose inputs and interpret yield, income, and projections.
+02SCHD Dividend Investing BasicsUnderstand an ETF example, distributions, reinvestment, and risks.
+Capital gains FAQ
+The calculator subtracts the purchase price from the sale price and multiplies by shares. It does not subtract taxes, commissions, or other transaction costs.
+Compound annual growth rate expresses the purchase-to-sale price ratio as a constant annualized rate over the holding period. It is a comparison metric, not the path of actual yearly returns.
+Yes. Turn on date mode and provide purchase and sale dates. The elapsed calendar days are divided by 365.25 to estimate years held; a sale date before the purchase date is rejected.
+An annualized rate is not defined for a zero or negative holding period. For a period under one year, the calculator reports N/A instead of producing an invalid value.
+No. Tax basis, holding-period rules, jurisdiction, losses, wash sales, fees, and deductions are not included. Consult a tax professional for tax treatment.
+Educational only — not investment advice

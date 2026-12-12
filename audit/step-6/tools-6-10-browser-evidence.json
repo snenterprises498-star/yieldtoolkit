@@ -1,0 +1,1071 @@
+{
+  "compoundInteraction": {
+    "debounce": {
+      "before": "$20,096.61",
+      "immediate": "$20,096.61",
+      "after": "$40,193.23",
+      "waitMs": 271
+    },
+    "monthlyDefault": "$20,096.61",
+    "monthlyPlus500": {
+      "futureValue": "$106,639.02",
+      "contributions": "$70,000.00",
+      "interest": "$36,639.02"
+    },
+    "quarterlyPlus500": {
+      "futureValue": "$105,867.17",
+      "periodDeposit": "$1,500.00"
+    },
+    "annualDefault": "$19,671.51",
+    "zeroRate": "$70,000.00",
+    "zeroYears": "$10,000.00",
+    "resetAndCopy": true
+  },
+  "fireInteraction": {
+    "debounce": {
+      "before": "$1,000,000.00",
+      "immediate": "$1,000,000.00",
+      "after": "$2,000,000.00",
+      "waitMs": 392
+    },
+    "default": {
+      "target": "$1,000,000.00",
+      "progress": "10.00%",
+      "crossingMonth": 171,
+      "duration": "14 years, 3 months",
+      "balance": "$1,000,499.54"
+    },
+    "milestones": "25% Mo 43 · 50% Mo 97 · 75% Mo 138 · 100% Mo 171",
+    "alreadyFunded": "0 months — FIRE achieved",
+    "zeroReturnMonths": 360,
+    "unreachableCap": "Not reached within 100 years",
+    "resetAndCopy": true
+  },
+  "safeWithdrawalInteraction": {
+    "debounce": {
+      "before": "$40,000.00",
+      "immediate": "$40,000.00",
+      "after": "$80,000.00",
+      "waitMs": 286
+    },
+    "default": {
+      "annual": "$40,000.00",
+      "monthly": "$3,333.33 / mo",
+      "rows": 30,
+      "year2": "$41,000.00",
+      "finalWithdrawal": "$81,856.30",
+      "finalBalance": "$2,710,310.63",
+      "verdict": "Corpus lasts 30 years ✓"
+    },
+    "hundredPercent": {
+      "annual": "$1,000,000.00",
+      "verdict": "Projected depletion in Year 2",
+      "finalBalance": "$0.00",
+      "rows": 30
+    },
+    "invalidReturnAndRateRetainLastValid": true,
+    "negativeFivePercentStressFinite": true,
+    "resetAndCopy": true
+  },
+  "dcaInteraction": {
+    "debounce": {
+      "before": "$260,463.33",
+      "immediate": "$260,463.33",
+      "after": "$520,926.66",
+      "waitMs": 290
+    },
+    "default": {
+      "value": "$260,463.33",
+      "invested": "$120,000.00",
+      "gains": "$140,463.33"
+    },
+    "hundredMonthlyTenYears": {
+      "value": "$17,308.48",
+      "invested": "$12,000.00"
+    },
+    "weeklyOneYearPlus1000": {
+      "value": "$27,985.32",
+      "invested": "$27,000.00",
+      "deposits": 52
+    },
+    "biweeklyOneYear": {
+      "value": "$13,447.07",
+      "invested": "$13,000.00",
+      "deposits": 26
+    },
+    "zeroReturn": "$121,000.00",
+    "zeroYears": "$1,000.00",
+    "resetAndCopy": true
+  },
+  "averageCostInteraction": {
+    "debounce": {
+      "before": "$53.3333",
+      "immediate": "$53.3333",
+      "after": "$52.0000",
+      "waitMs": 218
+    },
+    "default": {
+      "shares": 15,
+      "cost": "$800.00",
+      "average4": "$53.3333",
+      "average2": "$53.33",
+      "value": "$825.00",
+      "gain": "$25.00",
+      "exactGainPercent": 3.125,
+      "displayedGainPercent": "3.13%"
+    },
+    "singleLotBlankPrice": {
+      "average4": "$40.0000",
+      "marketRowsHidden": true
+    },
+    "threeLots": {
+      "keys": [
+        "0",
+        "1",
+        "2"
+      ],
+      "shares": 22,
+      "cost": "$1,080.00",
+      "average": "$49.0909"
+    },
+    "nonContiguousAfterRemoval": {
+      "keys": [
+        "0",
+        "2"
+      ],
+      "shares": 17,
+      "cost": "$780.00",
+      "average": "$45.8824"
+    },
+    "nonContiguousDefaultEquivalent": {
+      "keys": [
+        "0",
+        "3"
+      ],
+      "average": "$53.3333"
+    },
+    "lossAt50": {
+      "loss": "-$50.00",
+      "percent": "-6.25%"
+    },
+    "resetAndCopy": true
+  },
+  "clipboardFallback": [
+    {
+      "route": "/compound-interest-calculator/",
+      "copiedPrimary": "$20,096.61",
+      "temporaryTextareaRemoved": true
+    },
+    {
+      "route": "/fire-calculator/",
+      "copiedPrimary": "$1,000,000.00",
+      "temporaryTextareaRemoved": true
+    },
+    {
+      "route": "/safe-withdrawal-rate-calculator/",
+      "copiedPrimary": "$40,000.00",
+      "temporaryTextareaRemoved": true
+    },
+    {
+      "route": "/dca-calculator/",
+      "copiedPrimary": "$260,463.33",
+      "temporaryTextareaRemoved": true
+    },
+    {
+      "route": "/average-cost-calculator/",
+      "copiedPrimary": "$53.3333",
+      "temporaryTextareaRemoved": true
+    }
+  ],
+  "contentAndCluster": {
+    "pages": [
+      {
+        "route": "/compound-interest-calculator/",
+        "title": "Compound Interest Calculator — Free Online with Chart | YieldToolkit",
+        "h1": "Compound Interest Calculator",
+        "ssrPrimary": "$20,096.61",
+        "words": 768,
+        "faqs": 5,
+        "professionalNotice": false,
+        "related": [
+          "/dca-calculator/",
+          "/real-return-calculator/"
+        ]
+      },
+      {
+        "route": "/fire-calculator/",
+        "title": "FIRE Calculator — When Can You Retire? | YieldToolkit",
+        "h1": "FIRE Calculator",
+        "ssrPrimary": "$1,000,000.00",
+        "words": 773,
+        "faqs": 5,
+        "professionalNotice": true,
+        "related": [
+          "/safe-withdrawal-rate-calculator/",
+          "/401k-calculator/",
+          "/dividend-nest-egg-calculator/"
+        ]
+      },
+      {
+        "route": "/safe-withdrawal-rate-calculator/",
+        "title": "Safe Withdrawal Rate Calculator (4% Rule) | YieldToolkit",
+        "h1": "Safe Withdrawal Rate Calculator",
+        "ssrPrimary": "$40,000.00",
+        "words": 735,
+        "faqs": 5,
+        "professionalNotice": true,
+        "related": [
+          "/fire-calculator/",
+          "/401k-calculator/"
+        ]
+      },
+      {
+        "route": "/dca-calculator/",
+        "title": "DCA Calculator — Dollar Cost Averaging Returns | YieldToolkit",
+        "h1": "DCA Calculator",
+        "ssrPrimary": "$260,463.33",
+        "words": 779,
+        "faqs": 5,
+        "professionalNotice": false,
+        "related": [
+          "/compound-interest-calculator/",
+          "/real-return-calculator/"
+        ]
+      },
+      {
+        "route": "/average-cost-calculator/",
+        "title": "Average Cost Calculator — Cost Basis Per Share | YieldToolkit",
+        "h1": "Average Cost Calculator",
+        "ssrPrimary": "$53.3333",
+        "words": 755,
+        "faqs": 5,
+        "professionalNotice": false,
+        "related": [
+          "/single-stock-dividend-calculator/",
+          "/capital-gains-calculator/"
+        ]
+      }
+    ],
+    "graph": {
+      "/schd-dividend-calculator/": [
+        "/drip-calculator/",
+        "/dividend-growth-calculator/"
+      ],
+      "/drip-calculator/": [
+        "/schd-dividend-calculator/",
+        "/dividend-growth-calculator/"
+      ],
+      "/monthly-dividend-income-calculator/": [
+        "/portfolio-dividend-yield-calculator/",
+        "/single-stock-dividend-calculator/",
+        "/dividend-nest-egg-calculator/"
+      ],
+      "/portfolio-dividend-yield-calculator/": [
+        "/monthly-dividend-income-calculator/",
+        "/single-stock-dividend-calculator/"
+      ],
+      "/single-stock-dividend-calculator/": [
+        "/monthly-dividend-income-calculator/",
+        "/portfolio-dividend-yield-calculator/",
+        "/average-cost-calculator/",
+        "/capital-gains-calculator/"
+      ],
+      "/compound-interest-calculator/": [
+        "/dca-calculator/",
+        "/real-return-calculator/"
+      ],
+      "/dca-calculator/": [
+        "/compound-interest-calculator/",
+        "/real-return-calculator/"
+      ],
+      "/fire-calculator/": [
+        "/safe-withdrawal-rate-calculator/",
+        "/401k-calculator/",
+        "/dividend-nest-egg-calculator/"
+      ],
+      "/safe-withdrawal-rate-calculator/": [
+        "/fire-calculator/",
+        "/401k-calculator/"
+      ],
+      "/average-cost-calculator/": [
+        "/single-stock-dividend-calculator/",
+        "/capital-gains-calculator/"
+      ],
+      "/dividend-nest-egg-calculator/": [
+        "/monthly-dividend-income-calculator/",
+        "/fire-calculator/",
+        "/dividend-growth-calculator/"
+      ],
+      "/401k-calculator/": [
+        "/fire-calculator/",
+        "/safe-withdrawal-rate-calculator/"
+      ],
+      "/real-return-calculator/": [
+        "/compound-interest-calculator/",
+        "/dca-calculator/"
+      ],
+      "/dividend-growth-calculator/": [
+        "/schd-dividend-calculator/",
+        "/dividend-nest-egg-calculator/",
+        "/drip-calculator/"
+      ],
+      "/capital-gains-calculator/": [
+        "/single-stock-dividend-calculator/",
+        "/average-cost-calculator/"
+      ]
+    },
+    "homepageFeaturedLiveLinks": [
+      "/401k-calculator/",
+      "/average-cost-calculator/",
+      "/capital-gains-calculator/",
+      "/compound-interest-calculator/",
+      "/dca-calculator/",
+      "/dividend-growth-calculator/",
+      "/dividend-nest-egg-calculator/",
+      "/drip-calculator/",
+      "/fire-calculator/",
+      "/monthly-dividend-income-calculator/",
+      "/portfolio-dividend-yield-calculator/",
+      "/real-return-calculator/",
+      "/safe-withdrawal-rate-calculator/",
+      "/schd-dividend-calculator/",
+      "/single-stock-dividend-calculator/"
+    ],
+    "homepageComingSoon": 0,
+    "sitemapUrls": [
+      "/",
+      "/401k-calculator/",
+      "/about/",
+      "/average-cost-calculator/",
+      "/capital-gains-calculator/",
+      "/compound-interest-calculator/",
+      "/contact/",
+      "/dca-calculator/",
+      "/dividend-growth-calculator/",
+      "/dividend-nest-egg-calculator/",
+      "/drip-calculator/",
+      "/faq/",
+      "/fire-calculator/",
+      "/guides/dividend-calculators-how-to/",
+      "/guides/schd-dividend-investing-basics/",
+      "/monthly-dividend-income-calculator/",
+      "/portfolio-dividend-yield-calculator/",
+      "/privacy-policy/",
+      "/real-return-calculator/",
+      "/safe-withdrawal-rate-calculator/",
+      "/schd-dividend-calculator/",
+      "/single-stock-dividend-calculator/",
+      "/terms-disclaimer/"
+    ],
+    "contentRoutes": [
+      {
+        "route": "/about/",
+        "httpStatus": 200
+      },
+      {
+        "route": "/contact/",
+        "httpStatus": 200
+      },
+      {
+        "route": "/privacy-policy/",
+        "httpStatus": 200
+      },
+      {
+        "route": "/terms-disclaimer/",
+        "httpStatus": 200
+      },
+      {
+        "route": "/faq/",
+        "httpStatus": 200
+      },
+      {
+        "route": "/guides/dividend-calculators-how-to/",
+        "httpStatus": 200
+      },
+      {
+        "route": "/guides/schd-dividend-investing-basics/",
+        "httpStatus": 200
+      }
+    ]
+  },
+  "responsive": [
+    {
+      "route": "/compound-interest-calculator/",
+      "width": 320,
+      "theme": "light",
+      "screenshot": "compound-interest-320-light-full.jpg",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        7.96,
+        5.64
+      ]
+    },
+    {
+      "route": "/compound-interest-calculator/",
+      "width": 768,
+      "theme": "light",
+      "screenshot": "compound-interest-768-light-full.jpg",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        7.96,
+        5.64
+      ]
+    },
+    {
+      "route": "/compound-interest-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "screenshot": "compound-interest-1440-light-full.jpg",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        7.96,
+        5.64
+      ]
+    },
+    {
+      "route": "/compound-interest-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "screenshot": "compound-interest-320-dark-full.jpg",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        8.92,
+        8.62
+      ]
+    },
+    {
+      "route": "/compound-interest-calculator/",
+      "width": 768,
+      "theme": "dark",
+      "screenshot": "compound-interest-768-dark-full.jpg",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        8.92,
+        8.62
+      ]
+    },
+    {
+      "route": "/compound-interest-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "screenshot": "compound-interest-1440-dark-full.jpg",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        8.92,
+        8.62
+      ]
+    },
+    {
+      "route": "/fire-calculator/",
+      "width": 320,
+      "theme": "light",
+      "screenshot": "fire-320-light-full.jpg",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        7.96,
+        5.64
+      ]
+    },
+    {
+      "route": "/fire-calculator/",
+      "width": 768,
+      "theme": "light",
+      "screenshot": "fire-768-light-full.jpg",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        7.96,
+        5.64
+      ]
+    },
+    {
+      "route": "/fire-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "screenshot": "fire-1440-light-full.jpg",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        7.96,
+        5.64
+      ]
+    },
+    {
+      "route": "/fire-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "screenshot": "fire-320-dark-full.jpg",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        8.92,
+        8.62
+      ]
+    },
+    {
+      "route": "/fire-calculator/",
+      "width": 768,
+      "theme": "dark",
+      "screenshot": "fire-768-dark-full.jpg",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        8.92,
+        8.62
+      ]
+    },
+    {
+      "route": "/fire-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "screenshot": "fire-1440-dark-full.jpg",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        8.92,
+        8.62
+      ]
+    },
+    {
+      "route": "/safe-withdrawal-rate-calculator/",
+      "width": 320,
+      "theme": "light",
+      "screenshot": "safe-withdrawal-320-light-full.jpg",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        7.96,
+        5.64
+      ]
+    },
+    {
+      "route": "/safe-withdrawal-rate-calculator/",
+      "width": 768,
+      "theme": "light",
+      "screenshot": "safe-withdrawal-768-light-full.jpg",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        7.96,
+        5.64
+      ]
+    },
+    {
+      "route": "/safe-withdrawal-rate-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "screenshot": "safe-withdrawal-1440-light-full.jpg",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        7.96,
+        5.64
+      ]
+    },
+    {
+      "route": "/safe-withdrawal-rate-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "screenshot": "safe-withdrawal-320-dark-full.jpg",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        8.92,
+        8.62
+      ]
+    },
+    {
+      "route": "/safe-withdrawal-rate-calculator/",
+      "width": 768,
+      "theme": "dark",
+      "screenshot": "safe-withdrawal-768-dark-full.jpg",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        8.92,
+        8.62
+      ]
+    },
+    {
+      "route": "/safe-withdrawal-rate-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "screenshot": "safe-withdrawal-1440-dark-full.jpg",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        8.92,
+        8.62
+      ]
+    },
+    {
+      "route": "/dca-calculator/",
+      "width": 320,
+      "theme": "light",
+      "screenshot": "dca-320-light-full.jpg",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        7.96,
+        5.64
+      ]
+    },
+    {
+      "route": "/dca-calculator/",
+      "width": 768,
+      "theme": "light",
+      "screenshot": "dca-768-light-full.jpg",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        7.96,
+        5.64
+      ]
+    },
+    {
+      "route": "/dca-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "screenshot": "dca-1440-light-full.jpg",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        7.96,
+        5.64
+      ]
+    },
+    {
+      "route": "/dca-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "screenshot": "dca-320-dark-full.jpg",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        8.92,
+        8.62
+      ]
+    },
+    {
+      "route": "/dca-calculator/",
+      "width": 768,
+      "theme": "dark",
+      "screenshot": "dca-768-dark-full.jpg",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        8.92,
+        8.62
+      ]
+    },
+    {
+      "route": "/dca-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "screenshot": "dca-1440-dark-full.jpg",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        8.92,
+        8.62
+      ]
+    },
+    {
+      "route": "/average-cost-calculator/",
+      "width": 320,
+      "theme": "light",
+      "screenshot": "average-cost-320-light-full.jpg",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": []
+    },
+    {
+      "route": "/average-cost-calculator/",
+      "width": 768,
+      "theme": "light",
+      "screenshot": "average-cost-768-light-full.jpg",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": []
+    },
+    {
+      "route": "/average-cost-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "screenshot": "average-cost-1440-light-full.jpg",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": []
+    },
+    {
+      "route": "/average-cost-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "screenshot": "average-cost-320-dark-full.jpg",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": []
+    },
+    {
+      "route": "/average-cost-calculator/",
+      "width": 768,
+      "theme": "dark",
+      "screenshot": "average-cost-768-dark-full.jpg",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": []
+    },
+    {
+      "route": "/average-cost-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "screenshot": "average-cost-1440-dark-full.jpg",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": []
+    }
+  ],
+  "axe": [
+    {
+      "route": "/compound-interest-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 36
+    },
+    {
+      "route": "/compound-interest-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 36
+    },
+    {
+      "route": "/compound-interest-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/compound-interest-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/compound-interest-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "validation",
+      "violations": [],
+      "passedRules": 36
+    },
+    {
+      "route": "/fire-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/fire-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/fire-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/fire-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/fire-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "validation",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/safe-withdrawal-rate-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/safe-withdrawal-rate-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/safe-withdrawal-rate-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/safe-withdrawal-rate-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/safe-withdrawal-rate-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "validation",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/dca-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 36
+    },
+    {
+      "route": "/dca-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 36
+    },
+    {
+      "route": "/dca-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 36
+    },
+    {
+      "route": "/dca-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 36
+    },
+    {
+      "route": "/dca-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "validation",
+      "violations": [],
+      "passedRules": 36
+    },
+    {
+      "route": "/average-cost-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/average-cost-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/average-cost-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/average-cost-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/average-cost-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "validation",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/average-cost-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "dynamic-blank-row",
+      "violations": [],
+      "passedRules": 32
+    }
+  ],
+  "network": {
+    "monitoredTests": 10,
+    "externalRequests": [],
+    "consoleProblems": [],
+    "failedRequests": []
+  }
+}

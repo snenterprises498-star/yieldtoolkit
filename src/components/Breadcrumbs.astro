@@ -1,0 +1,81 @@
+---
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+const trail: BreadcrumbItem[] = [{ label: 'Home', href: '/' }, ...items];
+---
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol class="breadcrumbs__list container">
+    {trail.map((item, index) => {
+      const isCurrent = index === trail.length - 1;
+      return (
+        <li class="breadcrumbs__item">
+          {index > 0 && <span class="breadcrumbs__separator" aria-hidden="true">/</span>}
+          {item.href && !isCurrent ? (
+            <a href={item.href}>{item.label}</a>
+          ) : (
+            <span aria-current={isCurrent ? 'page' : undefined}>{item.label}</span>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</nav>
+
+
+<style>
+  .breadcrumbs {
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .breadcrumbs__list {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+    padding-block: var(--space-1);
+    list-style: none;
+  }
+
+  .breadcrumbs__item {
+    display: inline-flex;
+    min-width: 0;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .breadcrumbs a {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+
+  .breadcrumbs a:hover {
+    color: var(--color-accent-ink);
+    text-decoration: underline;
+  }
+
+  .breadcrumbs__separator {
+    color: var(--color-text-subtle);
+  }
+
+  [aria-current='page'] {
+    color: var(--color-text);
+    font-weight: 550;
+  }
+</style>

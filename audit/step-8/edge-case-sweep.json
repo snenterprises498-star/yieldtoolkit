@@ -1,0 +1,833 @@
+{
+  "routeCount": 15,
+  "caseCount": 75,
+  "pageErrors": [],
+  "failed": [],
+  "results": [
+    {
+      "route": "/schd-dividend-calculator/",
+      "cases": {
+        "empty": {
+          "pass": true,
+          "invalid": "true",
+          "field": "schd-shares",
+          "error": "Enter the number of SCHD shares.",
+          "status": "Check the highlighted field. Results still show your last valid projection.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$7,270.98"
+        },
+        "zero": {
+          "pass": true,
+          "invalid": "true",
+          "field": "schd-shares",
+          "error": "Enter a number greater than 0.",
+          "status": "Check the highlighted field. Results still show your last valid projection.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$7,270.98"
+        },
+        "negative": {
+          "pass": true,
+          "invalid": "true",
+          "field": "schd-shares",
+          "error": "Enter a number greater than 0.",
+          "status": "Check the highlighted field. Results still show your last valid projection.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$7,270.98"
+        },
+        "decimal": {
+          "pass": true,
+          "invalid": "false",
+          "field": "schd-shares",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$908.87"
+        },
+        "huge": {
+          "pass": true,
+          "invalid": "false",
+          "field": "schd-shares",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$72,709,766,570.30"
+        }
+      }
+    },
+    {
+      "route": "/drip-calculator/",
+      "cases": {
+        "empty": {
+          "pass": true,
+          "invalid": "true",
+          "field": "drip-shares",
+          "error": "Enter your starting number of shares.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$5,592.18"
+        },
+        "zero": {
+          "pass": true,
+          "invalid": "true",
+          "field": "drip-shares",
+          "error": "Initial shares must be greater than 0.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$5,592.18"
+        },
+        "negative": {
+          "pass": true,
+          "invalid": "true",
+          "field": "drip-shares",
+          "error": "Initial shares must be greater than 0.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$5,592.18"
+        },
+        "decimal": {
+          "pass": true,
+          "invalid": "false",
+          "field": "drip-shares",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$699.02"
+        },
+        "huge": {
+          "pass": true,
+          "invalid": "false",
+          "field": "drip-shares",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$55,921,811,391.59"
+        }
+      }
+    },
+    {
+      "route": "/monthly-dividend-income-calculator/",
+      "cases": {
+        "empty": {
+          "pass": true,
+          "invalid": "true",
+          "field": "monthly-target",
+          "error": "Enter your target monthly dividend income.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$150,000.00"
+        },
+        "zero": {
+          "pass": true,
+          "invalid": "false",
+          "field": "monthly-target",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$0.00"
+        },
+        "negative": {
+          "pass": true,
+          "invalid": "true",
+          "field": "monthly-target",
+          "error": "Monthly income cannot be negative.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$150,000.00"
+        },
+        "decimal": {
+          "pass": true,
+          "invalid": "false",
+          "field": "monthly-target",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$3,750.00"
+        },
+        "huge": {
+          "pass": true,
+          "invalid": "false",
+          "field": "monthly-target",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$300,000,000,000.00"
+        }
+      }
+    },
+    {
+      "route": "/portfolio-dividend-yield-calculator/",
+      "cases": {
+        "empty": {
+          "pass": true,
+          "invalid": "true",
+          "field": "portfolio-dividends",
+          "error": "Enter total annual dividends (use 0 for none).",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "4.00%"
+        },
+        "zero": {
+          "pass": true,
+          "invalid": "false",
+          "field": "portfolio-dividends",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "0.00%"
+        },
+        "negative": {
+          "pass": true,
+          "invalid": "true",
+          "field": "portfolio-dividends",
+          "error": "Annual dividends cannot be negative.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "4.00%"
+        },
+        "decimal": {
+          "pass": true,
+          "invalid": "false",
+          "field": "portfolio-dividends",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "0.04%"
+        },
+        "huge": {
+          "pass": true,
+          "invalid": "false",
+          "field": "portfolio-dividends",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "3,333,333.33%"
+        }
+      }
+    },
+    {
+      "route": "/single-stock-dividend-calculator/",
+      "cases": {
+        "empty": {
+          "pass": true,
+          "invalid": "true",
+          "field": "stock-price",
+          "error": "Enter the share price.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$400.00"
+        },
+        "zero": {
+          "pass": true,
+          "invalid": "true",
+          "field": "stock-price",
+          "error": "Price must be greater than 0",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$400.00"
+        },
+        "negative": {
+          "pass": true,
+          "invalid": "true",
+          "field": "stock-price",
+          "error": "Price must be greater than 0",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$400.00"
+        },
+        "decimal": {
+          "pass": true,
+          "invalid": "false",
+          "field": "stock-price",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$1,600.00"
+        },
+        "huge": {
+          "pass": true,
+          "invalid": "false",
+          "field": "stock-investment",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$40,000,000.00"
+        }
+      }
+    },
+    {
+      "route": "/compound-interest-calculator/",
+      "cases": {
+        "empty": {
+          "pass": true,
+          "invalid": "true",
+          "field": "compound-principal",
+          "error": "Enter your starting principal (use 0 for none).",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$20,096.61"
+        },
+        "zero": {
+          "pass": true,
+          "invalid": "false",
+          "field": "compound-principal",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$0.00"
+        },
+        "negative": {
+          "pass": true,
+          "invalid": "true",
+          "field": "compound-principal",
+          "error": "Principal cannot be negative.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$20,096.61"
+        },
+        "decimal": {
+          "pass": true,
+          "invalid": "false",
+          "field": "compound-principal",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$25.12"
+        },
+        "huge": {
+          "pass": true,
+          "invalid": "false",
+          "field": "compound-principal",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$2,009,661,376.70"
+        }
+      }
+    },
+    {
+      "route": "/fire-calculator/",
+      "cases": {
+        "empty": {
+          "pass": true,
+          "invalid": "true",
+          "field": "fire-expenses",
+          "error": "Enter your expected annual retirement expenses.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$1,000,000.00"
+        },
+        "zero": {
+          "pass": true,
+          "invalid": "true",
+          "field": "fire-expenses",
+          "error": "Annual expenses must be greater than 0.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$1,000,000.00"
+        },
+        "negative": {
+          "pass": true,
+          "invalid": "true",
+          "field": "fire-expenses",
+          "error": "Annual expenses must be greater than 0.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$1,000,000.00"
+        },
+        "decimal": {
+          "pass": true,
+          "invalid": "false",
+          "field": "fire-expenses",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$312.50"
+        },
+        "huge": {
+          "pass": true,
+          "invalid": "false",
+          "field": "fire-current",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$1,000,000.00"
+        }
+      }
+    },
+    {
+      "route": "/safe-withdrawal-rate-calculator/",
+      "cases": {
+        "empty": {
+          "pass": true,
+          "invalid": "true",
+          "field": "swr-corpus",
+          "error": "Enter your retirement corpus.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$40,000.00"
+        },
+        "zero": {
+          "pass": true,
+          "invalid": "true",
+          "field": "swr-corpus",
+          "error": "Retirement corpus must be greater than 0.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$40,000.00"
+        },
+        "negative": {
+          "pass": true,
+          "invalid": "true",
+          "field": "swr-corpus",
+          "error": "Retirement corpus must be greater than 0.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$40,000.00"
+        },
+        "decimal": {
+          "pass": true,
+          "invalid": "false",
+          "field": "swr-corpus",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$0.50"
+        },
+        "huge": {
+          "pass": true,
+          "invalid": "false",
+          "field": "swr-corpus",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$40,000,000.00"
+        }
+      }
+    },
+    {
+      "route": "/dca-calculator/",
+      "cases": {
+        "empty": {
+          "pass": true,
+          "invalid": "true",
+          "field": "dca-amount",
+          "error": "Enter the amount invested each period (use 0 for none).",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$260,463.33"
+        },
+        "zero": {
+          "pass": true,
+          "invalid": "false",
+          "field": "dca-amount",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$0.00"
+        },
+        "negative": {
+          "pass": true,
+          "invalid": "true",
+          "field": "dca-amount",
+          "error": "Periodic investment cannot be negative.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$260,463.33"
+        },
+        "decimal": {
+          "pass": true,
+          "invalid": "false",
+          "field": "dca-amount",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$6,511.58"
+        },
+        "huge": {
+          "pass": true,
+          "invalid": "false",
+          "field": "dca-amount",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$520,926,659,825.52"
+        }
+      }
+    },
+    {
+      "route": "/average-cost-calculator/",
+      "cases": {
+        "empty": {
+          "pass": true,
+          "invalid": "true",
+          "field": "lot-shares-0",
+          "error": "Enter the shares bought in this row.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$53.3333"
+        },
+        "zero": {
+          "pass": true,
+          "invalid": "true",
+          "field": "lot-shares-0",
+          "error": "Shares must be greater than 0.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$53.3333"
+        },
+        "negative": {
+          "pass": true,
+          "invalid": "true",
+          "field": "lot-shares-0",
+          "error": "Shares must be greater than 0.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$53.3333"
+        },
+        "decimal": {
+          "pass": true,
+          "invalid": "false",
+          "field": "lot-shares-0",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$52.8571"
+        },
+        "huge": {
+          "pass": true,
+          "invalid": "false",
+          "field": "lot-shares-0",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$50.0000"
+        }
+      }
+    },
+    {
+      "route": "/dividend-nest-egg-calculator/",
+      "cases": {
+        "empty": {
+          "pass": true,
+          "invalid": "true",
+          "field": "nest-corpus",
+          "error": "Enter a target corpus.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$20,000.00"
+        },
+        "zero": {
+          "pass": true,
+          "invalid": "false",
+          "field": "nest-corpus",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$0.00"
+        },
+        "negative": {
+          "pass": true,
+          "invalid": "true",
+          "field": "nest-corpus",
+          "error": "Corpus cannot be negative.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$20,000.00"
+        },
+        "decimal": {
+          "pass": true,
+          "invalid": "false",
+          "field": "nest-corpus",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$0.50"
+        },
+        "huge": {
+          "pass": true,
+          "invalid": "false",
+          "field": "nest-corpus",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$40,000,000.00"
+        }
+      }
+    },
+    {
+      "route": "/401k-calculator/",
+      "cases": {
+        "empty": {
+          "pass": true,
+          "invalid": "true",
+          "field": "k-salary",
+          "error": "Enter annual salary.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$685,430.13"
+        },
+        "zero": {
+          "pass": true,
+          "invalid": "false",
+          "field": "k-salary",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$193,484.22"
+        },
+        "negative": {
+          "pass": true,
+          "invalid": "true",
+          "field": "k-salary",
+          "error": "Salary cannot be negative.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$685,430.13"
+        },
+        "decimal": {
+          "pass": true,
+          "invalid": "false",
+          "field": "k-salary",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$193,561.09"
+        },
+        "huge": {
+          "pass": true,
+          "invalid": "false",
+          "field": "k-salary",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$6,149,517,332.41"
+        }
+      }
+    },
+    {
+      "route": "/real-return-calculator/",
+      "cases": {
+        "empty": {
+          "pass": true,
+          "invalid": "true",
+          "field": "real-nominal",
+          "error": "Enter a nominal return.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "4.8544%"
+        },
+        "zero": {
+          "pass": true,
+          "invalid": "false",
+          "field": "real-nominal",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "-2.9126%"
+        },
+        "negative": {
+          "pass": true,
+          "invalid": "true",
+          "field": "real-inflation",
+          "error": "Inflation must be greater than -100%.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "4.8544%"
+        },
+        "decimal": {
+          "pass": true,
+          "invalid": "false",
+          "field": "real-nominal",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "9.2233%"
+        },
+        "huge": {
+          "pass": true,
+          "invalid": "false",
+          "field": "real-amount",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "4.8544%"
+        }
+      }
+    },
+    {
+      "route": "/dividend-growth-calculator/",
+      "cases": {
+        "empty": {
+          "pass": true,
+          "invalid": "true",
+          "field": "dg-dps",
+          "error": "Enter current annual DPS.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$200.57"
+        },
+        "zero": {
+          "pass": true,
+          "invalid": "true",
+          "field": "dg-dps",
+          "error": "Annual DPS must be greater than 0.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$200.57"
+        },
+        "negative": {
+          "pass": true,
+          "invalid": "true",
+          "field": "dg-dps",
+          "error": "Annual DPS must be greater than 0.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$200.57"
+        },
+        "decimal": {
+          "pass": true,
+          "invalid": "false",
+          "field": "dg-dps",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$2,238.56"
+        },
+        "huge": {
+          "pass": true,
+          "invalid": "false",
+          "field": "dg-shares",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$2,005,749,420.13"
+        }
+      }
+    },
+    {
+      "route": "/capital-gains-calculator/",
+      "cases": {
+        "empty": {
+          "pass": true,
+          "invalid": "true",
+          "field": "cg-buy",
+          "error": "Enter a purchase price.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$1,500.00"
+        },
+        "zero": {
+          "pass": true,
+          "invalid": "true",
+          "field": "cg-buy",
+          "error": "Purchase price must be greater than 0.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$1,500.00"
+        },
+        "negative": {
+          "pass": true,
+          "invalid": "true",
+          "field": "cg-buy",
+          "error": "Purchase price must be greater than 0.",
+          "status": "Check the highlighted field. Results still show your last valid result.",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$1,500.00"
+        },
+        "decimal": {
+          "pass": true,
+          "invalid": "false",
+          "field": "cg-buy",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$3,250.00"
+        },
+        "huge": {
+          "pass": true,
+          "invalid": "false",
+          "field": "cg-shares",
+          "error": "",
+          "status": "",
+          "nonFinite": false,
+          "scientific": false,
+          "visibleOutput": "$15,000,000,000.00"
+        }
+      }
+    }
+  ]
+}

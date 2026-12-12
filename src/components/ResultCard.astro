@@ -1,0 +1,192 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  primaryLabel: string;
+  primaryValue: string;
+  primaryNote: string;
+  footerNote?: string;
+}
+
+const {
+  eyebrow = 'Your estimate',
+  title = 'Projection results',
+  primaryLabel,
+  primaryValue,
+  primaryNote,
+  footerNote = 'Illustrative projection · USD · Before taxes',
+} = Astro.props;
+---
+
+<div class="result-card" data-result-card>
+  <header class="result-card__header">
+    <div>
+      <p class="result-card__eyebrow">{eyebrow}</p>
+      <h2>{title}</h2>
+    </div>
+    <button class="result-card__reset" type="button" data-tool-reset>
+      <Icon name="reset" size={16} />
+      <span>Reset</span>
+    </button>
+  </header>
+
+  <p class="result-card__status" data-tool-status data-state="info" role="status" aria-live="polite" hidden></p>
+
+  <div class="result-card__primary">
+    <span class="result-card__primary-label" data-result-value="primary-label">{primaryLabel}</span>
+    <strong class="result-card__primary-value" data-result-value="primary-value">{primaryValue}</strong>
+    <p class="result-card__primary-note" data-result-value="primary-note">{primaryNote}</p>
+  </div>
+
+  <slot />
+
+  <footer class="result-card__footer">
+    <button class="result-card__copy" type="button" data-copy-result>
+      <Icon name="copy" size={17} />
+      <span data-copy-label>Copy result</span>
+    </button>
+    <span class="visually-hidden" data-copy-status role="status" aria-live="polite"></span>
+    <p>{footerNote}</p>
+  </footer>
+</div>
+
+<style>
+  .result-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border-strong);
+    border-top: 4px solid var(--color-accent);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .result-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-4) clamp(var(--space-4), 3vw, var(--space-6));
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .result-card__eyebrow {
+    color: var(--color-accent-ink);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .result-card__header h2 {
+    margin-top: 2px;
+    font-size: var(--text-base);
+    font-weight: 650;
+  }
+
+  .result-card__reset {
+    display: inline-flex;
+    min-width: 82px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding-inline: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .result-card__reset:hover {
+    border-color: var(--color-border-strong);
+    background: var(--color-surface-subtle);
+    color: var(--color-text);
+  }
+
+  .result-card__status {
+    margin: var(--space-4) clamp(var(--space-4), 3vw, var(--space-6)) 0;
+    padding: var(--space-3);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius-xs);
+    background: var(--color-accent-soft);
+    color: var(--color-text);
+    font-size: var(--text-xs);
+    line-height: 1.5;
+  }
+
+  .result-card__status[data-state='warning'] {
+    border-left-color: var(--color-ochre);
+  }
+
+  .result-card__primary {
+    padding: var(--space-5) clamp(var(--space-4), 3vw, var(--space-6));
+    background: var(--color-surface-subtle);
+  }
+
+  .result-card__primary-label {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .result-card__primary-value {
+    display: block;
+    margin-block: var(--space-1);
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: clamp(2.45rem, 6vw, 3.55rem);
+    font-weight: 550;
+    letter-spacing: -0.035em;
+    line-height: 1.06;
+    overflow-wrap: anywhere;
+  }
+
+  .result-card__primary-note {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    line-height: 1.55;
+  }
+
+  .result-card__footer {
+    padding: var(--space-4) clamp(var(--space-4), 3vw, var(--space-6));
+    border-top: 1px solid var(--color-border);
+  }
+
+  .result-card__copy {
+    display: inline-flex;
+    width: 100%;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    font-weight: 650;
+    transition:
+      border-color var(--duration-fast) var(--ease-standard),
+      background-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .result-card__copy:hover {
+    border-color: var(--color-accent);
+    background: var(--color-surface-subtle);
+  }
+
+  .result-card__footer > p {
+    margin-top: var(--space-3);
+    color: var(--color-text-muted);
+    font-size: 0.6875rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+</style>

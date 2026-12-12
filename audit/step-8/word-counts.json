@@ -1,0 +1,134 @@
+[
+  {
+    "route": "/401k-calculator/",
+    "words": 650,
+    "minimum": 400,
+    "pass": true
+  },
+  {
+    "route": "/about/",
+    "words": 495,
+    "minimum": 400,
+    "pass": true
+  },
+  {
+    "route": "/average-cost-calculator/",
+    "words": 755,
+    "minimum": 400,
+    "pass": true
+  },
+  {
+    "route": "/capital-gains-calculator/",
+    "words": 619,
+    "minimum": 400,
+    "pass": true
+  },
+  {
+    "route": "/compound-interest-calculator/",
+    "words": 768,
+    "minimum": 400,
+    "pass": true
+  },
+  {
+    "route": "/contact/",
+    "words": 216,
+    "minimum": null,
+    "pass": true
+  },
+  {
+    "route": "/dca-calculator/",
+    "words": 779,
+    "minimum": 400,
+    "pass": true
+  },
+  {
+    "route": "/dividend-growth-calculator/",
+    "words": 646,
+    "minimum": 400,
+    "pass": true
+  },
+  {
+    "route": "/dividend-nest-egg-calculator/",
+    "words": 643,
+    "minimum": 400,
+    "pass": true
+  },
+  {
+    "route": "/drip-calculator/",
+    "words": 637,
+    "minimum": 400,
+    "pass": true
+  },
+  {
+    "route": "/faq/",
+    "words": 517,
+    "minimum": null,
+    "pass": true
+  },
+  {
+    "route": "/fire-calculator/",
+    "words": 773,
+    "minimum": 400,
+    "pass": true
+  },
+  {
+    "route": "/guides/dividend-calculators-how-to/",
+    "words": 1390,
+    "minimum": 1200,
+    "pass": true
+  },
+  {
+    "route": "/guides/schd-dividend-investing-basics/",
+    "words": 1254,
+    "minimum": 1200,
+    "pass": true
+  },
+  {
+    "route": "/monthly-dividend-income-calculator/",
+    "words": 682,
+    "minimum": 400,
+    "pass": true
+  },
+  {
+    "route": "/portfolio-dividend-yield-calculator/",
+    "words": 673,
+    "minimum": 400,
+    "pass": true
+  },
+  {
+    "route": "/privacy-policy/",
+    "words": 627,
+    "minimum": null,
+    "pass": true
+  },
+  {
+    "route": "/real-return-calculator/",
+    "words": 611,
+    "minimum": 400,
+    "pass": true
+  },
+  {
+    "route": "/safe-withdrawal-rate-calculator/",
+    "words": 735,
+    "minimum": 400,
+    "pass": true
+  },
+  {
+    "route": "/schd-dividend-calculator/",
+    "words": 595,
+    "minimum": 400,
+    "pass": true
+  },
+  {
+    "route": "/single-stock-dividend-calculator/",
+    "words": 657,
+    "minimum": 400,
+    "pass": true
+  },
+  {
+    "route": "/terms-disclaimer/",
+    "words": 480,
+    "minimum": null,
+    "pass": true
+  }
+]

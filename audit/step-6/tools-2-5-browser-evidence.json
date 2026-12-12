@@ -1,0 +1,678 @@
+{
+  "dripInteraction": {
+    "debounce": {
+      "before": "$5,592.18",
+      "immediate": "$5,592.18",
+      "after": "$11,184.36",
+      "waitMs": 188
+    },
+    "fixedPrice": {
+      "shares": "104.0604",
+      "drip": "$2,601.51",
+      "noDripTotal": "$2,600.00",
+      "extra": "$1.51"
+    },
+    "investment5000": {
+      "shares": "208.1208",
+      "value": "$5,203.02"
+    },
+    "resetAndCopy": true
+  },
+  "monthlyInteraction": {
+    "debounce": {
+      "before": "$100,000.00",
+      "immediate": "$100,000.00",
+      "after": "$200,000.00",
+      "waitMs": 184
+    },
+    "target1000At6": "$200,000.00",
+    "zeroYieldError": "Yield must be greater than 0",
+    "reverseDefault": "$500.00/month · $6,000.00/year",
+    "investment200000At6": "$666.67/month · $8,000.00/year",
+    "resetAndCopy": true
+  },
+  "portfolioInteraction": {
+    "debounce": {
+      "before": "4.00%",
+      "immediate": "4.00%",
+      "after": "2.00%",
+      "waitMs": 182
+    },
+    "defaultVerdict": "at the top of the 3–4% common benchmark range",
+    "sixMonthPace": "$200.00 / month · 8.00%",
+    "optionalCostHidesRows": true,
+    "valueAndCostGuards": true,
+    "resetAndCopy": true
+  },
+  "singleStockInteraction": {
+    "debounce": {
+      "before": "$400.00",
+      "immediate": "$400.00",
+      "after": "$800.00",
+      "waitMs": 185
+    },
+    "arithmeticCorrection": "$50 price / $2 DPS = 4% yield = $40 per $1,000 (user confirmed)",
+    "derivedQuarterlyDps": true,
+    "zeroInvestmentSafe": true,
+    "resetAndCopy": true
+  },
+  "clipboardFallback": [
+    {
+      "route": "/drip-calculator/",
+      "copiedPrimary": "$5,592.18",
+      "temporaryTextareaRemoved": true
+    },
+    {
+      "route": "/monthly-dividend-income-calculator/",
+      "copiedPrimary": "$150,000.00",
+      "temporaryTextareaRemoved": true
+    },
+    {
+      "route": "/portfolio-dividend-yield-calculator/",
+      "copiedPrimary": "4.00%",
+      "temporaryTextareaRemoved": true
+    },
+    {
+      "route": "/single-stock-dividend-calculator/",
+      "copiedPrimary": "$400.00",
+      "temporaryTextareaRemoved": true
+    }
+  ],
+  "contentAndCluster": {
+    "pages": [
+      {
+        "route": "/drip-calculator/",
+        "title": "DRIP Calculator — Dividend Reinvestment Growth | YieldToolkit",
+        "words": 633,
+        "faqs": 5,
+        "related": [
+          "/schd-dividend-calculator/",
+          "/dividend-growth-calculator/"
+        ]
+      },
+      {
+        "route": "/monthly-dividend-income-calculator/",
+        "title": "Monthly Dividend Income Calculator — Find Your Number | YieldToolkit",
+        "words": 678,
+        "faqs": 5,
+        "related": [
+          "/portfolio-dividend-yield-calculator/",
+          "/single-stock-dividend-calculator/",
+          "/dividend-nest-egg-calculator/"
+        ]
+      },
+      {
+        "route": "/portfolio-dividend-yield-calculator/",
+        "title": "Portfolio Dividend Yield Calculator (Free Online) | YieldToolkit",
+        "words": 669,
+        "faqs": 5,
+        "related": [
+          "/monthly-dividend-income-calculator/",
+          "/single-stock-dividend-calculator/"
+        ]
+      },
+      {
+        "route": "/single-stock-dividend-calculator/",
+        "title": "Single Stock Dividend Calculator — Yield & Income | YieldToolkit",
+        "words": 653,
+        "faqs": 5,
+        "related": [
+          "/monthly-dividend-income-calculator/",
+          "/portfolio-dividend-yield-calculator/",
+          "/average-cost-calculator/",
+          "/capital-gains-calculator/"
+        ]
+      }
+    ],
+    "graph": {
+      "/schd-dividend-calculator/": [
+        "/drip-calculator/",
+        "/dividend-growth-calculator/"
+      ],
+      "/drip-calculator/": [
+        "/schd-dividend-calculator/",
+        "/dividend-growth-calculator/"
+      ],
+      "/monthly-dividend-income-calculator/": [
+        "/portfolio-dividend-yield-calculator/",
+        "/single-stock-dividend-calculator/",
+        "/dividend-nest-egg-calculator/"
+      ],
+      "/portfolio-dividend-yield-calculator/": [
+        "/monthly-dividend-income-calculator/",
+        "/single-stock-dividend-calculator/"
+      ],
+      "/single-stock-dividend-calculator/": [
+        "/monthly-dividend-income-calculator/",
+        "/portfolio-dividend-yield-calculator/",
+        "/average-cost-calculator/",
+        "/capital-gains-calculator/"
+      ]
+    },
+    "homepageLiveLinks": [
+      "/schd-dividend-calculator/",
+      "/monthly-dividend-income-calculator/",
+      "/portfolio-dividend-yield-calculator/",
+      "/single-stock-dividend-calculator/",
+      "/dividend-growth-calculator/",
+      "/dividend-nest-egg-calculator/",
+      "/drip-calculator/",
+      "/compound-interest-calculator/",
+      "/dca-calculator/",
+      "/average-cost-calculator/",
+      "/fire-calculator/",
+      "/safe-withdrawal-rate-calculator/",
+      "/401k-calculator/",
+      "/real-return-calculator/",
+      "/capital-gains-calculator/"
+    ],
+    "incomingClusterLinks": {
+      "/schd-dividend-calculator/": 1,
+      "/drip-calculator/": 1,
+      "/monthly-dividend-income-calculator/": 2,
+      "/portfolio-dividend-yield-calculator/": 2,
+      "/single-stock-dividend-calculator/": 2
+    },
+    "sitemapUrls": [
+      "/",
+      "/401k-calculator/",
+      "/about/",
+      "/average-cost-calculator/",
+      "/capital-gains-calculator/",
+      "/compound-interest-calculator/",
+      "/contact/",
+      "/dca-calculator/",
+      "/dividend-growth-calculator/",
+      "/dividend-nest-egg-calculator/",
+      "/drip-calculator/",
+      "/faq/",
+      "/fire-calculator/",
+      "/guides/dividend-calculators-how-to/",
+      "/guides/schd-dividend-investing-basics/",
+      "/monthly-dividend-income-calculator/",
+      "/portfolio-dividend-yield-calculator/",
+      "/privacy-policy/",
+      "/real-return-calculator/",
+      "/safe-withdrawal-rate-calculator/",
+      "/schd-dividend-calculator/",
+      "/single-stock-dividend-calculator/",
+      "/terms-disclaimer/"
+    ]
+  },
+  "responsive": [
+    {
+      "route": "/drip-calculator/",
+      "width": 320,
+      "theme": "light",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        7.96,
+        5.64
+      ]
+    },
+    {
+      "route": "/drip-calculator/",
+      "width": 768,
+      "theme": "light",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        7.96,
+        5.64
+      ]
+    },
+    {
+      "route": "/drip-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        7.96,
+        5.64
+      ]
+    },
+    {
+      "route": "/drip-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        8.92,
+        8.62
+      ]
+    },
+    {
+      "route": "/drip-calculator/",
+      "width": 768,
+      "theme": "dark",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        8.92,
+        8.62
+      ]
+    },
+    {
+      "route": "/drip-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": [
+        8.92,
+        8.62
+      ]
+    },
+    {
+      "route": "/monthly-dividend-income-calculator/",
+      "width": 320,
+      "theme": "light",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": []
+    },
+    {
+      "route": "/monthly-dividend-income-calculator/",
+      "width": 768,
+      "theme": "light",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": []
+    },
+    {
+      "route": "/monthly-dividend-income-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": []
+    },
+    {
+      "route": "/monthly-dividend-income-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": []
+    },
+    {
+      "route": "/monthly-dividend-income-calculator/",
+      "width": 768,
+      "theme": "dark",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": []
+    },
+    {
+      "route": "/monthly-dividend-income-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": []
+    },
+    {
+      "route": "/portfolio-dividend-yield-calculator/",
+      "width": 320,
+      "theme": "light",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": []
+    },
+    {
+      "route": "/portfolio-dividend-yield-calculator/",
+      "width": 768,
+      "theme": "light",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": []
+    },
+    {
+      "route": "/portfolio-dividend-yield-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": []
+    },
+    {
+      "route": "/portfolio-dividend-yield-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": []
+    },
+    {
+      "route": "/portfolio-dividend-yield-calculator/",
+      "width": 768,
+      "theme": "dark",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": []
+    },
+    {
+      "route": "/portfolio-dividend-yield-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": []
+    },
+    {
+      "route": "/single-stock-dividend-calculator/",
+      "width": 320,
+      "theme": "light",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": []
+    },
+    {
+      "route": "/single-stock-dividend-calculator/",
+      "width": 768,
+      "theme": "light",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": []
+    },
+    {
+      "route": "/single-stock-dividend-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": []
+    },
+    {
+      "route": "/single-stock-dividend-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": []
+    },
+    {
+      "route": "/single-stock-dividend-calculator/",
+      "width": 768,
+      "theme": "dark",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": []
+    },
+    {
+      "route": "/single-stock-dividend-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [],
+      "expandedOverflow": false,
+      "curveContrasts": []
+    }
+  ],
+  "axe": [
+    {
+      "route": "/drip-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/drip-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/drip-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 34
+    },
+    {
+      "route": "/drip-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 34
+    },
+    {
+      "route": "/drip-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "validation",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/monthly-dividend-income-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/monthly-dividend-income-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/monthly-dividend-income-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/monthly-dividend-income-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/monthly-dividend-income-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "validation",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/portfolio-dividend-yield-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/portfolio-dividend-yield-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/portfolio-dividend-yield-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/portfolio-dividend-yield-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/portfolio-dividend-yield-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "validation",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/single-stock-dividend-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/single-stock-dividend-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/single-stock-dividend-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/single-stock-dividend-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/single-stock-dividend-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "validation",
+      "violations": [],
+      "passedRules": 32
+    }
+  ],
+  "network": {
+    "monitoredTests": 8,
+    "externalRequests": [],
+    "consoleProblems": [],
+    "failedRequests": []
+  }
+}

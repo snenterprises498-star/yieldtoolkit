@@ -1,0 +1,181 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import ToolForm from '../../components/ToolForm.astro';
+import NumberField from '../../components/NumberField.astro';
+import ResultCard from '../../components/ResultCard.astro';
+import MetricSection from '../../components/MetricSection.astro';
+import ResultBreakdown from '../../components/ResultBreakdown.astro';
+import GrowthChart from '../../components/GrowthChart.astro';
+import ToolArticle from '../../components/ToolArticle.astro';
+import {
+  SAFE_WITHDRAWAL_DATA_LAST_UPDATED,
+  SAFE_WITHDRAWAL_DEFAULT_FORM_STATE,
+  SAFE_WITHDRAWAL_DEFAULT_INPUTS,
+  calculateSafeWithdrawal,
+} from '../../lib/calculators/safe-withdrawal';
+import { createSafeWithdrawalViewModel } from '../../lib/calculators/safe-withdrawal-view';
+
+const view = createSafeWithdrawalViewModel(
+  SAFE_WITHDRAWAL_DEFAULT_INPUTS,
+  calculateSafeWithdrawal(SAFE_WITHDRAWAL_DEFAULT_INPUTS),
+);
+const v = (key: string) => view.values[key] ?? '';
+const label = (key: string) => view.labels?.[key] ?? '';
+
+const faqs = [
+  {
+    question: 'How does the 4% rule work in this calculator?',
+    answer: 'Year-1 spending equals 4% of the starting corpus, or $40,000 on $1,000,000. Later withdrawals rise with your inflation input so the nominal amount is intended to preserve the same real purchasing power.',
+  },
+  {
+    question: 'Why does the corpus grow even while I withdraw?',
+    answer: 'When portfolio earnings exceed the scheduled withdrawal, the remaining balance grows. Each year the model credits the assumed annual return first and then subtracts that year’s withdrawal.',
+  },
+  {
+    question: 'Is the annual return guaranteed or adjusted for volatility?',
+    answer: 'Neither. It is a constant annual illustration. Real returns vary, and poor returns early in retirement can cause much worse outcomes than the same average return arriving in a different order.',
+  },
+  {
+    question: 'What does a projected depletion year mean?',
+    answer: 'It is the first year the balance cannot cover the modeled return-and-withdrawal schedule and falls to zero. Later rows retain a zero balance and show scheduled withdrawals only to illustrate the unfunded spending path.',
+  },
+  {
+    question: 'Should everyone use a 4% withdrawal rate?',
+    answer: 'No. Time horizon, asset allocation, fees, taxes, flexibility, guaranteed income, and legacy goals all matter. Early retirees or conservative investors often explore lower initial rates with a professional.',
+  },
+];
+---
+
+<ToolLayout
+  schemaFaqs={faqs}
+  toolId="safe-withdrawal"
+  seoTitle="Safe Withdrawal Rate Calculator | YieldToolkit"
+  h1="Safe Withdrawal Rate Calculator"
+  description="Model inflation-adjusted retirement withdrawals year by year. See initial income, every nominal withdrawal and balance, and the first projected depletion year."
+  metaDescription="Illustrate inflation-adjusted retirement withdrawals and balances over time. Change the rate and assumptions."
+  eyebrow="Retirement & returns · Calculator 08"
+  toolNumber="08"
+  lastUpdated={SAFE_WITHDRAWAL_DATA_LAST_UPDATED}
+  pathname="/safe-withdrawal-rate-calculator/"
+>
+  <ToolForm
+    slot="form"
+    title="Test a retirement withdrawal schedule"
+    lastUpdated={SAFE_WITHDRAWAL_DATA_LAST_UPDATED}
+    note="Smoothed annual-return illustration, not a historical sequence simulation. Return is credited before each year’s withdrawal."
+  >
+    <fieldset class="form-section">
+      <legend><span>01</span> Corpus & spending</legend>
+      <div class="form-grid">
+        <NumberField id="swr-corpus" name="corpus" label="Retirement corpus" value={SAFE_WITHDRAWAL_DEFAULT_FORM_STATE.corpus} prefix="$" suffix="USD" unitLabel="US dollars" helper="Invested balance at the start of retirement." />
+        <NumberField id="swr-rate" name="withdrawalRatePercent" label="Initial withdrawal rate" value={SAFE_WITHDRAWAL_DEFAULT_FORM_STATE.withdrawalRatePercent} suffix="%" unitLabel="percent of starting corpus" helper="Year-1 withdrawal = corpus × this rate." />
+        <NumberField id="swr-years" name="years" label="Retirement horizon" value={SAFE_WITHDRAWAL_DEFAULT_FORM_STATE.years} suffix="years" unitLabel="years" step="1" helper="Whole years, from 1 to 50." />
+      </div>
+    </fieldset>
+    <fieldset class="form-section">
+      <legend><span>02</span> Inflation & portfolio return</legend>
+      <div class="form-grid">
+        <NumberField id="swr-inflation" name="inflationPercent" label="Annual inflation" value={SAFE_WITHDRAWAL_DEFAULT_FORM_STATE.inflationPercent} suffix="%" unitLabel="percent per year" helper="Annual increase in nominal withdrawals." />
+        <NumberField id="swr-return" name="annualReturnPercent" label="Assumed annual return" value={SAFE_WITHDRAWAL_DEFAULT_FORM_STATE.annualReturnPercent} suffix="%" unitLabel="percent per year" helper="Constant annual return; negative stress tests are allowed." />
+      </div>
+    </fieldset>
+  </ToolForm>
+
+  <ResultCard
+    slot="results"
+    title="Withdrawal sustainability"
+    primaryLabel={v('primary-label')}
+    primaryValue={v('primary-value')}
+    primaryNote={v('primary-note')}
+    footerNote="Constant-return illustration · USD · Before taxes and fees"
+  >
+    <MetricSection
+      id="swr-income-title"
+      title="Income & longevity"
+      badge={v('horizon-badge')}
+      badgeKey="horizon-badge"
+      note="Nominal withdrawals preserve illustrated real purchasing power"
+      items={[
+        { key: 'monthly-income', label: 'Monthly avg.', value: v('monthly-income') },
+        { key: 'final-withdrawal', label: label('final-withdrawal'), labelKey: 'final-withdrawal', value: v('final-withdrawal') },
+        { key: 'final-balance', label: label('final-balance'), labelKey: 'final-balance', value: v('final-balance') },
+      ]}
+    />
+    <ResultBreakdown
+      id="swr-detail-title"
+      title="Schedule checkpoints"
+      rows={[
+        { key: 'initial-corpus', label: 'Starting retirement corpus', value: v('initial-corpus') },
+        { key: 'withdrawal-rate', label: 'Initial withdrawal rate', value: v('withdrawal-rate') },
+        { key: 'year-2-withdrawal', label: 'Year-2 inflation-adjusted withdrawal', value: v('year-2-withdrawal') },
+        { key: 'annual-return', label: 'Annual return credited', value: v('annual-return') },
+        { key: 'inflation', label: 'Withdrawal growth rate', value: v('inflation') },
+      ]}
+    >
+      <p class="result-verdict">
+        <span data-result-value="verdict">{v('verdict')}</span>
+        <small data-result-value="verdict-detail">{v('verdict-detail')}</small>
+      </p>
+    </ResultBreakdown>
+  </ResultCard>
+
+  <GrowthChart
+    slot="chart"
+    id="swr-growth-chart"
+    data={view.chart!}
+    eyebrow="Year-by-year retirement ledger"
+    subtitle="Open the table for all 30 scheduled withdrawals and year-end balances. The chart retains Year 0 as the starting corpus."
+    footnote="Each year credits the assumed return before subtracting that year’s inflation-adjusted withdrawal. Post-depletion scheduled withdrawals are unfunded."
+  />
+
+  <ToolArticle
+    lead="A retirement withdrawal plan must fund spending without losing sight of purchasing power. This calculator turns a starting withdrawal rate into an explicit annual ledger of income, portfolio return, and remaining corpus."
+    faqTitle="Safe withdrawal rate FAQ"
+    faqId="safe-withdrawal-faq-title"
+    faqs={faqs}
+    relatedTools={[{ href: '/fire-calculator/', title: 'FIRE Calculator', description: 'Estimate the portfolio target and monthly savings timeline needed to reach financial independence.' }, { href: '/401k-calculator/', title: '401(k) Calculator', description: 'Project workplace contributions and an illustrative retirement balance.' }]}
+    professionalNotice
+  >
+    <section>
+      <h2>How to read a safe withdrawal projection</h2>
+      <ol class="article-steps">
+        <li><strong>Enter the invested retirement corpus.</strong> Use assets available to generate retirement withdrawals. Keep emergency reserves or separately earmarked spending out if they follow another plan.</li>
+        <li><strong>Choose the initial withdrawal rate.</strong> Four percent of $1,000,000 creates a $40,000 first-year withdrawal. The rate applies to starting corpus, not recalculated as a fixed percentage of every later balance.</li>
+        <li><strong>Set inflation and the retirement horizon.</strong> Inflation increases each later nominal withdrawal to target level real purchasing power. Thirty years produces exactly 30 rows in the year-by-year table.</li>
+        <li><strong>Stress the return and rate.</strong> Compare a lower or negative return with your baseline, then test a higher withdrawal rate. A plan that only works under one optimistic assumption deserves closer review.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>The annual sequence, with real math</h2>
+      <div class="formula-block" aria-label="Withdrawal schedule formula with defaults">
+        <p><code>Year-1 withdrawal = $1,000,000 × 4% = $40,000</code></p>
+        <p><code>Year-t ending balance = prior balance × (1 + return) − withdrawalₜ</code></p>
+        <p><code>Year-1 balance = $1,000,000 × 1.07 − $40,000 = $1,030,000</code></p>
+        <p><code>Year-2 withdrawal = $40,000 × 1.025 = $41,000</code></p>
+        <p><code>Year-2 balance = $1,030,000 × 1.07 − $41,000 = $1,061,100</code></p>
+      </div>
+      <p>After each year, the next scheduled withdrawal is multiplied by 1 + inflation. Thus Year-2 spending is exactly $41,000, while the initial monthly budgeting average is $40,000 ÷ 12 = <strong>$3,333.33</strong>. Later monthly equivalents rise alongside the annual nominal withdrawal.</p>
+      <p>The order inside each year matters. This model credits the full annual return to the opening balance and then subtracts spending. Monthly withdrawals, intra-year market moves, and different crediting conventions would produce different balances, so the table is an annual approximation rather than a cash-management calendar.</p>
+    </section>
+
+    <section>
+      <h2>Worked example: 4% over 30 years</h2>
+      <dl class="example-ledger">
+        <div><dt>Initial annual / monthly income</dt><dd>$40,000 / $3,333.33</dd></div>
+        <div><dt>Year-10 withdrawal / balance</dt><dd>$49,954.52 / $1,356,425.30</dd></div>
+        <div><dt>Year-20 withdrawal / balance</dt><dd>$63,946.01 / $1,886,512.89</dd></div>
+        <div><dt>Year-30 nominal withdrawal</dt><dd>$81,856.30</dd></div>
+        <div><dt>Year-30 ending corpus</dt><dd>$2,710,310.63</dd></div>
+      </dl>
+      <p>At a steady 7% return and 2.5% inflation, return credited exceeds withdrawals throughout the schedule. The final balance is therefore greater than zero—<strong>$2,710,310.63</strong>—and the verdict reads <strong>“Corpus lasts 30 years ✓.”</strong> That outcome does not mean 4% is universally safe; it follows from these particular smooth inputs.</p>
+      <p>For the opposite edge, change the initial withdrawal rate to 100%. Year 1 withdraws $1,000,000 after return, leaving $70,000. Year 2 schedules $1,025,000, so the engine flags <strong>Projected depletion in Year 2</strong> and clamps subsequent balances to $0 without producing negative or non-finite values.</p>
+    </section>
+
+    <section>
+      <h2>Sequence risk and real retirement decisions</h2>
+      <p>Average return is not the whole retirement story. A severe loss in the first few years combines with withdrawals to leave less capital available for any later recovery, an effect called sequence-of-returns risk. Taxes, fund costs, advisory fees, uneven inflation, long-term care, and legacy goals also change sustainable spending.</p>
+      <p>Use the table to understand trade-offs, then consider flexible spending rules, cash buffers, diversified assets, and guaranteed income sources where appropriate. Because retirement decisions can be difficult to reverse, review personal assumptions with a qualified financial, tax, or retirement professional.</p>
+    </section>
+  </ToolArticle>
+</ToolLayout>

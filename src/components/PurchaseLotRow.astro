@@ -1,0 +1,93 @@
+---
+import NumberField from './NumberField.astro';
+
+interface Props {
+  index: string | number;
+  position: string | number;
+  shares: string | number;
+  pricePerShare: string | number;
+  removable?: boolean;
+}
+
+const { index, position, shares, pricePerShare, removable = true } = Astro.props;
+---
+
+<div class="purchase-lot" data-lot-row data-lot-index={index}>
+  <div class="purchase-lot__topline">
+    <h3 data-lot-title>Purchase {position}</h3>
+    <button class="purchase-lot__remove" type="button" data-remove-lot aria-label={`Remove purchase ${position}`} disabled={!removable}>
+      Remove
+    </button>
+  </div>
+  <div class="form-grid">
+    <NumberField
+      id={`lot-shares-${index}`}
+      name={`lotShares${index}`}
+      label="Shares bought"
+      value={shares}
+      suffix="shares"
+      unitLabel="shares"
+      helper="Whole or fractional shares."
+    />
+    <NumberField
+      id={`lot-price-${index}`}
+      name={`lotPrice${index}`}
+      label="Purchase price / share"
+      value={pricePerShare}
+      prefix="$"
+      suffix="/ share"
+      unitLabel="USD per share"
+      helper="Price paid for this lot."
+    />
+  </div>
+</div>
+
+<style>
+  .purchase-lot {
+    min-width: 0;
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-subtle);
+  }
+
+  .purchase-lot + .purchase-lot {
+    margin-top: var(--space-3);
+  }
+
+  .purchase-lot__topline {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .purchase-lot__topline h3 {
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+
+  .purchase-lot__remove {
+    min-width: 76px;
+    min-height: 44px;
+    padding-inline: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    font-weight: 650;
+  }
+
+  .purchase-lot__remove:hover:not(:disabled) {
+    border-color: var(--color-error);
+    color: var(--color-error);
+  }
+
+  .purchase-lot__remove:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+</style>

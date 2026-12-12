@@ -1,0 +1,173 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import ToolForm from '../../components/ToolForm.astro';
+import NumberField from '../../components/NumberField.astro';
+import ResultCard from '../../components/ResultCard.astro';
+import MetricSection from '../../components/MetricSection.astro';
+import ResultBreakdown from '../../components/ResultBreakdown.astro';
+import GrowthChart from '../../components/GrowthChart.astro';
+import ToolArticle from '../../components/ToolArticle.astro';
+import { FIRE_DATA_LAST_UPDATED, FIRE_DEFAULT_FORM_STATE, FIRE_DEFAULT_INPUTS, calculateFire } from '../../lib/calculators/fire';
+import { createFireViewModel } from '../../lib/calculators/fire-view';
+
+const view = createFireViewModel(FIRE_DEFAULT_INPUTS, calculateFire(FIRE_DEFAULT_INPUTS));
+const v = (key: string) => view.values[key] ?? '';
+const label = (key: string) => view.labels?.[key] ?? '';
+
+const faqs = [
+  {
+    question: 'What does the FIRE number actually represent?',
+    answer: 'It is the invested balance obtained by dividing annual retirement expenses by your chosen withdrawal-rate ratio. At $40,000 of expenses and 4%, the target is $1,000,000. It is a planning benchmark, not a guarantee of retirement security.',
+  },
+  {
+    question: 'Why does the calculator simulate month by month?',
+    answer: 'Monthly savings arrive throughout the year rather than as one year-end deposit. The loop credits one-twelfth of the annual return, adds the end-of-month savings, and stops in the first month the balance reaches the target.',
+  },
+  {
+    question: 'What happens if I already have enough saved?',
+    answer: 'When current savings equal or exceed the FIRE number, no projection is needed. The calculator reports “0 months — FIRE achieved” and marks all milestones as already funded.',
+  },
+  {
+    question: 'Can I use a 0% investment return?',
+    answer: 'Yes. A 0% return isolates the effect of saving: each month adds only your contribution. The withdrawal rate itself must remain greater than 0% because dividing annual expenses by zero cannot produce a finite target.',
+  },
+  {
+    question: 'Does this include inflation, taxes, or healthcare?',
+    answer: 'No. Expenses, savings, and return are held constant in nominal terms. Build a buffer for taxes, healthcare, housing repairs, and inflation, and consult a qualified professional for personalized retirement decisions.',
+  },
+];
+---
+
+<ToolLayout
+  schemaFaqs={faqs}
+  toolId="fire"
+  seoTitle="FIRE Calculator | YieldToolkit"
+  h1="FIRE Calculator"
+  description="Find your financial independence number, measure current progress, and estimate the exact month recurring savings and compounding could reach it."
+  metaDescription="Estimate a financial independence target and timeline from annual spending, savings, and return assumptions."
+  eyebrow="Retirement & returns · Calculator 07"
+  toolNumber="07"
+  lastUpdated={FIRE_DATA_LAST_UPDATED}
+  pathname="/fire-calculator/"
+>
+  <ToolForm
+    slot="form"
+    title="Map your path to financial independence"
+    lastUpdated={FIRE_DATA_LAST_UPDATED}
+    note="Nominal planning illustration with constant expenses and return. Monthly deposits arrive at month end; no taxes or inflation adjustment are applied."
+  >
+    <fieldset class="form-section">
+      <legend><span>01</span> Spending & current position</legend>
+      <div class="form-grid">
+        <NumberField id="fire-expenses" name="annualExpenses" label="Annual retirement expenses" value={FIRE_DEFAULT_FORM_STATE.annualExpenses} prefix="$" suffix="/ year" unitLabel="USD per year" helper="Estimated annual spending in retirement." />
+        <NumberField id="fire-current" name="currentSavings" label="Current invested savings" value={FIRE_DEFAULT_FORM_STATE.currentSavings} prefix="$" suffix="USD" unitLabel="US dollars" helper="Portfolio balance already working toward FIRE." />
+        <NumberField id="fire-monthly" name="monthlySavings" label="Monthly savings" value={FIRE_DEFAULT_FORM_STATE.monthlySavings} prefix="$" suffix="/ month" unitLabel="USD per month" helper="Amount invested at the end of every month." />
+      </div>
+    </fieldset>
+    <fieldset class="form-section">
+      <legend><span>02</span> Return & withdrawal assumptions</legend>
+      <div class="form-grid">
+        <NumberField id="fire-return" name="annualReturnPercent" label="Expected annual return" value={FIRE_DEFAULT_FORM_STATE.annualReturnPercent} suffix="%" unitLabel="percent per year" helper="Compounded monthly at annual return ÷ 12." />
+        <NumberField id="fire-withdrawal" name="withdrawalRatePercent" label="Planned withdrawal rate" value={FIRE_DEFAULT_FORM_STATE.withdrawalRatePercent} suffix="%" unitLabel="percent per year" helper="Must be above 0%; 4% is a common guideline." />
+      </div>
+    </fieldset>
+  </ToolForm>
+
+  <ResultCard
+    slot="results"
+    title="Your FIRE plan"
+    primaryLabel={v('primary-label')}
+    primaryValue={v('primary-value')}
+    primaryNote={v('primary-note')}
+    footerNote="Planning illustration · USD · Not a retirement guarantee"
+  >
+    <MetricSection
+      id="fire-progress-title"
+      title="Progress & timeline"
+      badge={v('return-badge')}
+      badgeKey="return-badge"
+      note="Monthly loop stops on the first month at or above target"
+      items={[
+        { key: 'progress', label: 'Funded today', value: v('progress') },
+        { key: 'time-short', label: 'Time to FIRE', value: v('time-short') },
+        { key: 'current-savings-compact', label: 'Saved now', value: v('current-savings-compact') },
+      ]}
+    />
+    <ResultBreakdown
+      id="fire-detail-title"
+      title="Crossing the finish line"
+      rows={[
+        { key: 'time-to-fire', label: 'Exact timeline', value: v('time-to-fire'), emphasis: true },
+        { key: 'projected-balance', label: label('projected-balance'), labelKey: 'projected-balance', value: v('projected-balance') },
+        { key: 'total-saved', label: 'Principal + monthly deposits', value: v('total-saved') },
+        { key: 'investment-growth', label: 'Illustrative investment growth', value: v('investment-growth') },
+        { key: 'annual-expenses', label: 'Annual expense target', value: v('annual-expenses') },
+        { key: 'monthly-savings', label: 'Monthly contribution', value: v('monthly-savings') },
+      ]}
+    >
+      <p class="result-verdict">
+        <span data-result-value="milestone-line">{v('milestone-line')}</span>
+        <small>Milestones show the first month each funding threshold is reached. The dashed chart line marks 100% of your FIRE number.</small>
+      </p>
+    </ResultBreakdown>
+  </ResultCard>
+
+  <GrowthChart
+    slot="chart"
+    id="fire-growth-chart"
+    data={view.chart!}
+    eyebrow="Path to financial independence"
+    subtitle="Annual checkpoints plus the exact crossing month, compared with a horizontal FIRE-number milestone line."
+    footnote="Constant-return illustration. The final fractional year marks the month the target is first reached; simulation caps at 100 years."
+  />
+
+  <ToolArticle
+    lead="FIRE planning connects three questions: how much annual spending must your portfolio support, how large should that portfolio be, and how long will your current saving rate take to get there?"
+    faqTitle="FIRE calculator FAQ"
+    faqId="fire-faq-title"
+    faqs={faqs}
+    relatedTools={[{ href: '/safe-withdrawal-rate-calculator/', title: 'Safe Withdrawal Rate Calculator', description: 'Stress-test inflation-adjusted retirement withdrawals against a year-by-year corpus schedule.' }, { href: '/401k-calculator/', title: '401(k) Calculator', description: 'Project employee contributions, employer match, and retirement balance.' }, { href: '/dividend-nest-egg-calculator/', title: 'Dividend Nest Egg Calculator', description: 'Translate an income target into an illustrative portfolio corpus.' }]}
+    professionalNotice
+  >
+    <section>
+      <h2>How to find your FIRE timeline</h2>
+      <ol class="article-steps">
+        <li><strong>Start with annual retirement expenses.</strong> Use a realistic full-year budget rather than current take-home pay. Include housing, insurance, healthcare, travel, and irregular repairs; the field must be greater than $0.</li>
+        <li><strong>Enter invested savings and monthly additions.</strong> Count assets intended to fund retirement, not an emergency cash buffer you plan to keep separate. Monthly savings are invested at each month end.</li>
+        <li><strong>Choose a return assumption.</strong> The engine divides the annual return by 12 for monthly compounding. Try 0% to see a savings-only timeline, then compare a conservative and optimistic return rather than anchoring on one number.</li>
+        <li><strong>Set the withdrawal rate.</strong> Dividing expenses by this rate determines the FIRE number. A lower rate produces a larger target and may reflect a longer retirement, while a higher rate increases withdrawal risk.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>The target formula and monthly simulation</h2>
+      <div class="formula-block" aria-label="FIRE target and simulation formula">
+        <p><code>FIRE number = annual expenses ÷ (withdrawal rate ÷ 100)</code></p>
+        <p><code>$40,000 ÷ 0.04 = $1,000,000</code></p>
+        <p><code>Starting progress = $100,000 ÷ $1,000,000 × 100 = 10.00%</code></p>
+        <p><code>Each month: balance = balance × (1 + 0.07/12) + $2,500</code></p>
+      </div>
+      <p>The loop repeats that monthly update until balance is at least $1,000,000. After 170 months the balance is still below the line; after <strong>171 months</strong> it reaches <strong>$1,000,499.54</strong>. That is 14 complete years plus 3 months, or <strong>14.25 years</strong>. Stopping on the crossing month avoids rounding the answer up to 15 full years.</p>
+      <p>Over those 171 months, you supplied the original $100,000 plus $427,500 of monthly deposits—<strong>$527,500</strong> altogether. The remaining <strong>$472,999.54</strong> is illustrative investment growth. If current savings already meet the target, the loop does not run and the result reads exactly “0 months — FIRE achieved.”</p>
+    </section>
+
+    <section>
+      <h2>Worked example and milestone check</h2>
+      <dl class="example-ledger">
+        <div><dt>FIRE number at 4%</dt><dd>$1,000,000.00</dd></div>
+        <div><dt>Progress from $100,000</dt><dd>10.00%</dd></div>
+        <div><dt>25% / 50% milestones</dt><dd>Month 43 / Month 97</dd></div>
+        <div><dt>75% / 100% milestones</dt><dd>Month 138 / Month 171</dd></div>
+        <div><dt>Time to FIRE</dt><dd>14 years, 3 months</dd></div>
+      </dl>
+      <p>Milestones make a long plan easier to review. The first $250,000 arrives at Month 43, half the target at Month 97, and $750,000 at Month 138. Notice that each later quarter of the target takes fewer additional months than the same dollar amount would from a standing start: both ongoing savings and a larger invested base contribute.</p>
+      <p>The dashed chart line stays fixed at the calculated FIRE number while the solid portfolio line rises toward it. The final chart checkpoint at Year 14.25 is the actual crossing, not a rounded year-end estimate.</p>
+    </section>
+
+    <section>
+      <h2>What this retirement estimate cannot decide</h2>
+      <p>The traditional 4% guideline comes from particular historical markets and retirement horizons. It does not promise success for every asset allocation, country, tax situation, or early-retirement duration. This accumulation model also holds expenses and returns constant; it does not simulate bear markets, inflation surprises, job interruptions, or changing contribution rates.</p>
+      <p>Reaching a mathematical target is therefore a planning milestone, not an instruction to resign. Revisit the expense budget, diversify appropriately, maintain cash reserves, and test the withdrawal phase separately. A qualified fiduciary or financial professional can help evaluate personal tax, pension, insurance, and longevity considerations.</p>
+    </section>
+  </ToolArticle>
+</ToolLayout>

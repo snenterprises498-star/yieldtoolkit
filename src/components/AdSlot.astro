@@ -1,0 +1,45 @@
+---
+interface Props {
+  slotName: string;
+  minHeight?: number;
+}
+
+const { slotName, minHeight = 90 } = Astro.props;
+---
+
+<div class="ad-slot" data-ad-slot={slotName} aria-hidden="true" style={`--ad-min-height: ${minHeight}px`}>
+  <span class="ad-slot__label">Reserved ad space · {slotName}</span>
+  <!-- AdSense: replace with <ins class='adsbygoogle'> after approval -->
+</div>
+
+<style>
+  .ad-slot {
+    display: grid;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--ad-min-height);
+    place-items: center;
+    margin-block: var(--space-4);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--color-text-muted);
+    contain: layout style;
+  }
+
+  .ad-slot__label {
+    visibility: hidden;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  :global(.dev-preview) .ad-slot {
+    border: 1px dashed var(--color-border-strong);
+    background: color-mix(in srgb, var(--color-surface-subtle) 68%, transparent);
+  }
+
+  :global(.dev-preview) .ad-slot__label {
+    visibility: visible;
+  }
+</style>

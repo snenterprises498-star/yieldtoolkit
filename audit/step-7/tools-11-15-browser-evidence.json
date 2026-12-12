@@ -1,0 +1,210 @@
+{
+  "axe": [
+    {
+      "route": "/dividend-nest-egg-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/dividend-nest-egg-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/dividend-nest-egg-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/dividend-nest-egg-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/dividend-nest-egg-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "validation",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/401k-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/401k-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/401k-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/401k-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/401k-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "validation",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/real-return-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/real-return-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/real-return-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 34
+    },
+    {
+      "route": "/real-return-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 34
+    },
+    {
+      "route": "/real-return-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "validation",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/dividend-growth-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 34
+    },
+    {
+      "route": "/dividend-growth-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 34
+    },
+    {
+      "route": "/dividend-growth-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 34
+    },
+    {
+      "route": "/dividend-growth-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 34
+    },
+    {
+      "route": "/dividend-growth-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "validation",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/capital-gains-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/capital-gains-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/capital-gains-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/capital-gains-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/capital-gains-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "validation",
+      "violations": [],
+      "passedRules": 32
+    }
+  ],
+  "network": {
+    "monitoredTests": 2,
+    "externalRequests": [],
+    "consoleProblems": [],
+    "failedRequests": []
+  }
+}

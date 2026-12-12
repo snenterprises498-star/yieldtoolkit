@@ -1,0 +1,391 @@
+---
+import Icon from './Icon.astro';
+import { buildGrowthChartGeometry, type GrowthChartInput } from '../lib/chart';
+import { formatCurrency, formatNumber, formatPercent } from '../lib/format';
+
+interface Props {
+  id: string;
+  data: GrowthChartInput;
+  eyebrow?: string;
+  subtitle?: string;
+  footnote?: string;
+}
+
+const {
+  id,
+  data,
+  eyebrow = 'Projection chart',
+  subtitle,
+  footnote,
+} = Astro.props;
+const geometry = buildGrowthChartGeometry(data, 640, 280);
+const format = data.format ?? 'currency';
+
+function formatTableValue(value: number): string {
+  if (format === 'percent') return formatPercent(value);
+  if (format === 'number') return formatNumber(value);
+  return formatCurrency(value);
+}
+
+function finalValue(key: string): string {
+  const series = data.series.find((item) => item.key === key);
+  return formatTableValue(series?.values.at(-1) ?? 0);
+}
+
+const tableStartIndex = Math.max(0, Math.floor(data.tableStartIndex ?? 0));
+const serializedData = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+
+<section class="growth-chart" data-growth-chart aria-labelledby={`${id}-title`}>
+  <div class="growth-chart__header">
+    <div>
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 id={`${id}-title`} data-chart-heading>{data.title}</h2>
+      {subtitle && <p class="growth-chart__subtitle">{subtitle}</p>}
+    </div>
+    <ul class="growth-chart__legend" aria-label="Chart legend">
+      {data.series.map((series) => (
+        <li>
+          <span
+            class:list={["growth-chart__swatch", `growth-chart__swatch--${series.color}`, `growth-chart__swatch--${series.lineStyle}`]}
+            aria-hidden="true"
+          ></span>
+          <span>{series.label}</span>
+          <strong data-chart-final={series.key}>{finalValue(series.key)}</strong>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="growth-chart__stage" data-chart-stage>
+    <svg
+      class="growth-chart__svg"
+      data-chart-svg
+      viewBox={`0 0 ${geometry.width} ${geometry.height}`}
+      role="img"
+      aria-labelledby={`${id}-svg-title ${id}-svg-desc`}
+      preserveAspectRatio="xMidYMid meet"
+    >
+      <title id={`${id}-svg-title`}>{data.title}</title>
+      <desc id={`${id}-svg-desc`} data-chart-description>{data.description}</desc>
+      <g class="growth-chart__grid" aria-hidden="true">
+        {geometry.yTicks.map((tick, index) => (
+          <g data-y-tick={index}>
+            <line
+              class:list={["growth-chart__gridline", { "growth-chart__gridline--baseline": index === 0 }]}
+              data-y-gridline
+              x1={geometry.plotLeft}
+              x2={geometry.plotRight}
+              y1={tick.y}
+              y2={tick.y}
+            />
+            <text class="growth-chart__axis-label" data-y-label x={geometry.plotLeft - 9} y={tick.y + 4} text-anchor="end">
+              {tick.label}
+            </text>
+          </g>
+        ))}
+      </g>
+      <g class="growth-chart__x-axis" aria-hidden="true">
+        {Array.from({ length: 5 }, (_, index) => {
+          const tick = geometry.xTicks[index];
+          return (
+            <text
+              class="growth-chart__axis-label"
+              data-x-tick={index}
+              x={tick?.x ?? 0}
+              y={geometry.height - 10}
+              text-anchor={tick?.anchor ?? 'middle'}
+              style={tick ? undefined : 'display:none'}
+            >
+              {tick?.label ?? ''}
+            </text>
+          );
+        })}
+      </g>
+      <g class="growth-chart__lines" aria-hidden="true">
+        {data.series.map((series) => {
+          const path = geometry.paths.find((item) => item.key === series.key)!;
+          return (
+            <g>
+              <path
+                class:list={["growth-chart__line", `growth-chart__line--${series.color}`]}
+                data-series-path={series.key}
+                d={path.d}
+                stroke-dasharray={series.lineStyle === 'dashed' ? '6 5' : undefined}
+              />
+              <circle
+                class:list={["growth-chart__endpoint", `growth-chart__endpoint--${series.color}`]}
+                data-series-end={series.key}
+                cx={path.endPoint.x}
+                cy={path.endPoint.y}
+                r="4.5"
+              />
+            </g>
+          );
+        })}
+      </g>
+    </svg>
+  </div>
+
+  {footnote && <p class="growth-chart__footnote">{footnote}</p>}
+
+  <details class="chart-data">
+    <summary>
+      <span>View year-by-year values</span>
+      <Icon name="chevron-down" size={17} />
+    </summary>
+    <div class="chart-data__scroll" tabindex="0" role="region" aria-label="Year-by-year projection table">
+      <table>
+        <caption class="visually-hidden">{data.title}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Year</th>
+            {data.series.map((series) => <th scope="col" data-chart-column={series.key}>{series.label}</th>)}
+          </tr>
+        </thead>
+        <tbody data-chart-table-body>
+          {data.years.map((year, rowIndex) => rowIndex >= tableStartIndex && (
+            <tr>
+              <th scope="row">{year === 0 ? 'Now' : `Year ${year}`}</th>
+              {data.series.map((series) => (
+                <td>{formatTableValue(series.values[rowIndex] ?? 0)}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <script is:inline type="application/json" data-chart-config set:html={serializedData} />
+</section>
+
+<!-- Client hydration is owned by the tool page so chart and form startup share one JS entry. -->
+
+<style>
+  .growth-chart {
+    min-width: 0;
+    margin-top: var(--space-6);
+    padding: clamp(var(--space-5), 4vw, var(--space-8));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  .growth-chart__header {
+    display: grid;
+    min-width: 0;
+    gap: var(--space-5);
+    align-items: end;
+  }
+
+  .growth-chart__header h2 {
+    margin-top: var(--space-3);
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 550;
+    letter-spacing: -0.02em;
+  }
+
+  .growth-chart__subtitle {
+    max-width: 60ch;
+    margin-top: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .growth-chart__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-5);
+    list-style: none;
+  }
+
+  .growth-chart__legend li {
+    display: grid;
+    grid-template-columns: 24px auto;
+    gap: 0 var(--space-2);
+    align-items: center;
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+  }
+
+  .growth-chart__legend strong {
+    grid-column: 2;
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    font-weight: 650;
+  }
+
+  .growth-chart__swatch {
+    grid-row: 1 / span 2;
+    width: 24px;
+    border-top: 3px solid;
+  }
+
+  .growth-chart__swatch--primary {
+    border-color: var(--color-chart-1);
+  }
+
+  .growth-chart__swatch--secondary {
+    border-color: var(--color-chart-2);
+  }
+
+  .growth-chart__swatch--dashed {
+    border-top-style: dashed;
+  }
+
+  .growth-chart__stage {
+    width: 100%;
+    min-width: 0;
+    margin-top: var(--space-5);
+  }
+
+  .growth-chart__svg {
+    width: 100%;
+    aspect-ratio: 640 / 280;
+    overflow: visible;
+  }
+
+  .growth-chart__gridline {
+    stroke: var(--color-border);
+    stroke-width: 1;
+    stroke-dasharray: 3 5;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .growth-chart__gridline--baseline {
+    stroke: var(--color-border-strong);
+    stroke-dasharray: none;
+  }
+
+  .growth-chart__axis-label {
+    fill: var(--color-text-muted);
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    font-weight: 550;
+  }
+
+  .growth-chart__line {
+    fill: none;
+    stroke-width: 2.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .growth-chart__line--primary {
+    stroke: var(--color-chart-1);
+  }
+
+  .growth-chart__line--secondary {
+    stroke: var(--color-chart-2);
+  }
+
+  .growth-chart__endpoint {
+    stroke: var(--color-surface);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .growth-chart__endpoint--primary {
+    fill: var(--color-chart-1);
+  }
+
+  .growth-chart__endpoint--secondary {
+    fill: var(--color-chart-2);
+  }
+
+  .growth-chart__footnote {
+    margin-top: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    line-height: 1.6;
+  }
+
+  .chart-data {
+    margin-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .chart-data summary {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    color: var(--color-accent-ink);
+    font-size: var(--text-sm);
+    font-weight: 650;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .chart-data summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .chart-data summary svg {
+    transition: transform var(--duration-fast) var(--ease-standard);
+  }
+
+  .chart-data[open] summary svg {
+    transform: rotate(180deg);
+  }
+
+  .chart-data__scroll {
+    max-height: 22rem;
+    overflow: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .chart-data table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-surface);
+    font-size: var(--text-sm);
+  }
+
+  .chart-data th,
+  .chart-data td {
+    min-height: 44px;
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .chart-data thead th {
+    position: sticky;
+    top: 0;
+    background: var(--color-surface-subtle);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+
+  .chart-data th:first-child {
+    text-align: left;
+  }
+
+  .chart-data tbody th {
+    color: var(--color-text-muted);
+    font-weight: 550;
+  }
+
+  .chart-data tbody tr:last-child th,
+  .chart-data tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .growth-chart__header {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .growth-chart__legend {
+      justify-content: flex-end;
+    }
+  }
+</style>

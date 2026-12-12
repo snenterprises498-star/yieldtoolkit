@@ -1,0 +1,51 @@
+/* Content-page reading layout. Colors, type, spacing and focus states come from the existing design tokens. */
+.content-page { padding-bottom: var(--space-24); }
+.content-page__hero { padding-block: clamp(var(--space-12), 7vw, var(--space-20)) var(--space-10); }
+.content-page__hero-inner { max-width: 54rem; }
+.content-page__eyebrow { margin: 0 0 var(--space-4); color: var(--color-accent-ink); font-size: var(--text-xs); font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.content-page__title { max-width: 17ch; margin: 0; font-family: var(--font-display); font-size: var(--text-5xl); font-weight: 500; line-height: var(--leading-tight); letter-spacing: -.035em; }
+.content-page__intro { max-width: 48rem; margin: var(--space-5) 0 0; color: var(--color-text-muted); font-size: var(--text-lg); line-height: var(--leading-body); }
+.content-page__meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-top: var(--space-5); color: var(--color-text-subtle); font-size: var(--text-sm); }
+.content-page__body { max-width: 54rem; }
+.content-page__body > * + * { margin-top: var(--space-8); }
+.content-page__body h2 { margin: var(--space-12) 0 var(--space-4); font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 520; line-height: var(--leading-tight); }
+.content-page__body h3 { margin: var(--space-8) 0 var(--space-3); font-size: var(--text-xl); line-height: var(--leading-tight); }
+.content-page__body p, .content-page__body li, .content-page__body dd { color: var(--color-text-muted); line-height: var(--leading-body); }
+.content-page__body p { margin: var(--space-3) 0; }
+.content-page__body ul, .content-page__body ol { display: grid; gap: var(--space-3); padding-left: 1.35rem; }
+.content-page__body a { color: var(--color-accent-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.content-page__body a:hover { color: var(--color-accent-hover); text-decoration-thickness: 2px; }
+.content-page__body a:focus-visible, .content-page__body summary:focus-visible, .content-page__body button:focus-visible, .content-page__body input:focus-visible, .content-page__body textarea:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.content-page__body .faq-item { margin: var(--space-3) 0; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.content-page__body .faq-item summary { display: flex; min-height: 52px; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) var(--space-4); color: var(--color-text); font-weight: 650; cursor: pointer; list-style: none; }
+.content-page__body .faq-item summary::-webkit-details-marker { display: none; }
+.content-page__body .faq-item[open] summary { border-bottom: 1px solid var(--color-border); }
+.content-page__body .faq-answer { padding: var(--space-3) var(--space-4); }
+.content-page__body .faq-answer p:first-child { margin-top: 0; }
+.content-page__body .faq-answer p:last-child { margin-bottom: 0; }
+.content-callout { margin-block: var(--space-6); padding: var(--space-5) var(--space-6); border: 1px solid var(--color-border); border-left: 4px solid var(--color-accent); border-radius: var(--radius-md); background: var(--color-surface); }
+.content-callout > :first-child { margin-top: 0; }
+.content-callout > :last-child { margin-bottom: 0; }
+.content-table-wrap { overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.content-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.content-table th, .content-table td { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: top; }
+.content-table th { color: var(--color-text); font-weight: 700; background: var(--color-surface-subtle); }
+.content-table td { color: var(--color-text-muted); }
+.content-table tr:last-child td { border-bottom: 0; }
+.content-link-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--space-3); margin-block: var(--space-5); }
+.content-link-card { display: block; min-height: 100%; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); text-decoration: none !important; }
+.content-link-card strong, .content-link-card small { display: block; }
+.content-link-card small { margin-top: var(--space-2); color: var(--color-text-muted); line-height: 1.5; }
+.content-form { display: grid; gap: var(--space-4); max-width: 42rem; }
+.content-form label { display: grid; gap: var(--space-2); color: var(--color-text); font-weight: 650; }
+.content-form input, .content-form textarea { width: 100%; min-height: 48px; padding: var(--space-3); border: 1px solid var(--color-control-border); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-text); font: inherit; }
+.content-form textarea { min-height: 10rem; resize: vertical; }
+.content-form button { min-height: 48px; justify-self: start; padding-inline: var(--space-5); border: 0; border-radius: var(--radius-sm); background: var(--color-accent); color: var(--color-on-accent); font: inherit; font-weight: 700; cursor: pointer; }
+.content-form button:hover { background: var(--color-accent-hover); }
+.content-page__notice { padding: var(--space-5); border-radius: var(--radius-md); background: var(--color-accent-soft); color: var(--color-text); }
+.content-page__notice p { margin: 0; color: inherit; }
+.content-breadcrumb { margin-top: var(--space-6); font-size: var(--text-sm); }
+.content-byline { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); padding-block: var(--space-4); border-block: 1px solid var(--color-border); color: var(--color-text-subtle); font-size: var(--text-sm); }
+.content-related { margin-top: var(--space-10); padding: var(--space-6); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.content-related h2 { margin-top: 0; }
+@media (max-width: 40rem) { .content-page__body > * + * { margin-top: var(--space-6); } .content-page__body h2 { margin-top: var(--space-10); } .content-page__hero { padding-bottom: var(--space-8); } .content-page__body { overflow-wrap: anywhere; } }

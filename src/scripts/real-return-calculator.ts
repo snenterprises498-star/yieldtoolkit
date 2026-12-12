@@ -1,0 +1,2 @@
+import {REAL_RETURN_DEFAULT_FORM_STATE,calculateRealReturn,parseRealReturnForm} from '../lib/calculators/real-return';import {createRealReturnViewModel} from '../lib/calculators/real-return-view';import {initializeViewCalculator} from './view-calculator';
+export function initializeRealReturnCalculators(){initializeViewCalculator({toolId:'real-return',defaults:REAL_RETURN_DEFAULT_FORM_STATE,parse:parseRealReturnForm,calculate:calculateRealReturn,createView:createRealReturnViewModel,resetMessage:'Reset to 8% nominal return, 3% inflation, and the $100,000 illustration.'})}

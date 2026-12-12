@@ -1,0 +1,169 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import ToolForm from '../../components/ToolForm.astro';
+import NumberField from '../../components/NumberField.astro';
+import PurchaseLotsField from '../../components/PurchaseLotsField.astro';
+import ResultCard from '../../components/ResultCard.astro';
+import MetricSection from '../../components/MetricSection.astro';
+import ResultBreakdown from '../../components/ResultBreakdown.astro';
+import ToolArticle from '../../components/ToolArticle.astro';
+import {
+  AVERAGE_COST_DATA_LAST_UPDATED,
+  AVERAGE_COST_DEFAULT_FORM_STATE,
+  AVERAGE_COST_DEFAULT_INPUTS,
+  calculateAverageCost,
+} from '../../lib/calculators/average-cost';
+import { createAverageCostViewModel } from '../../lib/calculators/average-cost-view';
+
+const view = createAverageCostViewModel(
+  AVERAGE_COST_DEFAULT_INPUTS,
+  calculateAverageCost(AVERAGE_COST_DEFAULT_INPUTS),
+);
+const v = (key: string) => view.values[key] ?? '';
+const label = (key: string) => view.labels?.[key] ?? '';
+const defaultLots = AVERAGE_COST_DEFAULT_INPUTS.lots.map((lot) => ({ shares: lot.shares, pricePerShare: lot.pricePerShare }));
+
+const faqs = [
+  {
+    question: 'Why is average cost not just the average purchase price?',
+    answer: 'A simple average treats every row equally even when you bought different share counts. Weighted average cost multiplies each price by its shares, so larger purchases correctly have more influence on cost basis.',
+  },
+  {
+    question: 'Can I enter fractional shares?',
+    answer: 'Yes. Shares can be whole or fractional, and the average is shown to four decimal places as well as rounded to two. Every included row still needs a share count and purchase price greater than zero.',
+  },
+  {
+    question: 'What happens when I leave current price blank?',
+    answer: 'The calculator still reports total shares, total cost, and average cost per share. It simply hides current value and unrealized gain/loss rows because no market-price comparison was requested.',
+  },
+  {
+    question: 'Does buying more shares always lower my average cost?',
+    answer: 'No. A new lot lowers the average only when its purchase price is below your prior weighted average. Buying above the prior average raises it; buying at the same price leaves it unchanged.',
+  },
+  {
+    question: 'Is this the same as tax-lot cost basis?',
+    answer: 'Not necessarily. Brokers may track individual tax lots, fees, wash-sale adjustments, reinvested dividends, splits, and specific-share sales. This tool computes a weighted educational average, not official tax reporting.',
+  },
+];
+---
+
+<ToolLayout
+  schemaFaqs={faqs}
+  toolId="average-cost"
+  seoTitle="Average Cost Calculator | YieldToolkit"
+  h1="Average Cost Calculator"
+  description="Combine multiple stock or ETF purchases into weighted cost basis per share. Add or remove lots, then compare with an optional current price."
+  metaDescription="Calculate weighted average cost basis across stock or ETF purchase lots, with an optional market-price comparison."
+  eyebrow="Build & compound · Calculator 10"
+  toolNumber="10"
+  lastUpdated={AVERAGE_COST_DATA_LAST_UPDATED}
+  pathname="/average-cost-calculator/"
+>
+  <ToolForm
+    slot="form"
+    title="Combine your purchase lots"
+    intro="Edit either lot, add another purchase, or remove a row. Results recalculate locally as you type."
+    lastUpdated={AVERAGE_COST_DATA_LAST_UPDATED}
+    note="Enter actual illustrative lots rather than a ticker symbol. Commissions, taxes, splits, and wash-sale adjustments are not included."
+  >
+    <fieldset class="form-section">
+      <legend><span>01</span> Share purchases</legend>
+      <PurchaseLotsField lots={defaultLots} />
+    </fieldset>
+    <fieldset class="form-section">
+      <legend><span>02</span> Optional market comparison</legend>
+      <div class="form-grid">
+        <NumberField id="average-current-price" name="currentPrice" label="Current price (optional)" value={AVERAGE_COST_DEFAULT_FORM_STATE.currentPrice ?? ''} prefix="$" suffix="/ share" unitLabel="USD per share" helper="Leave blank to calculate historical cost basis only." required={false} />
+      </div>
+    </fieldset>
+  </ToolForm>
+
+  <ResultCard
+    slot="results"
+    title="Cost basis results"
+    primaryLabel={v('primary-label')}
+    primaryValue={v('primary-value')}
+    primaryNote={v('primary-note')}
+    footerNote="Weighted lot average · USD · Before fees and taxes"
+  >
+    <MetricSection
+      id="average-summary-title"
+      title="Position at a glance"
+      badge={v('precision-badge')}
+      badgeKey="precision-badge"
+      note="Every row is weighted by its share count"
+      items={[
+        { key: 'total-shares', label: 'Total shares', value: v('total-shares') },
+        { key: 'total-cost', label: 'Total cost', value: v('total-cost') },
+        { key: 'average-rounded', label: 'Avg. (2 decimals)', value: v('average-rounded') },
+      ]}
+    />
+    <ResultBreakdown
+      id="average-detail-title"
+      title="Basis & market comparison"
+      visibility={view.rowVisibility}
+      rows={[
+        { key: 'lot-count', label: 'Included purchase lots', value: v('lot-count') },
+        { key: 'average-exact', label: 'Weighted average (4 decimals)', value: v('average-exact'), emphasis: true },
+        { key: 'current-price', label: 'Entered current price', value: v('current-price') },
+        { key: 'current-value', label: 'Current position value', value: v('current-value') },
+        { key: 'unrealized-gain', label: label('unrealized-gain'), labelKey: 'unrealized-gain', value: v('unrealized-gain'), emphasis: true },
+        { key: 'gain-percent', label: label('gain-percent'), labelKey: 'gain-percent', value: v('gain-percent') },
+      ]}
+    >
+      <p class="result-verdict">
+        <span data-result-value="verdict">{v('verdict')}</span>
+        <small>Unrealized figures compare the entered price with historical cost; they are not realized proceeds or tax advice.</small>
+      </p>
+    </ResultBreakdown>
+  </ResultCard>
+
+  <ToolArticle
+    lead="When you buy the same investment more than once, each purchase can have a different price and share count. Weighted average cost combines those lots into one clear cost-basis figure without ignoring the size of any purchase."
+    faqTitle="Average cost FAQ"
+    faqId="average-cost-faq-title"
+    faqs={faqs}
+    relatedTools={[{ href: '/single-stock-dividend-calculator/', title: 'Single Stock Dividend Calculator', description: 'Turn one stock’s price and annual payout into yield, fractional shares, and expected dividend income.' }, { href: '/capital-gains-calculator/', title: 'Capital Gains Calculator', description: 'Estimate gain or loss from a purchase and sale price.' }]}
+  >
+    <section>
+      <h2>How to calculate weighted average cost</h2>
+      <ol class="article-steps">
+        <li><strong>Enter each purchase on its own row.</strong> Add the shares acquired and price paid per share for that lot. Fractional shares are valid; every included row must contain shares and price greater than zero.</li>
+        <li><strong>Add or remove rows as needed.</strong> A newly added row starts blank and shows friendly required-field guidance until both values are entered. One row must remain so the calculator always has a valid position to measure.</li>
+        <li><strong>Read both precision formats.</strong> The four-decimal result preserves calculation detail—useful for recurring or fractional purchases—while the two-decimal figure matches the cents format commonly used for share quotes.</li>
+        <li><strong>Optionally add today’s price.</strong> Current price does not change cost basis. It simply lets the tool compare current market value with total historical cost and show unrealized gain or loss.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>The weighted formula with default lots</h2>
+      <div class="formula-block" aria-label="Weighted average cost formula with default values">
+        <p><code>Total shares = 10 + 5 = 15 shares</code></p>
+        <p><code>Total cost = (10 × $50) + (5 × $60) = $500 + $300 = $800</code></p>
+        <p><code>Average cost = $800 ÷ 15 = $53.333333…</code></p>
+        <p><code>Display: $53.3333 (4 decimals) · $53.33 (rounded to cents)</code></p>
+      </div>
+      <p>The weighted answer is <strong>$53.33</strong>, not $55.00. A simple average of $50 and $60 would give each price equal weight even though the $50 purchase contains twice as many shares. Multiplying price by shares before dividing gives the larger lot its proper influence.</p>
+      <p>With a single row of 7 shares at $40, total cost is $280 and average cost is simply <strong>$40.00</strong>. If total shares were zero, average cost would be undefined; the form therefore rejects zero or negative shares inline rather than displaying NaN or Infinity.</p>
+    </section>
+
+    <section>
+      <h2>Worked example: gain at a $55 current price</h2>
+      <dl class="example-ledger">
+        <div><dt>Total shares / cost basis</dt><dd>15 / $800.00</dd></div>
+        <div><dt>Average cost per share</dt><dd>$53.3333 ($53.33)</dd></div>
+        <div><dt>Current value at $55</dt><dd>15 × $55 = $825.00</dd></div>
+        <div><dt>Unrealized gain</dt><dd>($55 − $53.333333…) × 15 = $25.00</dd></div>
+        <div><dt>Gain on cost basis</dt><dd>$25 ÷ $800 = 3.125%</dd></div>
+      </dl>
+      <p>Both gain formulas reconcile: $825 current value minus $800 cost equals $25, and the per-share gain multiplied by all 15 shares also equals $25. The return relative to invested cost is exactly <strong>3.125%</strong>, displayed as 3.13% with standard percentage rounding.</p>
+      <p>If the entered current price falls below $53.3333, the same calculation produces a negative unrealized figure and the result label changes to “Unrealized loss.” Clearing the optional field hides those market-comparison rows while leaving the weighted cost calculation intact.</p>
+    </section>
+
+    <section>
+      <h2>Average cost versus your official tax basis</h2>
+      <p>A portfolio average is useful for understanding a position, but brokerage tax accounting can be more specific. Selling shares may use FIFO, specific identification, or another permitted lot method. Trading commissions, reinvested distributions, return-of-capital payments, stock splits, mergers, and wash-sale rules can also adjust basis.</p>
+      <p>Keep original trade confirmations and consult your brokerage tax statement before reporting a sale. Use this calculator for quick weighted math and scenario checks, then pair the position with an income calculator if you also want to understand the dividends those shares may generate.</p>
+    </section>
+  </ToolArticle>
+</ToolLayout>

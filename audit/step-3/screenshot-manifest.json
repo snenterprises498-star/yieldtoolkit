@@ -1,0 +1,524 @@
+{
+  "requiredStep3Count": 24,
+  "requiredStep3": [
+    {
+      "file": "drip-320-light-full.jpg",
+      "width": 320,
+      "height": 9594,
+      "format": "JPEG",
+      "bytes": 468314,
+      "meanRgbLuminanceProxy": 235.95,
+      "sha256": "6c686a0211ed4a4a3479f3392219f279bc768a5a0cb3f379907d488376cdece8"
+    },
+    {
+      "file": "drip-768-light-full.jpg",
+      "width": 768,
+      "height": 6662,
+      "format": "JPEG",
+      "bytes": 525896,
+      "meanRgbLuminanceProxy": 240.06,
+      "sha256": "67dfbb377b5d0aaf89b18fb795257bfa53bf5a1f1995a14548112baf2cf1e0c0"
+    },
+    {
+      "file": "drip-1440-light-full.jpg",
+      "width": 1440,
+      "height": 5317,
+      "format": "JPEG",
+      "bytes": 574498,
+      "meanRgbLuminanceProxy": 241.42,
+      "sha256": "df0a635f0280d5acb6d5b7627a64ea7494f06bcd2e587d3e0d913246f6ab8876"
+    },
+    {
+      "file": "drip-320-dark-full.jpg",
+      "width": 320,
+      "height": 9594,
+      "format": "JPEG",
+      "bytes": 467011,
+      "meanRgbLuminanceProxy": 30.53,
+      "sha256": "f0d514676c17a348dfe2a4ad61d5ba5199db99bbfee34138cdfab8f444773a41"
+    },
+    {
+      "file": "drip-768-dark-full.jpg",
+      "width": 768,
+      "height": 6662,
+      "format": "JPEG",
+      "bytes": 523578,
+      "meanRgbLuminanceProxy": 27.01,
+      "sha256": "cf300d0661379764ef6521b2c042111755e13afd500fe41af0f167c6784c7adb"
+    },
+    {
+      "file": "drip-1440-dark-full.jpg",
+      "width": 1440,
+      "height": 5317,
+      "format": "JPEG",
+      "bytes": 571695,
+      "meanRgbLuminanceProxy": 24.72,
+      "sha256": "a8276680dab15275451a3fa1c5b06a502ab4f4149747c86e03c9f4491c2dd75b"
+    },
+    {
+      "file": "monthly-income-320-light-full.jpg",
+      "width": 320,
+      "height": 8445,
+      "format": "JPEG",
+      "bytes": 430245,
+      "meanRgbLuminanceProxy": 234.13,
+      "sha256": "a51c8f9236dbd32e01170866493b3b2fb4c0368675fcd9c2fbf5326d50092568"
+    },
+    {
+      "file": "monthly-income-768-light-full.jpg",
+      "width": 768,
+      "height": 5697,
+      "format": "JPEG",
+      "bytes": 468673,
+      "meanRgbLuminanceProxy": 238.25,
+      "sha256": "13e6106271c61fdc707c57dc4f5fe197e675ec95da00b9a54701cfbf274b3d96"
+    },
+    {
+      "file": "monthly-income-1440-light-full.jpg",
+      "width": 1440,
+      "height": 4613,
+      "format": "JPEG",
+      "bytes": 514547,
+      "meanRgbLuminanceProxy": 239.76,
+      "sha256": "ed827755674b30a489f6386803463adfecac706a96cd3303c2f72823444172fc"
+    },
+    {
+      "file": "monthly-income-320-dark-full.jpg",
+      "width": 320,
+      "height": 8445,
+      "format": "JPEG",
+      "bytes": 430639,
+      "meanRgbLuminanceProxy": 31.0,
+      "sha256": "64f5bbe7f02bde725899cf2ffccf30b5f46f5527a98b0e8ddb552d68d2afc816"
+    },
+    {
+      "file": "monthly-income-768-dark-full.jpg",
+      "width": 768,
+      "height": 5697,
+      "format": "JPEG",
+      "bytes": 468749,
+      "meanRgbLuminanceProxy": 27.21,
+      "sha256": "503a3a0679b489a6e1b765571a3157b57f0adfc5b6fd27280e0a0a80498f0890"
+    },
+    {
+      "file": "monthly-income-1440-dark-full.jpg",
+      "width": 1440,
+      "height": 4613,
+      "format": "JPEG",
+      "bytes": 514535,
+      "meanRgbLuminanceProxy": 24.71,
+      "sha256": "595ff999817ed62be17e58b2588964451ecbae6b9aec4446f7bc56b607828198"
+    },
+    {
+      "file": "portfolio-yield-320-light-full.jpg",
+      "width": 320,
+      "height": 8747,
+      "format": "JPEG",
+      "bytes": 448770,
+      "meanRgbLuminanceProxy": 234.53,
+      "sha256": "b408a9ae52440e04cb5c2f5fdbb1eb52d038c93ffd027b753a58ddd320404f22"
+    },
+    {
+      "file": "portfolio-yield-768-light-full.jpg",
+      "width": 768,
+      "height": 5722,
+      "format": "JPEG",
+      "bytes": 489006,
+      "meanRgbLuminanceProxy": 238.36,
+      "sha256": "404b578e89265f2bec1b084c8d78521a3fb918138f559112808383557536521b"
+    },
+    {
+      "file": "portfolio-yield-1440-light-full.jpg",
+      "width": 1440,
+      "height": 4691,
+      "format": "JPEG",
+      "bytes": 530458,
+      "meanRgbLuminanceProxy": 239.91,
+      "sha256": "06ba474bb4b300793e34ac9195127722df62da2ae19851e1eb32ca385d85d685"
+    },
+    {
+      "file": "portfolio-yield-320-dark-full.jpg",
+      "width": 320,
+      "height": 8747,
+      "format": "JPEG",
+      "bytes": 448737,
+      "meanRgbLuminanceProxy": 30.94,
+      "sha256": "0ad15cc7fc56176b8b49c7a68678a913bf2d44874c163428a12e956a721354e7"
+    },
+    {
+      "file": "portfolio-yield-768-dark-full.jpg",
+      "width": 768,
+      "height": 5722,
+      "format": "JPEG",
+      "bytes": 489173,
+      "meanRgbLuminanceProxy": 27.38,
+      "sha256": "efbd9ecc86da159102864a6a362ad8468ead13a5cf79460e59b464374e6cd861"
+    },
+    {
+      "file": "portfolio-yield-1440-dark-full.jpg",
+      "width": 1440,
+      "height": 4691,
+      "format": "JPEG",
+      "bytes": 530335,
+      "meanRgbLuminanceProxy": 24.73,
+      "sha256": "4878e7e1cadebd424f23198cc85d85f1ef46d73a1d975cafebfc50f2e44c2d80"
+    },
+    {
+      "file": "single-stock-320-light-full.jpg",
+      "width": 320,
+      "height": 8610,
+      "format": "JPEG",
+      "bytes": 422839,
+      "meanRgbLuminanceProxy": 234.98,
+      "sha256": "3b9904940116604ccd94c560aeb617e1c0c0c3724582b9fae57646454c4487d8"
+    },
+    {
+      "file": "single-stock-768-light-full.jpg",
+      "width": 768,
+      "height": 5863,
+      "format": "JPEG",
+      "bytes": 469808,
+      "meanRgbLuminanceProxy": 239.12,
+      "sha256": "ca2bdb8ee4b0bec06cf2620a23e9849c6eb6a43f332bd8bc1bd617146210e360"
+    },
+    {
+      "file": "single-stock-1440-light-full.jpg",
+      "width": 1440,
+      "height": 4691,
+      "format": "JPEG",
+      "bytes": 509523,
+      "meanRgbLuminanceProxy": 240.31,
+      "sha256": "8ca9da02a667d0ea0d593f3261ca40d8d161140b21f5607a5b750bdd481d6721"
+    },
+    {
+      "file": "single-stock-320-dark-full.jpg",
+      "width": 320,
+      "height": 8610,
+      "format": "JPEG",
+      "bytes": 422702,
+      "meanRgbLuminanceProxy": 30.58,
+      "sha256": "5f64a08316c10c013700bd10b081db4a5e6ab227e5520aa6c5b311a70fba9dec"
+    },
+    {
+      "file": "single-stock-768-dark-full.jpg",
+      "width": 768,
+      "height": 5863,
+      "format": "JPEG",
+      "bytes": 468563,
+      "meanRgbLuminanceProxy": 26.98,
+      "sha256": "f489ddd7554a518b10d53c91ed1074faf9cbd1c164361afce6a62c100cb00487"
+    },
+    {
+      "file": "single-stock-1440-dark-full.jpg",
+      "width": 1440,
+      "height": 4691,
+      "format": "JPEG",
+      "bytes": 509072,
+      "meanRgbLuminanceProxy": 24.56,
+      "sha256": "5bac04037bb26c41523055226305d8a4a5ca56a98cc35a6019cf55fdb53faf76"
+    }
+  ],
+  "supportingStep3Count": 10,
+  "supportingStep3": [
+    {
+      "file": "drip-chart-320-light.png",
+      "width": 288,
+      "height": 699,
+      "format": "PNG",
+      "bytes": 33624,
+      "meanRgbLuminanceProxy": 246.2,
+      "sha256": "f477f342a6f94ce9bd05bc9d8066bfe8f587e82bce743aa7c2909dc9202a48e9"
+    },
+    {
+      "file": "drip-chart-768-light.png",
+      "width": 708,
+      "height": 567,
+      "format": "PNG",
+      "bytes": 39603,
+      "meanRgbLuminanceProxy": 249.51,
+      "sha256": "6f3514a5cb680d471f3bd1db90e4c95da17fb1da7382299b557d86ec374e5f7d"
+    },
+    {
+      "file": "drip-chart-1440-light.png",
+      "width": 1200,
+      "height": 580,
+      "format": "PNG",
+      "bytes": 45428,
+      "meanRgbLuminanceProxy": 250.94,
+      "sha256": "030b1d8293fc5e5b674f965fdafa99faad12b23c314d5325a7b2c517205b98a0"
+    },
+    {
+      "file": "drip-chart-320-dark.png",
+      "width": 288,
+      "height": 699,
+      "format": "PNG",
+      "bytes": 34191,
+      "meanRgbLuminanceProxy": 32.35,
+      "sha256": "96b99161437da6e9d698be5ed8453670b3c45e7fc5954d80b93fdcaf54587bb1"
+    },
+    {
+      "file": "drip-chart-768-dark.png",
+      "width": 708,
+      "height": 567,
+      "format": "PNG",
+      "bytes": 40489,
+      "meanRgbLuminanceProxy": 29.3,
+      "sha256": "3f74fe0a44602b664fa3c867bfa956aaeb99f9c3cd92f8dd5730a4af0cc50542"
+    },
+    {
+      "file": "drip-chart-1440-dark.png",
+      "width": 1200,
+      "height": 580,
+      "format": "PNG",
+      "bytes": 46517,
+      "meanRgbLuminanceProxy": 28.08,
+      "sha256": "baa332a4a583f56c8d72484469471240d6ce3b3162aec486418f12b056392d64"
+    },
+    {
+      "file": "drip-validation-320.png",
+      "width": 254,
+      "height": 129,
+      "format": "PNG",
+      "bytes": 7142,
+      "meanRgbLuminanceProxy": 46.49,
+      "sha256": "e7a50b1e3bb3c61612931740ac63b9dd39ec4ec1d5ae7f46f6fead729bee0367"
+    },
+    {
+      "file": "monthly-income-validation-320.png",
+      "width": 254,
+      "height": 129,
+      "format": "PNG",
+      "bytes": 7621,
+      "meanRgbLuminanceProxy": 47.13,
+      "sha256": "6307dd859a2817e6ed905355c40ad77ad9a7a9fbacb3a2b8aed235d20f673b48"
+    },
+    {
+      "file": "portfolio-yield-validation-320.png",
+      "width": 254,
+      "height": 147,
+      "format": "PNG",
+      "bytes": 8949,
+      "meanRgbLuminanceProxy": 46.2,
+      "sha256": "55eeaf3c125b36bc56229ed2784a47dedf9ddaae35a4ca279b338e3fac23d067"
+    },
+    {
+      "file": "single-stock-validation-320.png",
+      "width": 254,
+      "height": 128,
+      "format": "PNG",
+      "bytes": 7736,
+      "meanRgbLuminanceProxy": 45.98,
+      "sha256": "0022152c332904786510dc9ef571450edd8c7fadcc08558867d7cf9b5f39c11b"
+    }
+  ],
+  "carryoverRegressionCount": 23,
+  "carryoverRegression": [
+    {
+      "file": "homepage-1440-dark.png",
+      "width": 1440,
+      "height": 4274,
+      "format": "PNG",
+      "bytes": 425807,
+      "meanRgbLuminanceProxy": 27.7,
+      "sha256": "02407fc075b168974888d347dc2ffe1fd2aad43b26bca679f39632e907078d60"
+    },
+    {
+      "file": "homepage-1440-light.png",
+      "width": 1440,
+      "height": 4274,
+      "format": "PNG",
+      "bytes": 424671,
+      "meanRgbLuminanceProxy": 225.61,
+      "sha256": "eb93679c1a8d9712657d6b2f71b53fb1f523464a7f7bdeeafd2dbaf46c1705c8"
+    },
+    {
+      "file": "homepage-1920-dark.png",
+      "width": 1920,
+      "height": 4273,
+      "format": "PNG",
+      "bytes": 437169,
+      "meanRgbLuminanceProxy": 25.91,
+      "sha256": "4785d9bdac30ea2f657773a4c214c5da2f981e9a335bc44ce384e81a948d8421"
+    },
+    {
+      "file": "homepage-1920-light.png",
+      "width": 1920,
+      "height": 4273,
+      "format": "PNG",
+      "bytes": 436071,
+      "meanRgbLuminanceProxy": 231.0,
+      "sha256": "4f4b23d7560a3a7ac1189b53f6971cfe2a8256f03a2a8d693f1aba552a835395"
+    },
+    {
+      "file": "homepage-320-dark.png",
+      "width": 320,
+      "height": 8156,
+      "format": "PNG",
+      "bytes": 397726,
+      "meanRgbLuminanceProxy": 31.83,
+      "sha256": "75152ff894390a973f9c4078bb933711ba7cc7f4092084b84ad31ea489d4e70a"
+    },
+    {
+      "file": "homepage-320-light.png",
+      "width": 320,
+      "height": 8156,
+      "format": "PNG",
+      "bytes": 396197,
+      "meanRgbLuminanceProxy": 218.86,
+      "sha256": "4b1cac6c728b942def9da8c1819de41a33564408b712d49d67d69bc035eb937c"
+    },
+    {
+      "file": "homepage-768-dark.png",
+      "width": 768,
+      "height": 5609,
+      "format": "PNG",
+      "bytes": 403241,
+      "meanRgbLuminanceProxy": 28.9,
+      "sha256": "c26d915cc0eabdaca37609952929ebf64e8e9aee73b52f0456be95627315274f"
+    },
+    {
+      "file": "homepage-768-light.png",
+      "width": 768,
+      "height": 5609,
+      "format": "PNG",
+      "bytes": 401007,
+      "meanRgbLuminanceProxy": 217.37,
+      "sha256": "dae470f71cd93c84c09b199768fc05a57b6861f1a86bb52312d8419d05ad24b9"
+    },
+    {
+      "file": "mobile-menu-320.png",
+      "width": 320,
+      "height": 1000,
+      "format": "PNG",
+      "bytes": 50812,
+      "meanRgbLuminanceProxy": 238.93,
+      "sha256": "60034647f1e39083c2daf4399577f2c942ed44f9cb61ab74ba2929955eee2ded"
+    },
+    {
+      "file": "schd-1440-dark-full.png",
+      "width": 1440,
+      "height": 5395,
+      "format": "PNG",
+      "bytes": 570659,
+      "meanRgbLuminanceProxy": 24.56,
+      "sha256": "c57918ea586f4104b4bc3747e79731f66765568a90613fb31524f7545abdb3cf"
+    },
+    {
+      "file": "schd-1440-light-full.png",
+      "width": 1440,
+      "height": 5395,
+      "format": "PNG",
+      "bytes": 569312,
+      "meanRgbLuminanceProxy": 241.56,
+      "sha256": "34c1a552705cd2871b62f53f45e5dbf1fd2eab582157e6d906717fa4149c4cbd"
+    },
+    {
+      "file": "schd-320-dark-full.png",
+      "width": 320,
+      "height": 9529,
+      "format": "PNG",
+      "bytes": 520477,
+      "meanRgbLuminanceProxy": 30.47,
+      "sha256": "689363e98703c6fc88eb99729388bb5389363aae47707b1599094a1ce1f0a61d"
+    },
+    {
+      "file": "schd-320-light-full.png",
+      "width": 320,
+      "height": 9529,
+      "format": "PNG",
+      "bytes": 517867,
+      "meanRgbLuminanceProxy": 236.14,
+      "sha256": "18905989f98f7f0b2283c1595a0a9aa47a99d5ab5f6724191ffad7b7f114ee1f"
+    },
+    {
+      "file": "schd-768-dark-full.png",
+      "width": 768,
+      "height": 6841,
+      "format": "PNG",
+      "bytes": 527859,
+      "meanRgbLuminanceProxy": 26.79,
+      "sha256": "adb4ed3e9b128b8e51e3cea8bcde4d13e46abf40c50e61a1678ce82607fbcdca"
+    },
+    {
+      "file": "schd-768-light-full.png",
+      "width": 768,
+      "height": 6841,
+      "format": "PNG",
+      "bytes": 525806,
+      "meanRgbLuminanceProxy": 240.43,
+      "sha256": "1ac8bbc04dba418eccfd29f1f85a730394d5ad5bf87c66a6659d989f6e546c1f"
+    },
+    {
+      "file": "schd-chart-1440-dark.png",
+      "width": 1200,
+      "height": 580,
+      "format": "PNG",
+      "bytes": 47628,
+      "meanRgbLuminanceProxy": 28.25,
+      "sha256": "2ecac484d97da2abf71375592249f306d5e88498893a88b73804cab380f0e141"
+    },
+    {
+      "file": "schd-chart-1440-light.png",
+      "width": 1200,
+      "height": 580,
+      "format": "PNG",
+      "bytes": 46447,
+      "meanRgbLuminanceProxy": 250.72,
+      "sha256": "ab71d834112be97c74e8363d809dc6dc1d94af7acb74dfe928fe2b4accaf47c8"
+    },
+    {
+      "file": "schd-chart-320-dark.png",
+      "width": 288,
+      "height": 718,
+      "format": "PNG",
+      "bytes": 35593,
+      "meanRgbLuminanceProxy": 32.48,
+      "sha256": "d0976101c1ad861749ac985e3be9527b951ad4c6bd240c9e80c4b6254b12e65a"
+    },
+    {
+      "file": "schd-chart-320-light.png",
+      "width": 288,
+      "height": 718,
+      "format": "PNG",
+      "bytes": 34971,
+      "meanRgbLuminanceProxy": 246.08,
+      "sha256": "6779923fe4ead282cd652135a298a9ea8e8a52df54874b870df615abfb672fe5"
+    },
+    {
+      "file": "schd-chart-768-dark.png",
+      "width": 708,
+      "height": 567,
+      "format": "PNG",
+      "bytes": 42220,
+      "meanRgbLuminanceProxy": 29.52,
+      "sha256": "55ba2cdc9bd116382bf217403abe51cdc929887ac5d1a36a2bdb7ba40c07e6e7"
+    },
+    {
+      "file": "schd-chart-768-light.png",
+      "width": 708,
+      "height": 567,
+      "format": "PNG",
+      "bytes": 41186,
+      "meanRgbLuminanceProxy": 249.25,
+      "sha256": "9e81fc01b736e80fa0e893ca20a51107b814fb2a3305a1c4549441a8441d694f"
+    },
+    {
+      "file": "schd-validation-320-light.png",
+      "width": 254,
+      "height": 129,
+      "format": "PNG",
+      "bytes": 7273,
+      "meanRgbLuminanceProxy": 231.19,
+      "sha256": "342fa580baa8b11ae20d764077a1c808356b90382c214b2e707f4283cfed364f"
+    },
+    {
+      "file": "tools-dropdown-1440.png",
+      "width": 1440,
+      "height": 1000,
+      "format": "PNG",
+      "bytes": 131251,
+      "meanRgbLuminanceProxy": 240.36,
+      "sha256": "ebda0325b3aef7d43c62f26bc06148a1e170aeb81441577668313b25fc47d620"
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "previewCommand": "npm run preview -- --port 4321",
+  "routes": [
+    {
+      "route": "/",
+      "status": 200,
+      "title": "YieldToolkit — Free Dividend & Investing Calculators",
+      "h1Count": 1
+    },
+    {
+      "route": "/schd-dividend-calculator/",
+      "status": 200,
+      "title": "SCHD Dividend Calculator — Free DRIP Tool | YieldToolkit",
+      "h1Count": 1
+    },
+    {
+      "route": "/drip-calculator/",
+      "status": 200,
+      "title": "DRIP Calculator — Dividend Reinvestment Growth | YieldToolkit",
+      "h1Count": 1
+    },
+    {
+      "route": "/monthly-dividend-income-calculator/",
+      "status": 200,
+      "title": "Monthly Dividend Income Calculator — Find Your Number | YieldToolkit",
+      "h1Count": 1
+    },
+    {
+      "route": "/portfolio-dividend-yield-calculator/",
+      "status": 200,
+      "title": "Portfolio Dividend Yield Calculator (Free Online) | YieldToolkit",
+      "h1Count": 1
+    },
+    {
+      "route": "/single-stock-dividend-calculator/",
+      "status": 200,
+      "title": "Single Stock Dividend Calculator — Yield & Income | YieldToolkit",
+      "h1Count": 1
+    }
+  ],
+  "homepage": {
+    "liveIndexLinks": 5,
+    "comingSoonLabels": 10
+  },
+  "interactions": [
+    {
+      "route": "/drip-calculator/",
+      "initial": "$5,592.18",
+      "edits": [
+        [
+          "#drip-shares",
+          "200"
+        ]
+      ],
+      "updated": "$11,184.36",
+      "mobile320Overflow": false
+    },
+    {
+      "route": "/monthly-dividend-income-calculator/",
+      "initial": "$150,000.00",
+      "edits": [
+        [
+          "#monthly-yield",
+          "6"
+        ],
+        [
+          "#monthly-target",
+          "1000"
+        ]
+      ],
+      "updated": "$200,000.00",
+      "mobile320Overflow": false
+    },
+    {
+      "route": "/portfolio-dividend-yield-calculator/",
+      "initial": "4.00%",
+      "edits": [
+        [
+          "#portfolio-dividends",
+          "2400"
+        ]
+      ],
+      "updated": "8.00%",
+      "mobile320Overflow": false
+    },
+    {
+      "route": "/single-stock-dividend-calculator/",
+      "initial": "$400.00",
+      "edits": [
+        [
+          "#stock-price",
+          "25"
+        ],
+        [
+          "#stock-dps",
+          "4"
+        ]
+      ],
+      "updated": "$1,600.00",
+      "mobile320Overflow": false
+    }
+  ],
+  "sitemapUrls": [
+    "/",
+    "/drip-calculator/",
+    "/monthly-dividend-income-calculator/",
+    "/portfolio-dividend-yield-calculator/",
+    "/schd-dividend-calculator/",
+    "/single-stock-dividend-calculator/"
+  ],
+  "deferred": [
+    {
+      "href": "/compound-interest-calculator/",
+      "status": 404
+    },
+    {
+      "href": "/fire-calculator/",
+      "status": 404
+    },
+    {
+      "href": "/safe-withdrawal-rate-calculator/",
+      "status": 404
+    },
+    {
+      "href": "/dca-calculator/",
+      "status": 404
+    },
+    {
+      "href": "/average-cost-calculator/",
+      "status": 404
+    },
+    {
+      "href": "/dividend-nest-egg-calculator/",
+      "status": 404
+    },
+    {
+      "href": "/401k-calculator/",
+      "status": 404
+    },
+    {
+      "href": "/real-return-calculator/",
+      "status": 404
+    },
+    {
+      "href": "/dividend-growth-calculator/",
+      "status": 404
+    },
+    {
+      "href": "/capital-gains-calculator/",
+      "status": 404
+    }
+  ],
+  "externalRequests": [],
+  "consoleProblems": [],
+  "failedRequests": []
+}

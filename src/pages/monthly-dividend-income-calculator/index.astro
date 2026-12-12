@@ -1,0 +1,176 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import ToolForm from '../../components/ToolForm.astro';
+import NumberField from '../../components/NumberField.astro';
+import ToggleField from '../../components/ToggleField.astro';
+import ResultCard from '../../components/ResultCard.astro';
+import MetricSection from '../../components/MetricSection.astro';
+import ResultBreakdown from '../../components/ResultBreakdown.astro';
+import ToolArticle from '../../components/ToolArticle.astro';
+import {
+  MONTHLY_INCOME_DATA_LAST_UPDATED,
+  MONTHLY_INCOME_DEFAULT_FORM_STATE,
+  MONTHLY_INCOME_DEFAULT_INPUTS,
+  calculateMonthlyIncome,
+} from '../../lib/calculators/monthly-income';
+import { createMonthlyIncomeViewModel } from '../../lib/calculators/monthly-income-view';
+
+const view = createMonthlyIncomeViewModel(
+  MONTHLY_INCOME_DEFAULT_INPUTS,
+  calculateMonthlyIncome(MONTHLY_INCOME_DEFAULT_INPUTS),
+);
+const v = (key: string) => view.values[key] ?? '';
+const label = (key: string) => view.labels?.[key] ?? '';
+
+const faqs = [
+  {
+    question: 'Does this calculator assume dividends arrive every month?',
+    answer: 'No. Monthly income is annual income divided by 12, which is useful for budgeting. A quarterly payer may deposit larger amounts four times a year, so a cash buffer can help smooth spending.',
+  },
+  {
+    question: 'Is a 4% dividend yield guaranteed or recommended?',
+    answer: 'No. The 4% default is a round illustration, not a recommendation. Yields vary across assets and over time, and an unusually high yield can reflect a falling price or an expected payout cut.',
+  },
+  {
+    question: 'Why can’t I calculate with a 0% yield?',
+    answer: 'Finding capital requires dividing by yield, so a 0% yield would require division by zero. Enter a positive yield; if an investment pays no dividends, it cannot fund this income goal through payouts alone.',
+  },
+  {
+    question: 'Is the required investment the amount I need to spend each year?',
+    answer: 'No. It is the principal that could generate your target at the entered yield before taxes. It is not an annual spending allowance, and the calculator does not assume you sell shares to fund income.',
+  },
+  {
+    question: 'How do taxes and inflation change the plan?',
+    answer: 'Results are gross of taxes, fees, and inflation. Your spendable income may be lower after tax, while a fixed dollar goal buys less over time. Consider a separate after-tax and inflation-adjusted margin.',
+  },
+];
+---
+
+<ToolLayout
+  schemaFaqs={faqs}
+  toolId="monthly-income"
+  seoTitle="Monthly Dividend Calculator | YieldToolkit"
+  h1="Monthly Dividend Income Calculator"
+  description="Find the portfolio needed for a monthly dividend goal—or reverse the math to estimate income from an investment amount and yield."
+  metaDescription="Estimate a portfolio target for monthly dividend income or calculate income from an amount and assumed yield."
+  eyebrow="Dividend income · Calculator 03"
+  toolNumber="03"
+  lastUpdated={MONTHLY_INCOME_DATA_LAST_UPDATED}
+  pathname="/monthly-dividend-income-calculator/"
+>
+  <ToolForm
+    slot="form"
+    title="Find your dividend income number"
+    lastUpdated={MONTHLY_INCOME_DATA_LAST_UPDATED}
+    note="Use a portfolio yield you can explain from actual holdings. The 4% default is illustrative, not a promised return."
+  >
+    <fieldset class="form-section">
+      <legend><span>01</span> Income plan</legend>
+      <div class="form-grid">
+        <div data-field-container="targetMonthly">
+          <NumberField id="monthly-target" name="targetMonthly" label="Target monthly income" value={MONTHLY_INCOME_DEFAULT_FORM_STATE.targetMonthly} prefix="$" suffix="/ month" unitLabel="USD per month" helper="Your before-tax monthly budgeting goal." />
+        </div>
+        <div data-field-container="investment" hidden>
+          <NumberField id="monthly-investment" name="investment" label="Investment amount" value={MONTHLY_INCOME_DEFAULT_FORM_STATE.investment} prefix="$" suffix="USD" unitLabel="US dollars" helper="The portfolio principal you plan to invest." />
+        </div>
+        <NumberField id="monthly-yield" name="annualYieldPercent" label="Annual dividend yield" value={MONTHLY_INCOME_DEFAULT_FORM_STATE.annualYieldPercent} suffix="%" unitLabel="percent per year" helper="Annual dividends ÷ portfolio value × 100." />
+      </div>
+    </fieldset>
+
+    <ToggleField
+      id="monthly-mode"
+      name="useInvestmentMode"
+      label="Calculate from an investment amount"
+      description="Off: find capital for a monthly goal. On: estimate income from money invested."
+      checked={MONTHLY_INCOME_DEFAULT_FORM_STATE.useInvestmentMode}
+    />
+  </ToolForm>
+
+  <ResultCard
+    slot="results"
+    title="Income planning result"
+    primaryLabel={v('primary-label')}
+    primaryValue={v('primary-value')}
+    primaryNote={v('primary-note')}
+    footerNote="Planning estimate · USD · Before taxes"
+  >
+    <MetricSection
+      id="monthly-schedule-title"
+      title="Income schedule at this yield"
+      badge={v('annual-yield')}
+      badgeKey="annual-yield"
+      note="Monthly and quarterly figures are annual-income averages"
+      items={[
+        { key: 'monthly-income', label: label('monthly-income'), labelKey: 'monthly-income', value: v('monthly-income') },
+        { key: 'annual-income', label: label('annual-income'), labelKey: 'annual-income', value: v('annual-income') },
+        { key: 'quarterly-income', label: label('quarterly-income'), labelKey: 'quarterly-income', value: v('quarterly-income') },
+      ]}
+    />
+    <ResultBreakdown
+      id="monthly-breakdown-title"
+      title="Your number, broken down"
+      badge={v('mode-badge')}
+      badgeKey="mode-badge"
+      rows={[
+        { key: 'investment-amount', label: label('investment-amount'), labelKey: 'investment-amount', value: v('investment-amount'), emphasis: true },
+        { key: 'annual-yield', label: 'Assumed annual yield', value: v('annual-yield') },
+        { key: 'capital-multiple', label: 'Capital ÷ annual income', value: v('capital-multiple') },
+        { key: 'income-per-10000', label: 'Annual income per $10,000', value: v('income-per-10000') },
+      ]}
+    >
+      <p class="result-verdict" data-result-value="verdict">{v('verdict')}</p>
+    </ResultBreakdown>
+  </ResultCard>
+
+  <ToolArticle
+    lead="A monthly income goal becomes more useful when translated into annual dollars, portfolio yield, and required principal. Work in either direction, then stress-test the yield instead of treating it as fixed."
+    faqTitle="Monthly dividend income FAQ"
+    faqId="monthly-income-faq-title"
+    faqs={faqs}
+    relatedTools={[
+      { href: '/portfolio-dividend-yield-calculator/', title: 'Portfolio Dividend Yield Calculator', description: 'Check the yield and yield on cost of your current holdings.' },
+      { href: '/single-stock-dividend-calculator/', title: 'Single Stock Dividend Calculator', description: 'Translate one stock’s price and payout into income per investment.' },
+      { href: '/dividend-nest-egg-calculator/', title: 'Dividend Nest Egg Calculator', description: 'Estimate a corpus from an income goal or income from invested capital.' },
+    ]}
+  >
+    <section>
+      <h2>How to find your number</h2>
+      <ol class="article-steps">
+        <li><strong>Start with your question.</strong> Leave the switch off to size a portfolio for a monthly goal. Turn it on to estimate income from an investment you already have in mind.</li>
+        <li><strong>Use an annual portfolio yield.</strong> Divide trailing 12-month dividends by current portfolio value, then multiply by 100. A weighted portfolio yield is more useful than one holding’s advertised rate.</li>
+        <li><strong>Read monthly as an average.</strong> Most US dividend stocks and many ETFs pay quarterly. Annual ÷ 12 smooths that rhythm for budgeting; it does not create twelve equal deposits.</li>
+        <li><strong>Test a yield range.</strong> A lower yield requires more capital for the same target. Compare several yields and leave room for taxes, payout cuts, and inflation.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>The two formulas, with real math</h2>
+      <div class="formula-block" aria-label="Monthly income formulas using the default values">
+        <p><code>Needed = $500 × 12 ÷ (4 ÷ 100) = $150,000</code></p>
+        <p><code>Reverse annual = $150,000 × 0.04 = $6,000</code></p>
+        <p><code>Monthly average = $6,000 ÷ 12 = $500</code></p>
+        <p><code>Quarterly average = $6,000 ÷ 4 = $1,500</code></p>
+      </div>
+      <p>At 4%, each $1 of annual income requires <strong>$25</strong> of principal, because <code>1 ÷ 0.04 = 25</code>. A $6,000 annual goal therefore needs 25 × $6,000 = $150,000. The same ratio works for any positive yield.</p>
+      <p>For a second check, <code>$1,000 × 12 ÷ 0.06 = $200,000</code>. Doubling the monthly target from $500 to $1,000 while moving from 4% to 6% does not halve the capital requirement; both changes affect the answer.</p>
+    </section>
+
+    <section>
+      <h2>Worked example and yield sensitivity</h2>
+      <p>The default plan targets <strong>$500 per month</strong>, or <strong>$6,000 per year</strong>, before taxes. Holding that goal constant shows how sensitive the required portfolio is to yield:</p>
+      <dl class="example-ledger">
+        <div><dt>At a 3.00% yield</dt><dd>$200,000</dd></div>
+        <div><dt>At the default 4.00% yield</dt><dd>$150,000</dd></div>
+        <div><dt>At a 5.00% yield</dt><dd>$120,000</dd></div>
+        <div><dt>At a 6.00% yield</dt><dd>$100,000</dd></div>
+      </dl>
+      <p>Switching to investment mode with the default <strong>$150,000</strong> reverses the example: $500 monthly, $1,500 quarterly on average, and $6,000 annually. At this yield, every $10,000 of principal represents $400 of annual dividends.</p>
+      <p>Do not chase a smaller capital requirement by assuming the highest available yield. Price declines, dividend cuts, concentration, and taxes can matter more than the starting percentage.</p>
+    </section>
+
+    <section>
+      <h2>What this planning number leaves out</h2>
+      <p>The calculation holds principal and yield steady and ignores taxes, fees, dividend growth, and inflation. It does not project portfolio market value or promise that income will continue. Treat the result as a transparent planning baseline, then pair it with diversification and a cash-flow buffer.</p>
+    </section>
+  </ToolArticle>
+</ToolLayout>

@@ -1,0 +1,175 @@
+
+## about
+About this project
+About YieldToolkit
+A small independent project for people who want to see the assumptions behind dividend and investing calculations.
+Who makes YieldToolkit?
+YieldToolkit is maintained by a small independent team with a practical interest in retail investing: the everyday questions around dividend income, regular contributions, inflation, fees, and retirement targets. We built the site for people who want to test a scenario without first opening an account, installing an app, or trusting a mysterious number on a dashboard.
+Our approach is deliberately modest. We are not a brokerage, investment adviser, tax practice, fund sponsor, or a source of individualized financial advice. We do not claim CFA, CPA, or other professional credentials. The site is an educational project: we explain the arithmetic, label assumptions, and encourage readers to check important decisions with a qualified professional.
+That retail-investing perspective shapes the editorial questions we ask: Is the input understandable? Can a reader change the assumption? Does the result separate contributions from growth? Does the page say what it leaves out? Those questions matter more to us than presenting a projection as a promise.
+How a calculator is reviewed
+Every formula is documented in code, unit-tested against hand-computed cases, and reviewed before publish. The calculator engines use explicit inputs and static assumptions; they do not fetch prices, dividend data, tax tables, or account details from an external API. Browser tests also exercise validation, reset and copy behavior, responsive layouts, and accessibility states.
+We review the wording alongside the calculation. A percentage should be labeled as a rate, a balance should not be confused with income, and an illustration should not be presented as a forecast. When a model omits fees, taxes, contribution limits, or changing distributions, the page says so. Defaults are teaching examples, not recommendations for what anyone should buy or expect.
+Review is not a guarantee that a page can never contain an error. If you spot a formula issue, unclear label, or broken link, please tell us. Specific, reproducible corrections help us improve the tool for everyone.
+Independence and how the site is supported
+YieldToolkit is independent. We do not take payment from a fund issuer or broker to rank a calculator, alter a result, or recommend a product. Names such as SCHD appear only to describe the subject of a calculator. They do not imply endorsement or affiliation.
+The planned revenue model is display advertising only. No ads are running on the site at this stage. If display ads are introduced, they will be visually separate from calculator outputs and will not affect tool order, editorial coverage, formulas, or results. We do not sell personal information, run affiliate product rankings, or accept payment for a favorable calculation.
+Start with a practical question
+For context before entering numbers, read How to Use Dividend Calculators or SCHD Dividend Investing Basics. Questions or corrections are welcome through the contact page. Visit the FAQ for quick answers about privacy, formulas, browsers, and intended use.
+
+## contact
+Get in touch
+Contact YieldToolkit
+Found a calculation that looks off, a confusing label, or a broken page? We want to hear about it.
+Email the team
+The direct address is hello@yieldtoolkit.com. Messages are usually answered within 2 business days. Response time can vary during holidays or when we are checking a technical report carefully.
+We especially welcome bug reports, formula corrections, and notes about assumptions that are unclear. Please include the calculator URL, the inputs you used, the result you expected, and what appeared instead. Do not email account passwords, brokerage statements, tax returns, or other sensitive personal or financial information.
+Send a message from your email app
+This form has no server-side submission. When you select “Open email,” your device's configured mail application opens a draft addressed to us; nothing is sent until you choose to send it.
+If your browser does not have a mail app configured, write directly to hello@yieldtoolkit.com.
+What belongs in a helpful report?
+Formula correction: name the tool, show the inputs, and include a hand-check or reliable reference for the expected arithmetic.
+Bug report: tell us your browser and device, the steps to reproduce it, and whether Reset changes the issue.
+Accessibility feedback: share the page, assistive technology if relevant, and the control or reading order that caused difficulty.
+Editorial question: point to the sentence or assumption that needs clarification.
+For how we test formulas, see About YieldToolkit. General definitions are also covered in our dividend calculator guide and FAQ.
+
+## privacy-policy
+Your information
+Privacy Policy
+This policy explains what happens when you use YieldToolkit today, and what would change if planned third-party services are activated later.
+Last updated: December 2026. This policy is written to make our current practices understandable. It is not a representation that every future service or jurisdictional requirement is covered; before adding a service, we will update this page and any required notice or consent flow.
+What YieldToolkit collects now
+We do not ask you to create an account, and we do not receive the numbers you enter in calculators. Calculator calculations happen in your browser. The tools do not submit your balances, holdings, goals, or projections to a YieldToolkit server or a market-data API.
+The site stores one preference in your browser's localStorage: your light or dark theme choice. That value stays in the browser on your device; it is not sent to us. If you clear site data, the theme preference is removed. Your browser may also create ordinary technical records when it requests a website, such as temporary network data held by your internet provider or hosting infrastructure. YieldToolkit does not use those records to build a profile of your calculator inputs.
+Cookies and third-party services
+YieldToolkit currently sets no cookies for analytics, advertising, login, or preference storage. Theme preference uses localStorage, not a cookie. We do not currently run Google Analytics 4 or Google AdSense.
+Future-service status: Google Analytics 4 will be used after launch only if enabled, to understand site use; Google AdSense will be used after launch only if display advertising is enabled. Neither service is active on this site today. If activated, these services may process identifiers, device or usage information, or use cookies and similar technologies under their own policies. We will revise this policy and add any notices or choices required before activation.
+If Google advertising is later enabled, it will be a third-party advertising partner. You can review Google's information about controlling the ads you see and ad personalization. That link is provided for information; it does not mean Google advertising is active here now.
+No sale of personal information
+We do not sell personal information. We do not have YieldToolkit user accounts or a database of calculator values. We do not disclose calculator inputs because they remain in the browser. We do not use information from this site to make decisions about an individual.
+If future advertising or analytics services process information directly, those providers may act under their own privacy terms. We will describe the services and any applicable controls here before turning them on.
+Privacy rights and requests
+Depending on where you live, laws such as the GDPR or CCPA/CPRA may give you rights concerning personal information, including the right to ask about access, correction, deletion, or certain uses. YieldToolkit currently does not hold calculator entries or account profiles that we could retrieve. Browser theme preference can be deleted by clearing localStorage/site data in your browser.
+For a question about privacy or a request concerning information that you believe we hold, write to hello@yieldtoolkit.com. We will review the request and respond, usually within 2 business days. We will not ask you to send financial account details to verify a privacy request.
+Children's privacy
+YieldToolkit is a general educational website for adults and is not directed to children under 13. We do not knowingly collect personal information from children under 13. If you believe a child has sent us personal information, contact us and we will review the message and remove information we can identify.
+Changes to this policy
+We may update this page when site practices change or when wording needs clarification. The “Last updated” date will change when a material revision is published. Please check this page again after a change; continued use of the site does not replace any consent that a law may require.
+For general details about the site, see About YieldToolkit. For questions about terms or the educational nature of calculations, read Terms & Disclaimer.
+
+## terms-disclaimer
+Please read before relying on a result
+Terms & Disclaimer
+YieldToolkit offers educational arithmetic tools. A projection is not a promise, recommendation, or substitute for advice tailored to your circumstances.
+Using this site
+You may use YieldToolkit and its calculators for personal, informational, and educational purposes. You are responsible for choosing inputs, checking whether assumptions fit your question, and deciding how to use the output. Do not use the site in a way that disrupts its operation, attempts unauthorized access, or misrepresents our material.
+The tools are provided “as is” and “as available.” We try to make formulas and examples clear, but we do not warrant that every page is error-free, uninterrupted, current for every jurisdiction, or appropriate for a particular decision. A result can be affected by input errors, rounding, simplified assumptions, unavailable pages, or changes to tax and investment rules.
+Important financial, tax, and investment disclaimer
+Educational only — not investment advice, financial advice, tax advice, legal advice, or a recommendation to buy, sell, or hold a security. YieldToolkit does not know your income, goals, risk tolerance, tax position, time horizon, or full financial circumstances. A calculator output is a mathematical illustration based on the values and assumptions entered, not a forecast of actual results.
+Investing involves risk, including the possible loss of principal. Dividends and distributions may change or stop. Market prices fluctuate. Inflation, fees, taxes, contribution timing, employer plan rules, reinvestment terms, liquidity, and sequence of returns can cause actual outcomes to differ materially from a model. Past performance is not a reliable indicator of future results and should never be treated as a guarantee.
+Consult a licensed financial adviser, tax professional, attorney, or plan administrator who can consider your circumstances before making a consequential decision. Check current official rules and source documents; a static calculator note is not a substitute for them.
+Independence and trademarks
+YieldToolkit.com is an independent educational website. It is not affiliated with, endorsed by, or connected to Charles Schwab, Schwab Asset Management, or any other fund issuer.
+ETF, fund, company, and ticker names are used descriptively only to identify the subject or calculations discussed. Their appearance does not imply sponsorship, approval, a business relationship, or a recommendation. Their respective owners retain their trademarks.
+YieldToolkit is not a broker, dealer, investment adviser, custodian, fund sponsor, or tax preparer. We do not execute transactions, hold assets, provide personalized investment advice, or receive payment to make calculator results more favorable.
+Limitation of liability
+To the fullest extent permitted by applicable law, YieldToolkit and its maintainers are not liable for indirect, incidental, consequential, special, or punitive damages, or for loss arising from reliance on a calculator, interruption of access, an error, or an omission. Nothing in these terms excludes liability that applicable law does not allow to be excluded. Your statutory rights remain unaffected.
+Updates and contact
+We may revise these terms when the site or applicable requirements change. The current version is the one shown on this page. For a concern or correction, contact YieldToolkit. Read the Privacy Policy to understand the site's current data practices, or visit About YieldToolkit for our editorial process.
+
+## faq
+Frequently asked questions
+YieldToolkit FAQ
+Straight answers about the calculators, the assumptions behind them, and how the site handles your visit.
+Yes. The calculators and guides are free to use, with no signup or subscription. If display ads are introduced later, they will be separate from tool outputs and will not change a formula or result.
+How the site is supported
+No. Calculations run in your browser, and we do not receive the values you enter. The only preference stored locally is your light or dark theme.
+Read the current Privacy Policy
+Each calculator uses a documented formula with explicit assumptions and input validation. Every formula is documented in code, unit-tested against hand-computed cases, and reviewed before publish. Browser tests also check interactions such as validation, reset, and copying.
+See the editorial process and its limits
+Use them as transparent arithmetic, not as a promise. Results depend on the values you enter and simplified assumptions; market prices, distributions, taxes, fees, and rules can change. Compare the formula, check the notes, and verify important decisions with current official sources or a qualified professional.
+Current versions of Chrome, Firefox, Safari, and Edge are supported. The site uses standard browser features and self-hosted fonts. An older browser may display the page differently or lack a newer control.
+Yes. The layouts adapt to mobile screens and inputs use touch-friendly controls. You can use the same calculator on desktop, tablet, or phone; your numbers are not synced between devices.
+A broker may use live prices, exact settlement dates, fund distributions, tax lots, fees, withholding, or plan-specific rules that a simplified calculator omits. Check each tool’s assumptions and compare like with like.
+See how to read calculator inputs
+No. The site is educational only and is not investment, financial, tax, or legal advice. A projected value is not a guaranteed return.
+Read Terms & Disclaimer
+The planned revenue source is display advertising only; ads are not active at this stage. Advertising will not affect calculator rankings, formulas, or outputs. We do not sell personal information or use paid product placements. The Privacy Policy will be updated before any third-party ad or analytics service is enabled.
+Current privacy and service status
+Please include the route, inputs, expected value, and steps to reproduce the issue. Formula corrections are actively welcome. Do not send passwords, brokerage statements, or sensitive account details.
+Contact the team
+SCHD is a recognizable example of a dividend-focused ETF, so its calculator gives readers a concrete way to explore share count, distributions, and reinvestment assumptions. The tool is descriptive and educational, not an endorsement or a buy recommendation.
+Read SCHD Dividend Investing Basics
+They are for curious savers and retail investors who want to inspect simple scenarios—income targets, recurring contributions, inflation adjustments, or retirement balances. They are not designed to choose securities, prepare tax returns, or replace individualized advice.
+Still have a question?
+Read About YieldToolkit, browse the step-by-step guide, or send us a question or correction.
+
+## guides/dividend-calculators-how-to
+Field guide · dividend planning
+How to Use Dividend Calculators
+A calculator is useful when it turns a question into visible arithmetic. This guide shows how to choose inputs, interpret income and yield, and keep a projection in its proper place.
+Start with a question, not a target number
+Dividend calculators help translate shares, prices, distributions, and assumptions into an estimate of income or future value. They do not tell you which investment to buy. Before opening a tool, write down the question you want answered: “What does this position pay at the current distribution?” “How large a portfolio would match a monthly income goal at a hypothetical yield?” or “What changes if I reinvest the payouts instead of spending them?” A clear question keeps the inputs relevant.
+There are three different quantities that are easy to confuse. Dividend per share (DPS) is the cash distribution attributed to one share over a stated period, often a year for planning. Dividend income is the payout multiplied by the number of shares. Yield compares the payout with a share price or portfolio value. The same dollar income can correspond to different yields when the price or denominator changes.
+Read yield and income as estimates
+A simple current-yield calculation is annual dividend per share ÷ share price × 100. For a portfolio with several positions, use sum of expected annual income ÷ total market value × 100. These are arithmetic descriptions, not promises of a future payout. Funds can change distributions, companies can reduce or suspend dividends, prices move, and a trailing payout may not match the next payment.
+Check what the tool means by “annual.” A common illustration multiplies the latest quarterly payout by four; another sums the last four actual distributions. Those methods may diverge after a change. If a fund pays quarterly, “monthly income” is often an annualized average divided by twelve, not a claim that the fund deposits cash each month. Payment calendars can be lumpy. Taxes, withholding, commissions, and fund expenses can also make spendable income different from a gross estimate.
+Yield-on-cost answers a different question: income relative to what you originally paid. It is not the same as the current yield available to someone buying at today’s price, and it does not measure total return. For a deeper single-position view, try the Single Stock Dividend Calculator; for several holdings, use the Portfolio Yield Calculator.
+A worked walkthrough using the SCHD tool defaults
+Open the SCHD Dividend Calculator. Its static example starts with 100 shares at $34.50 per share and annual DPS of $1.12. That is a $3,450 starting position and $112 in annualized gross dividends at the assumed payout. The simple yield calculation is $1.12 ÷ $34.50, or about 3.25%. These values are illustrative defaults, not a live quote or a current distribution feed.
+The example also assumes 5% annual share-price growth, 0% dividend growth, a 10-year horizon, and reinvestment on. Holding those assumptions constant, the projection ends with about 129.3840 shares and a modeled share value of $7,270.98. The result is generated by the calculator’s quarter-by-quarter reinvestment convention: payouts buy fractional shares at the modeled quarterly price, and those shares begin earning dividends in a later quarter. It is a scenario, not a forecast that price or distributions will follow a smooth path.
+Turn reinvestment off and the comparison separates share value from cash collected. Under the same static inputs, the illustrative no-DRIP case shows $5,619.69 in shares plus $1,120 in accumulated cash distributions. That side-by-side view answers a useful mechanical question—what does reinvestment do inside this model?—but it does not establish which choice is better for a particular investor. Spending needs, taxes, fees, share prices, and actual distribution changes matter.
+Change one assumption at a time. Set price growth to zero to isolate the reinvestment effect; add a modest dividend-growth scenario to see how a payout assumption affects income; shorten the horizon; or compare a no-DRIP cash path. The separate DRIP Calculator applies a similar reinvestment model to a generic position, while the Dividend Growth Calculator isolates payout growth without assuming that price follows it.
+What DRIP changes—and what it does not
+A dividend reinvestment plan (DRIP) uses cash distributions to acquire additional shares. If fractional shares are allowed, a payout can buy part of a share. Future distributions may then be earned on a larger share count. This is one route by which income can compound, but reinvesting does not remove investment risk or turn a variable distribution into a guaranteed one. A falling price can reduce market value even while the share count rises.
+Taking dividends in cash gives you spendable dollars but leaves fewer shares than a reinvestment scenario would, all else equal. Reinvesting can also create taxable income in a taxable account even when cash is not received, depending on local rules. The calculators do not model account-specific tax treatment. They also simplify execution: a real plan may use payment dates, reinvestment prices, fees, withholding, or fractional-share rules that differ from the model.
+Choose the tool that matches the decision
+Use an income tool for payout arithmetic, a growth tool for contribution or compounding scenarios, and a retirement tool for a long-horizon illustration. The names below describe calculations only; none is a product recommendation.
+For a monthly target, the Monthly Dividend Income Calculator works backward from a yield assumption. The Dividend Nest Egg Calculator handles both corpus-to-income and income-to-corpus views. For building a balance, compare Compound Interest with DCA, which focuses on recurring deposits. For retirement framing, the FIRE Calculator, Safe Withdrawal Rate Calculator, and 401(k) Calculator answer different questions rather than one universal retirement question. Inflation belongs in the Real Return Calculator; average purchase cost in Average Cost; and a price-based sale comparison in Capital Gains.
+Common mistakes to avoid
+Calling an assumed yield “income.” A yield is a ratio. First check the payout dollars and how frequently cash may actually arrive.
+Projecting one strong year indefinitely. A recent distribution or return can change. Run lower, zero, and adverse scenarios instead of relying on a single line.
+Ignoring fees and taxes. Gross estimates are not the same as net spendable amounts. The tools intentionally leave many personal and jurisdiction-specific costs out.
+Chasing a high yield. A high ratio can reflect a falling price, a one-time payout, or a distribution that may not continue. Yield alone does not measure business quality, diversification, or risk.
+Treating DRIP as free growth. Reinvestment changes the share-count path; it does not guarantee a positive total return or eliminate the cost of a purchase.
+Comparing unlike periods. Ensure both inputs are annual or both are quarterly, and compare the same horizon and compounding convention.
+If a result seems surprising, copy the inputs onto paper and reproduce the arithmetic. The About page explains how formulas are documented and tested. If you find a mismatch, use the contact page to report the exact inputs and expected calculation.
+Turn a result into a next step
+Save the assumptions, not just the headline. Note the date, payout convention, growth rate, fees or taxes omitted, and what would make you revisit the scenario. Then compare at least two cases. A planning calculator is most useful as a question generator: “What if income is lower?” “What if contributions pause?” “What happens to purchasing power after inflation?”
+For a fund-specific primer, continue to SCHD Dividend Investing Basics. For definitions and privacy details, visit the FAQ and Privacy Policy. All results are educational illustrations, not investment, financial, or tax advice. Consider a qualified professional for decisions that depend on your full circumstances.
+
+## guides/schd-dividend-investing-basics
+ETF foundations · educational guide
+SCHD Dividend Investing Basics
+Learn what a dividend ETF does, how to interpret its distributions, and how to use a calculator without turning an illustration into an investment recommendation.
+What SCHD is—and what it is not
+SCHD is the ticker symbol for the Schwab U.S. Dividend Equity ETF. An exchange-traded fund (ETF) pools investor assets and holds a portfolio of securities. SCHD's stated objective is to track, before fees and expenses, the total return of the Dow Jones U.S. Dividend 100 Index. The index uses rules to select U.S. companies with a dividend focus and screens related to fundamentals and dividend quality. For the fund's current objective, holdings, fees, risks, and official documents, consult Schwab Asset Management's SCHD page and its current prospectus.
+It is useful to describe the fund without turning its name into a recommendation. SCHD is not a bank account, a fixed-income contract, or a promise to pay a particular dividend. Its shares trade on an exchange, so the market price can rise or fall. The share price can differ from the fund's net asset value, and distributions can change. A dividend-focused screen does not remove company, sector, market, or concentration risks.
+The fund has historically been described as a low-cost index ETF relative to many actively managed equity funds, but fees and fund terms can change. Always verify the latest expense ratio, index methodology, distribution history, and prospectus directly with the issuer before relying on a detail. This guide does not provide a view on whether SCHD—or any fund—is suitable for you.
+How a dividend ETF works
+An ETF owns a basket of investments under a stated mandate. The fund receives income from its underlying holdings and may distribute some of it to shareholders, subject to its policies and applicable rules. The amount paid per share can vary from one period to the next. The fund can also realize gains or make other distributions; a calculator focused on dividends does not model every source of return or tax consequence.
+Because the shares trade during market hours, your purchase price is determined by the market, not by the calculator's example. Investors may receive distributions on a schedule, but the calendar and amount are not guaranteed. A fund's index can change constituents, market sectors can behave differently, and an individual company can reduce or suspend its dividend. A current yield number is therefore a snapshot based on a chosen convention, not a forecast.
+Yield, DPS, and DRIP in plain language
+Dividend per share (DPS) is the distribution amount for one share over a defined period. For a quick annualized estimate, someone may multiply one quarterly distribution by four; a more historical approach sums the last four declared amounts. If the payout recently changed, those figures can be different. Be clear about which method a calculator uses.
+Dividend yield relates annualized DPS to price: annual DPS ÷ share price × 100. If the share price falls while the payout is unchanged, the displayed yield rises mechanically. That does not mean the fund has become safer or that the payout will persist. Yield should be read with the distribution history, underlying holdings, fund rules, fees, price risk, and your own purpose.
+DRIP means a dividend reinvestment plan. Cash distributions are used to buy additional shares, sometimes including fractional shares. Those shares may earn future distributions, which can increase the modeled share count over time. A DRIP does not guarantee positive returns, protect against falling prices, or erase taxes that may apply. Taking cash instead leaves more dollars available to spend but does not build the share count through that reinvestment mechanism.
+Use the SCHD calculator as a scenario tool
+The YieldToolkit SCHD Dividend Calculator uses fixed, clearly editable example inputs rather than live SCHD prices or distribution data. Its defaults are 100 shares, $34.50 per share, $1.12 annual DPS, 5% annual price growth, 0% annual dividend growth, a 10-year horizon, and DRIP turned on. The initial example position is $3,450; the stated annual DPS implies $112 of gross annualized income and a simple yield of about 3.25% at the entered price.
+With those illustrative assumptions, the calculator's DRIP path ends near 129.3840 shares and $7,270.98 in modeled share value. The no-DRIP comparison ends with about $5,619.69 in share value and $1,120 in cumulative cash distributions. These outputs demonstrate how this model applies its assumptions; they are not a prediction of the fund's future share price, dividend, or return. No current quote, distribution series, fee, or tax table is requested from an outside service.
+Try changing one input at a time. Set price growth to 0% to isolate the effect of reinvestment, then compare a lower or negative price path. Keep dividend growth at zero first, then change it to see how a payout-growth assumption affects results. Shorten the horizon. Turn DRIP off to make the cash-flow path visible. Record the inputs beside the output so you do not mistake one scenario for a current fund fact.
+If your question is about reinvestment mechanics across a generic position, use the DRIP Calculator. For payout-growth assumptions, see Dividend Growth. To convert a desired monthly amount into a required corpus at an assumed yield, compare the Monthly Dividend Income and Dividend Nest Egg tools. For a broader explanation of inputs and output conventions, read How to Use Dividend Calculators.
+Income and growth are different goals
+Income-focused planning asks how much cash a portfolio might distribute under an assumed payout. Growth-focused planning asks how the total value or purchasing power could change under a set of assumptions. The two overlap but are not interchangeable. A distribution is one component of return; a company or fund can distribute cash while its market price declines. A lower-yielding investment can have a different total-return path, and neither a high yield nor a high projected balance tells the whole story.
+Reinvesting emphasizes accumulating shares and may suit a scenario where cash is not needed immediately. Taking distributions emphasizes cash flow. The choice can have tax and account consequences. The calculator helps make one mechanical difference visible, but it cannot decide which goal should come first. For comparisons across holdings, the Portfolio Yield Calculator estimates a weighted yield, while the Single Stock Calculator focuses on one position.
+Risks that a yield figure cannot show
+Distributions are not guaranteed. Companies can change payouts, and a fund's distribution can vary.
+Prices move. A falling price can reduce portfolio value even when a distribution continues.
+Indexes and portfolios change. Rules, holdings, sector weights, and market conditions evolve.
+Inflation erodes purchasing power. A fixed dollar distribution may buy less in the future; the Real Return Calculator illustrates inflation adjustments.
+Taxes and costs matter. Account type, jurisdiction, trading costs, and expense ratios affect net results; this calculator does not determine them.
+Projections compound assumptions. A constant annual rate is a simplification, not a smooth path or expected outcome.
+A yield screen can also concentrate exposure in certain businesses or sectors. Diversification does not eliminate risk, and a fund can underperform the broader market or lose value. Do not use a calculator output or distribution history as a stand-alone reason to buy, hold, or sell a fund.
+A careful way to continue
+First verify fund information through current official documents. Next, make the calculator inputs match a question you can explain. Then compare a range of scenarios and note what the model excludes. If a decision depends on your tax status, plan rules, cash needs, or ability to tolerate loss, discuss it with a qualified professional who can review your full situation.
+Educational only — not investment advice. YieldToolkit is an independent educational website, not affiliated with, endorsed by, or connected to Charles Schwab, Schwab Asset Management, or any fund issuer. Product and ticker names are used descriptively only. For our review method, visit About YieldToolkit; for questions or formula corrections, use Contact.

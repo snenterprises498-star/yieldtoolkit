@@ -1,0 +1,86 @@
+{
+  "step": 5,
+  "scope": "Tools 11–15 only; content/support routes remain deferred",
+  "staticChecks": {
+    "astro": "0 errors, 0 warnings, 0 hints",
+    "typescript": "passed",
+    "unitTests": "75/75",
+    "productionBuild": "16 static pages"
+  },
+  "browserRegression": {
+    "uniqueTests": 37,
+    "combinedRun": "36 passed; one Tools 6–10 axe test timed out at default 180s under cumulative load; full Tools 6–10 file rerun passed 9/9"
+  },
+  "routes": {
+    "all15LiveReturn200": true,
+    "reservedContentRoutesReturn404": true
+  },
+  "screenshots": {
+    "requiredFinalFiveCaptures": 30,
+    "expected": 30
+  },
+  "runtime": {
+    "tools-2-5": {
+      "network": {
+        "monitoredTests": 8,
+        "externalRequests": [],
+        "consoleProblems": [],
+        "failedRequests": []
+      },
+      "responsiveStates": 24,
+      "axeScans": 20
+    },
+    "tools-6-10": {
+      "network": {
+        "monitoredTests": 10,
+        "externalRequests": [],
+        "consoleProblems": [],
+        "failedRequests": []
+      },
+      "responsiveStates": 30,
+      "axeScans": 26
+    },
+    "tools-11-15": {
+      "network": {
+        "monitoredTests": 9,
+        "externalRequests": [],
+        "consoleProblems": [],
+        "failedRequests": []
+      },
+      "responsiveStates": 30,
+      "axeScans": 25
+    }
+  },
+  "lighthouse": {
+    "401k": {
+      "scores": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": "0.9 s",
+        "largest-contentful-paint": "0.9 s",
+        "total-blocking-time": "170 ms",
+        "speed-index": "0.9 s",
+        "cumulative-layout-shift": "0"
+      }
+    },
+    "capitalGains": {
+      "scores": {
+        "performance": 96,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": "0.9 s",
+        "largest-contentful-paint": "0.9 s",
+        "total-blocking-time": "220 ms",
+        "speed-index": "1.0 s",
+        "cumulative-layout-shift": "0"
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+---
+import ContentPage from '../../components/ContentPage.astro';
+import AdSlot from '../../components/AdSlot.astro';
+---
+<ContentPage seoTitle="About YieldToolkit" description="Independent investing calculators with transparent assumptions. Learn how formulas are documented, tested, and reviewed." eyebrow="About this project" heading="About YieldToolkit" intro="A small independent project for people who want to see the assumptions behind dividend and investing calculations." pathname="/about/" showAdSlots={true}>
+  <section>
+    <h2>Who makes YieldToolkit?</h2>
+    <p>YieldToolkit is maintained by a small independent team with a practical interest in retail investing: the everyday questions around dividend income, regular contributions, inflation, fees, and retirement targets. We built the site for people who want to test a scenario without first opening an account, installing an app, or trusting a mysterious number on a dashboard.</p>
+    <p>Our approach is deliberately modest. We are not a brokerage, investment adviser, tax practice, fund sponsor, or a source of individualized financial advice. We do not claim CFA, CPA, or other professional credentials. The site is an educational project: we explain the arithmetic, label assumptions, and encourage readers to check important decisions with a qualified professional.</p>
+    <p>That retail-investing perspective shapes the editorial questions we ask: Is the input understandable? Can a reader change the assumption? Does the result separate contributions from growth? Does the page say what it leaves out? Those questions matter more to us than presenting a projection as a promise.</p>
+  </section>
+  <AdSlot slotName="content-mid" minHeight={250} />
+
+  <section>
+    <h2>How a calculator is reviewed</h2>
+    <p>Every formula is documented in code, unit-tested against hand-computed cases, and reviewed before publish. The calculator engines use explicit inputs and static assumptions; they do not fetch prices, dividend data, tax tables, or account details from an external API. Browser tests also exercise validation, reset and copy behavior, responsive layouts, and accessibility states.</p>
+    <p>We review the wording alongside the calculation. A percentage should be labeled as a rate, a balance should not be confused with income, and an illustration should not be presented as a forecast. When a model omits fees, taxes, contribution limits, or changing distributions, the page says so. Defaults are teaching examples, not recommendations for what anyone should buy or expect.</p>
+    <p>Review is not a guarantee that a page can never contain an error. If you spot a formula issue, unclear label, or broken link, <a href="/contact/">please tell us</a>. Specific, reproducible corrections help us improve the tool for everyone.</p>
+  </section>
+
+  <section>
+    <h2>Independence and how the site is supported</h2>
+    <p>YieldToolkit is independent. We do not take payment from a fund issuer or broker to rank a calculator, alter a result, or recommend a product. Names such as SCHD appear only to describe the subject of a calculator. They do not imply endorsement or affiliation.</p>
+    <p>The planned revenue model is display advertising only. No ads are running on the site at this stage. If display ads are introduced, they will be visually separate from calculator outputs and will not affect tool order, editorial coverage, formulas, or results. We do not sell personal information, run affiliate product rankings, or accept payment for a favorable calculation.</p>
+  </section>
+
+  <section>
+    <h2>Start with a practical question</h2>
+    <div class="content-link-grid">
+      <a class="content-link-card" href="/schd-dividend-calculator/"><strong>SCHD Dividend Calculator</strong><small>Inspect a dividend and reinvestment illustration with the assumptions shown.</small></a>
+      <a class="content-link-card" href="/monthly-dividend-income-calculator/"><strong>Monthly Dividend Income</strong><small>Translate an income target into a portfolio estimate at an assumed yield.</small></a>
+      <a class="content-link-card" href="/compound-interest-calculator/"><strong>Compound Interest</strong><small>Separate starting capital, contributions, and projected growth.</small></a>
+    </div>
+    <p>For context before entering numbers, read <a href="/guides/dividend-calculators-how-to/">How to Use Dividend Calculators</a> or <a href="/guides/schd-dividend-investing-basics/">SCHD Dividend Investing Basics</a>. Questions or corrections are welcome through the <a href="/contact/">contact page</a>. Visit the <a href="/faq/">FAQ</a> for quick answers about privacy, formulas, browsers, and intended use.</p>
+  </section>
+</ContentPage>

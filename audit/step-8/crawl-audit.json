@@ -1,0 +1,55 @@
+{
+  "sitemapRouteCount": 23,
+  "canonicalRouteCount": 23,
+  "actualRouteCount": 23,
+  "uniqueInternalLinkTargets": 23,
+  "internalLinkOccurrences": 1622,
+  "brokenLinkTargets": 0,
+  "linkStatuses": {
+    "/": 200,
+    "/schd-dividend-calculator/": 200,
+    "/monthly-dividend-income-calculator/": 200,
+    "/portfolio-dividend-yield-calculator/": 200,
+    "/single-stock-dividend-calculator/": 200,
+    "/dividend-growth-calculator/": 200,
+    "/drip-calculator/": 200,
+    "/compound-interest-calculator/": 200,
+    "/dca-calculator/": 200,
+    "/average-cost-calculator/": 200,
+    "/dividend-nest-egg-calculator/": 200,
+    "/fire-calculator/": 200,
+    "/safe-withdrawal-rate-calculator/": 200,
+    "/401k-calculator/": 200,
+    "/real-return-calculator/": 200,
+    "/capital-gains-calculator/": 200,
+    "/guides/dividend-calculators-how-to/": 200,
+    "/guides/schd-dividend-investing-basics/": 200,
+    "/about/": 200,
+    "/contact/": 200,
+    "/faq/": 200,
+    "/privacy-policy/": 200,
+    "/terms-disclaimer/": 200
+  },
+  "canonicalMatches": 23,
+  "sitemapExactlyCanonical": true,
+  "routesAllTrailingSlash": true,
+  "real404Status": 404,
+  "buildFiles": [
+    {
+      "file": "sitemap.xml",
+      "exists": true,
+      "bytes": 2431
+    },
+    {
+      "file": "robots.txt",
+      "exists": true,
+      "bytes": 149
+    },
+    {
+      "file": "ads.txt",
+      "exists": true,
+      "bytes": 95
+    }
+  ],
+  "errors": []
+}

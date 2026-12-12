@@ -1,0 +1,215 @@
+{
+  "homepage_website": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "YieldToolkit",
+      "url": "https://yieldtoolkit.com/",
+      "description": "Free dividend and investing calculators that run entirely in your browser. Plan dividend income, compounding, retirement, and more."
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "YieldToolkit",
+      "description": "Free dividend and investing calculators that run entirely in your browser. Plan dividend income, compounding, retirement, and more.",
+      "url": "https://yieldtoolkit.com/",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Free to use"
+      },
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web"
+    }
+  ],
+  "tool_faq_breadcrumb": [
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does SCHD pay dividends every month?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. SCHD normally distributes dividends quarterly. The monthly figure is a budgeting average—annual income divided by 12—not a promise of equal monthly deposits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the default 5% price growth a forecast?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is a neutral illustration that makes the formula easy to verify. SCHD’s future price and distributions can be higher or lower; rerun the tool with several assumptions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are DRIP total dividends higher than no-DRIP cash?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Reinvested payouts buy additional shares, and those shares receive dividends from the next quarter. The growing share count produces more dividend dollars over the projection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the no-DRIP curve exclude cash?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The curve compares the market value of shares held. Cash payouts are shown separately, and “No-DRIP total incl. cash” adds them back with no assumed interest."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the results after tax or based on live data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Results are before tax, which depends on your account and jurisdiction. Price and DPS defaults are static constants reviewed Dec 2026; the calculator makes no live market-data request."
+          }
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://yieldtoolkit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "SCHD Dividend Calculator",
+          "item": "https://yieldtoolkit.com/schd-dividend-calculator/"
+        }
+      ]
+    }
+  ],
+  "faq_page": [
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are YieldToolkit calculators free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The calculators and guides are free to use, with no signup or subscription. If display ads are introduced later, they will be separate from tool outputs and will not change a formula or result. How the site is supported"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you store my inputs or portfolio data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Calculations run in your browser, and we do not receive the values you enter. The only preference stored locally is your light or dark theme. Read the current Privacy Policy"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are the formulas calculated and tested?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each calculator uses a documented formula with explicit assumptions and input validation. Every formula is documented in code, unit-tested against hand-computed cases, and reviewed before publish. Browser tests also check interactions such as validation, reset, and copying. See the editorial process and its limits"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I trust the numbers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use them as transparent arithmetic, not as a promise. Results depend on the values you enter and simplified assumptions; market prices, distributions, taxes, fees, and rules can change. Compare the formula, check the notes, and verify important decisions with current official sources or a qualified professional."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which browsers work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Current versions of Chrome, Firefox, Safari, and Edge are supported. The site uses standard browser features and self-hosted fonts. An older browser may display the page differently or lack a newer control."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do the calculators work on a phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The layouts adapt to mobile screens and inputs use touch-friendly controls. You can use the same calculator on desktop, tablet, or phone; your numbers are not synced between devices."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does a result differ from my broker or statement?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A broker may use live prices, exact settlement dates, fund distributions, tax lots, fees, withholding, or plan-specific rules that a simplified calculator omits. Check each tool’s assumptions and compare like with like. See how to read calculator inputs"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this financial or tax advice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The site is educational only and is not investment, financial, tax, or legal advice. A projected value is not a guaranteed return. Read Terms & Disclaimer"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does YieldToolkit make money?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The planned revenue source is display advertising only; ads are not active at this stage. Advertising will not affect calculator rankings, formulas, or outputs. We do not sell personal information or use paid product placements. The Privacy Policy will be updated before any third-party ad or analytics service is enabled. Current privacy and service status"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I report a bug or formula correction?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Please include the route, inputs, expected value, and steps to reproduce the issue. Formula corrections are actively welcome. Do not send passwords, brokerage statements, or sensitive account details. Contact the team"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is there an SCHD calculator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SCHD is a recognizable example of a dividend-focused ETF, so its calculator gives readers a concrete way to explore share count, distributions, and reinvestment assumptions. The tool is descriptive and educational, not an endorsement or a buy recommendation. Read SCHD Dividend Investing Basics"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who are these tools for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are for curious savers and retail investors who want to inspect simple scenarios—income targets, recurring contributions, inflation adjustments, or retirement balances. They are not designed to choose securities, prepare tax returns, or replace individualized advice."
+          }
+        }
+      ]
+    }
+  ],
+  "guide_article": [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "SCHD Dividend Investing Basics",
+      "description": "An educational guide to SCHD, dividend ETFs, distributions, reinvestment, and investing risks.",
+      "author": {
+        "@type": "Organization",
+        "name": "YieldToolkit Team"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://yieldtoolkit.com/guides/schd-dividend-investing-basics/"
+      },
+      "url": "https://yieldtoolkit.com/guides/schd-dividend-investing-basics/"
+    }
+  ]
+}

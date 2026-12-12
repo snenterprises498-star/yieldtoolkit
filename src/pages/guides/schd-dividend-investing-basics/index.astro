@@ -1,0 +1,56 @@
+---
+import ContentPage from '../../../components/ContentPage.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import { articleSchema, breadcrumbSchema } from '../../../data/structured-data';
+const fundInfo = 'https://www.schwabassetmanagement.com/products/schd';
+const articleJsonLd = [articleSchema({ headline: 'SCHD Dividend Investing Basics', description: 'An educational guide to SCHD, dividend ETFs, distributions, reinvestment, and investing risks.', pathname: '/guides/schd-dividend-investing-basics/' }), breadcrumbSchema('SCHD Dividend Investing Basics', '/guides/schd-dividend-investing-basics/')];
+---
+<ContentPage seoTitle="SCHD Dividend Investing Basics | YieldToolkit" description="An educational guide to SCHD, dividend ETFs, distributions, reinvestment scenarios, and the risks of investing." eyebrow="ETF foundations · educational guide" heading="SCHD Dividend Investing Basics" intro="Learn what a dividend ETF does, how to interpret its distributions, and how to use a calculator without turning an illustration into an investment recommendation." pathname="/guides/schd-dividend-investing-basics/" byline="By the YieldToolkit Team" lastUpdated="December 2026" showAdSlots={true} ogType="article" jsonLd={articleJsonLd}>
+  <section>
+    <h2>What SCHD is—and what it is not</h2>
+    <p>SCHD is the ticker symbol for the Schwab U.S. Dividend Equity ETF. An exchange-traded fund (ETF) pools investor assets and holds a portfolio of securities. SCHD's stated objective is to track, before fees and expenses, the total return of the Dow Jones U.S. Dividend 100 Index. The index uses rules to select U.S. companies with a dividend focus and screens related to fundamentals and dividend quality. For the fund's current objective, holdings, fees, risks, and official documents, consult <a href={fundInfo} target="_blank" rel="noopener noreferrer">Schwab Asset Management's SCHD page</a> and its current prospectus.</p>
+    <p>It is useful to describe the fund without turning its name into a recommendation. SCHD is not a bank account, a fixed-income contract, or a promise to pay a particular dividend. Its shares trade on an exchange, so the market price can rise or fall. The share price can differ from the fund's net asset value, and distributions can change. A dividend-focused screen does not remove company, sector, market, or concentration risks.</p>
+    <p>The fund has historically been described as a low-cost index ETF relative to many actively managed equity funds, but fees and fund terms can change. Always verify the latest expense ratio, index methodology, distribution history, and prospectus directly with the issuer before relying on a detail. This guide does not provide a view on whether SCHD—or any fund—is suitable for you.</p>
+  </section>
+  <AdSlot slotName="content-mid" minHeight={250} />
+  <section>
+    <h2>How a dividend ETF works</h2>
+    <p>An ETF owns a basket of investments under a stated mandate. The fund receives income from its underlying holdings and may distribute some of it to shareholders, subject to its policies and applicable rules. The amount paid per share can vary from one period to the next. The fund can also realize gains or make other distributions; a calculator focused on dividends does not model every source of return or tax consequence.</p>
+    <p>Because the shares trade during market hours, your purchase price is determined by the market, not by the calculator's example. Investors may receive distributions on a schedule, but the calendar and amount are not guaranteed. A fund's index can change constituents, market sectors can behave differently, and an individual company can reduce or suspend its dividend. A current yield number is therefore a snapshot based on a chosen convention, not a forecast.</p>
+  </section>
+  <section>
+    <h2>Yield, DPS, and DRIP in plain language</h2>
+    <p><strong>Dividend per share (DPS)</strong> is the distribution amount for one share over a defined period. For a quick annualized estimate, someone may multiply one quarterly distribution by four; a more historical approach sums the last four declared amounts. If the payout recently changed, those figures can be different. Be clear about which method a calculator uses.</p>
+    <p><strong>Dividend yield</strong> relates annualized DPS to price: <code>annual DPS ÷ share price × 100</code>. If the share price falls while the payout is unchanged, the displayed yield rises mechanically. That does not mean the fund has become safer or that the payout will persist. Yield should be read with the distribution history, underlying holdings, fund rules, fees, price risk, and your own purpose.</p>
+    <p><strong>DRIP</strong> means a dividend reinvestment plan. Cash distributions are used to buy additional shares, sometimes including fractional shares. Those shares may earn future distributions, which can increase the modeled share count over time. A DRIP does not guarantee positive returns, protect against falling prices, or erase taxes that may apply. Taking cash instead leaves more dollars available to spend but does not build the share count through that reinvestment mechanism.</p>
+  </section>
+  <section>
+    <h2>Use the SCHD calculator as a scenario tool</h2>
+    <p>The <a href="/schd-dividend-calculator/">YieldToolkit SCHD Dividend Calculator</a> uses fixed, clearly editable example inputs rather than live SCHD prices or distribution data. Its defaults are 100 shares, $34.50 per share, $1.12 annual DPS, 5% annual price growth, 0% annual dividend growth, a 10-year horizon, and DRIP turned on. The initial example position is $3,450; the stated annual DPS implies $112 of gross annualized income and a simple yield of about 3.25% at the entered price.</p>
+    <p>With those illustrative assumptions, the calculator's DRIP path ends near 129.3840 shares and $7,270.98 in modeled share value. The no-DRIP comparison ends with about $5,619.69 in share value and $1,120 in cumulative cash distributions. These outputs demonstrate how this model applies its assumptions; they are not a prediction of the fund's future share price, dividend, or return. No current quote, distribution series, fee, or tax table is requested from an outside service.</p>
+    <p>Try changing one input at a time. Set price growth to 0% to isolate the effect of reinvestment, then compare a lower or negative price path. Keep dividend growth at zero first, then change it to see how a payout-growth assumption affects results. Shorten the horizon. Turn DRIP off to make the cash-flow path visible. Record the inputs beside the output so you do not mistake one scenario for a current fund fact.</p>
+    <p>If your question is about reinvestment mechanics across a generic position, use the <a href="/drip-calculator/">DRIP Calculator</a>. For payout-growth assumptions, see <a href="/dividend-growth-calculator/">Dividend Growth</a>. To convert a desired monthly amount into a required corpus at an assumed yield, compare the <a href="/monthly-dividend-income-calculator/">Monthly Dividend Income</a> and <a href="/dividend-nest-egg-calculator/">Dividend Nest Egg</a> tools. For a broader explanation of inputs and output conventions, read <a href="/guides/dividend-calculators-how-to/">How to Use Dividend Calculators</a>.</p>
+  </section>
+  <section>
+    <h2>Income and growth are different goals</h2>
+    <p>Income-focused planning asks how much cash a portfolio might distribute under an assumed payout. Growth-focused planning asks how the total value or purchasing power could change under a set of assumptions. The two overlap but are not interchangeable. A distribution is one component of return; a company or fund can distribute cash while its market price declines. A lower-yielding investment can have a different total-return path, and neither a high yield nor a high projected balance tells the whole story.</p>
+    <p>Reinvesting emphasizes accumulating shares and may suit a scenario where cash is not needed immediately. Taking distributions emphasizes cash flow. The choice can have tax and account consequences. The calculator helps make one mechanical difference visible, but it cannot decide which goal should come first. For comparisons across holdings, the <a href="/portfolio-dividend-yield-calculator/">Portfolio Yield Calculator</a> estimates a weighted yield, while the <a href="/single-stock-dividend-calculator/">Single Stock Calculator</a> focuses on one position.</p>
+  </section>
+  <section>
+    <h2>Risks that a yield figure cannot show</h2>
+    <ul>
+      <li><strong>Distributions are not guaranteed.</strong> Companies can change payouts, and a fund's distribution can vary.</li>
+      <li><strong>Prices move.</strong> A falling price can reduce portfolio value even when a distribution continues.</li>
+      <li><strong>Indexes and portfolios change.</strong> Rules, holdings, sector weights, and market conditions evolve.</li>
+      <li><strong>Inflation erodes purchasing power.</strong> A fixed dollar distribution may buy less in the future; the <a href="/real-return-calculator/">Real Return Calculator</a> illustrates inflation adjustments.</li>
+      <li><strong>Taxes and costs matter.</strong> Account type, jurisdiction, trading costs, and expense ratios affect net results; this calculator does not determine them.</li>
+      <li><strong>Projections compound assumptions.</strong> A constant annual rate is a simplification, not a smooth path or expected outcome.</li>
+    </ul>
+    <p>A yield screen can also concentrate exposure in certain businesses or sectors. Diversification does not eliminate risk, and a fund can underperform the broader market or lose value. Do not use a calculator output or distribution history as a stand-alone reason to buy, hold, or sell a fund.</p>
+  </section>
+  <section>
+    <h2>A careful way to continue</h2>
+    <p>First verify fund information through current official documents. Next, make the calculator inputs match a question you can explain. Then compare a range of scenarios and note what the model excludes. If a decision depends on your tax status, plan rules, cash needs, or ability to tolerate loss, discuss it with a qualified professional who can review your full situation.</p>
+    <p><strong>Educational only — not investment advice.</strong> YieldToolkit is an independent educational website, not affiliated with, endorsed by, or connected to Charles Schwab, Schwab Asset Management, or any fund issuer. Product and ticker names are used descriptively only. For our review method, visit <a href="/about/">About YieldToolkit</a>; for questions or formula corrections, use <a href="/contact/">Contact</a>.</p>
+  </section>
+</ContentPage>

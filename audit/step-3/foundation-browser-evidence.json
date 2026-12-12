@@ -1,0 +1,292 @@
+{
+  "sitemap": {
+    "toolCount": 15,
+    "dropdownUniqueCount": 15,
+    "sitemapUrlCount": 23,
+    "footerUniqueCount": 23,
+    "missingFooterUrls": []
+  },
+  "theme": {
+    "firstVisitDarkSystem": "dark applied with no storage write",
+    "manualLightAfterReload": "light persisted",
+    "manualDarkAfterReload": "dark persisted",
+    "liveSystemChangesWithoutOverride": "light → dark → light applied",
+    "storageKey": "yieldtoolkit-theme"
+  },
+  "network": {
+    "externalRequestCount": 0,
+    "externalRequests": [],
+    "failedRequests": [],
+    "httpErrors": [],
+    "consoleProblems": [],
+    "interLoaded": true,
+    "newsreaderLoaded": true,
+    "fontResources": [
+      "http://127.0.0.1:4321/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "http://127.0.0.1:4321/_astro/newsreader-latin-standard-normal.s-izfB6B.woff2"
+    ]
+  },
+  "responsive": [
+    {
+      "width": 320,
+      "theme": "light",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "bodyScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "headerItemsOverlap": false,
+      "undersizedTargets": [],
+      "menuSnapshot": {
+        "viewportWidth": 320,
+        "documentScrollWidth": 320,
+        "bodyScrollWidth": 320,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "headerItemsOverlap": false
+      },
+      "menuSmallTargets": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "bodyScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "headerItemsOverlap": false,
+      "undersizedTargets": [],
+      "menuSnapshot": {
+        "viewportWidth": 768,
+        "documentScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "headerItemsOverlap": false
+      },
+      "menuSmallTargets": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "headerItemsOverlap": false,
+      "undersizedTargets": [],
+      "menuSnapshot": {
+        "viewportWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "headerItemsOverlap": false
+      },
+      "menuSmallTargets": []
+    },
+    {
+      "width": 1920,
+      "theme": "light",
+      "viewportWidth": 1920,
+      "documentScrollWidth": 1920,
+      "bodyScrollWidth": 1920,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "headerItemsOverlap": false,
+      "undersizedTargets": [],
+      "menuSnapshot": {
+        "viewportWidth": 1920,
+        "documentScrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "headerItemsOverlap": false
+      },
+      "menuSmallTargets": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "bodyScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "headerItemsOverlap": false,
+      "undersizedTargets": [],
+      "menuSnapshot": {
+        "viewportWidth": 320,
+        "documentScrollWidth": 320,
+        "bodyScrollWidth": 320,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "headerItemsOverlap": false
+      },
+      "menuSmallTargets": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "bodyScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "headerItemsOverlap": false,
+      "undersizedTargets": [],
+      "menuSnapshot": {
+        "viewportWidth": 768,
+        "documentScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "headerItemsOverlap": false
+      },
+      "menuSmallTargets": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "headerItemsOverlap": false,
+      "undersizedTargets": [],
+      "menuSnapshot": {
+        "viewportWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "headerItemsOverlap": false
+      },
+      "menuSmallTargets": []
+    },
+    {
+      "width": 1920,
+      "theme": "dark",
+      "viewportWidth": 1920,
+      "documentScrollWidth": 1920,
+      "bodyScrollWidth": 1920,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "headerItemsOverlap": false,
+      "undersizedTargets": [],
+      "menuSnapshot": {
+        "viewportWidth": 1920,
+        "documentScrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "headerItemsOverlap": false
+      },
+      "menuSmallTargets": []
+    }
+  ],
+  "axe": [
+    {
+      "width": 320,
+      "theme": "light",
+      "closedPage": {
+        "violationCount": 0,
+        "violations": [],
+        "passedRuleCount": 28,
+        "incompleteRules": [
+          "color-contrast"
+        ]
+      },
+      "openMenu": {
+        "scope": ".mobile-nav",
+        "violationCount": 0,
+        "violations": [],
+        "passedRuleCount": 15,
+        "incompleteRules": []
+      }
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "closedPage": {
+        "violationCount": 0,
+        "violations": [],
+        "passedRuleCount": 28,
+        "incompleteRules": [
+          "color-contrast"
+        ]
+      },
+      "openMenu": {
+        "scope": ".mobile-nav",
+        "violationCount": 0,
+        "violations": [],
+        "passedRuleCount": 15,
+        "incompleteRules": []
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "closedPage": {
+        "violationCount": 0,
+        "violations": [],
+        "passedRuleCount": 29,
+        "incompleteRules": [
+          "color-contrast"
+        ]
+      },
+      "openMenu": {
+        "scope": ".mega-menu",
+        "violationCount": 0,
+        "violations": [],
+        "passedRuleCount": 12,
+        "incompleteRules": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "closedPage": {
+        "violationCount": 0,
+        "violations": [],
+        "passedRuleCount": 29,
+        "incompleteRules": [
+          "color-contrast"
+        ]
+      },
+      "openMenu": {
+        "scope": ".mega-menu",
+        "violationCount": 0,
+        "violations": [],
+        "passedRuleCount": 12,
+        "incompleteRules": [
+          "color-contrast"
+        ]
+      }
+    }
+  ],
+  "stepDiscipline": {
+    "implementedRoutes": [
+      "drip-calculator/index.astro",
+      "index.astro",
+      "monthly-dividend-income-calculator/index.astro",
+      "portfolio-dividend-yield-calculator/index.astro",
+      "schd-dividend-calculator/index.astro",
+      "single-stock-dividend-calculator/index.astro"
+    ],
+    "liveTools": [
+      "/schd-dividend-calculator/",
+      "/drip-calculator/",
+      "/monthly-dividend-income-calculator/",
+      "/portfolio-dividend-yield-calculator/",
+      "/single-stock-dividend-calculator/"
+    ],
+    "comingSoonTools": 10,
+    "adScripts": 0
+  }
+}

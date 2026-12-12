@@ -1,0 +1,76 @@
+{
+  "lighthouseVersion": "13.8.0",
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+  "fetchTime": "2026-12-11T19:09:16.701Z",
+  "url": "http://127.0.0.1:4321/schd-dividend-calculator/",
+  "formFactor": "mobile",
+  "throttlingMethod": "simulate",
+  "throttling": {
+    "rttMs": 150,
+    "throughputKbps": 1638.4,
+    "requestLatencyMs": 562.5,
+    "downloadThroughputKbps": 1474.5600000000002,
+    "uploadThroughputKbps": 675,
+    "cpuSlowdownMultiplier": 4
+  },
+  "selectedMedianRun": 2,
+  "runs": [
+    {
+      "run": 1,
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "tbtMs": 63,
+      "lcpMs": 909.7929999999999
+    },
+    {
+      "run": 2,
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "tbtMs": 60,
+      "lcpMs": 905.2159999999999
+    },
+    {
+      "run": 3,
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "tbtMs": 80,
+      "lcpMs": 960
+    }
+  ],
+  "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "metrics": {
+    "first-contentful-paint": {
+      "displayValue": "0.9 s",
+      "numericValue": 905.2159999999999
+    },
+    "largest-contentful-paint": {
+      "displayValue": "0.9 s",
+      "numericValue": 905.2159999999999
+    },
+    "total-blocking-time": {
+      "displayValue": "60 ms",
+      "numericValue": 60
+    },
+    "cumulative-layout-shift": {
+      "displayValue": "0",
+      "numericValue": 0
+    },
+    "speed-index": {
+      "displayValue": "0.9 s",
+      "numericValue": 905.2159999999999
+    }
+  },
+  "networkRequestCount": 6,
+  "externalRequestCount": 0
+}

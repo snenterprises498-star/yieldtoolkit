@@ -1,0 +1,3515 @@
+{
+  "routeSmoke": {
+    "statuses": {
+      "/": 200,
+      "/schd-dividend-calculator/": 200,
+      "/drip-calculator/": 200,
+      "/monthly-dividend-income-calculator/": 200,
+      "/portfolio-dividend-yield-calculator/": 200,
+      "/single-stock-dividend-calculator/": 200,
+      "/compound-interest-calculator/": 200,
+      "/fire-calculator/": 200,
+      "/safe-withdrawal-rate-calculator/": 200,
+      "/dca-calculator/": 200,
+      "/average-cost-calculator/": 200,
+      "/dividend-nest-egg-calculator/": 200,
+      "/401k-calculator/": 200,
+      "/real-return-calculator/": 200,
+      "/dividend-growth-calculator/": 200,
+      "/capital-gains-calculator/": 200,
+      "/about/": 200,
+      "/contact/": 200,
+      "/privacy-policy/": 200,
+      "/terms-disclaimer/": 200,
+      "/faq/": 200,
+      "/guides/dividend-calculators-how-to/": 200,
+      "/guides/schd-dividend-investing-basics/": 200
+    },
+    "toolArticleWords": {
+      "/schd-dividend-calculator/": 591,
+      "/drip-calculator/": 633,
+      "/monthly-dividend-income-calculator/": 678,
+      "/portfolio-dividend-yield-calculator/": 669,
+      "/single-stock-dividend-calculator/": 653,
+      "/compound-interest-calculator/": 768,
+      "/fire-calculator/": 773,
+      "/safe-withdrawal-rate-calculator/": 735,
+      "/dca-calculator/": 779,
+      "/average-cost-calculator/": 755,
+      "/dividend-nest-egg-calculator/": 643,
+      "/401k-calculator/": 650,
+      "/real-return-calculator/": 611,
+      "/dividend-growth-calculator/": 646,
+      "/capital-gains-calculator/": 619
+    },
+    "all23Return200": true,
+    "internalLinksChecked": 529,
+    "linksByRoute": {
+      "/": [
+        "/",
+        "/schd-dividend-calculator/",
+        "/monthly-dividend-income-calculator/",
+        "/portfolio-dividend-yield-calculator/",
+        "/single-stock-dividend-calculator/",
+        "/dividend-growth-calculator/",
+        "/drip-calculator/",
+        "/compound-interest-calculator/",
+        "/dca-calculator/",
+        "/average-cost-calculator/",
+        "/dividend-nest-egg-calculator/",
+        "/fire-calculator/",
+        "/safe-withdrawal-rate-calculator/",
+        "/401k-calculator/",
+        "/real-return-calculator/",
+        "/capital-gains-calculator/",
+        "/guides/dividend-calculators-how-to/",
+        "/guides/schd-dividend-investing-basics/",
+        "/about/",
+        "/contact/",
+        "/faq/",
+        "/privacy-policy/",
+        "/terms-disclaimer/"
+      ],
+      "/schd-dividend-calculator/": [
+        "/",
+        "/schd-dividend-calculator/",
+        "/monthly-dividend-income-calculator/",
+        "/portfolio-dividend-yield-calculator/",
+        "/single-stock-dividend-calculator/",
+        "/dividend-growth-calculator/",
+        "/drip-calculator/",
+        "/compound-interest-calculator/",
+        "/dca-calculator/",
+        "/average-cost-calculator/",
+        "/dividend-nest-egg-calculator/",
+        "/fire-calculator/",
+        "/safe-withdrawal-rate-calculator/",
+        "/401k-calculator/",
+        "/real-return-calculator/",
+        "/capital-gains-calculator/",
+        "/guides/dividend-calculators-how-to/",
+        "/guides/schd-dividend-investing-basics/",
+        "/about/",
+        "/faq/",
+        "/contact/",
+        "/privacy-policy/",
+        "/terms-disclaimer/"
+      ],
+      "/drip-calculator/": [
+        "/",
+        "/schd-dividend-calculator/",
+        "/monthly-dividend-income-calculator/",
+        "/portfolio-dividend-yield-calculator/",
+        "/single-stock-dividend-calculator/",
+        "/dividend-growth-calculator/",
+        "/drip-calculator/",
+        "/compound-interest-calculator/",
+        "/dca-calculator/",
+        "/average-cost-calculator/",
+        "/dividend-nest-egg-calculator/",
+        "/fire-calculator/",
+        "/safe-withdrawal-rate-calculator/",
+        "/401k-calculator/",
+        "/real-return-calculator/",
+        "/capital-gains-calculator/",
+        "/guides/dividend-calculators-how-to/",
+        "/guides/schd-dividend-investing-basics/",
+        "/about/",
+        "/faq/",
+        "/contact/",
+        "/privacy-policy/",
+        "/terms-disclaimer/"
+      ],
+      "/monthly-dividend-income-calculator/": [
+        "/",
+        "/schd-dividend-calculator/",
+        "/monthly-dividend-income-calculator/",
+        "/portfolio-dividend-yield-calculator/",
+        "/single-stock-dividend-calculator/",
+        "/dividend-growth-calculator/",
+        "/drip-calculator/",
+        "/compound-interest-calculator/",
+        "/dca-calculator/",
+        "/average-cost-calculator/",
+        "/dividend-nest-egg-calculator/",
+        "/fire-calculator/",
+        "/safe-withdrawal-rate-calculator/",
+        "/401k-calculator/",
+        "/real-return-calculator/",
+        "/capital-gains-calculator/",
+        "/guides/dividend-calculators-how-to/",
+        "/guides/schd-dividend-investing-basics/",
+        "/about/",
+        "/faq/",
+        "/contact/",
+        "/privacy-policy/",
+        "/terms-disclaimer/"
+      ],
+      "/portfolio-dividend-yield-calculator/": [
+        "/",
+        "/schd-dividend-calculator/",
+        "/monthly-dividend-income-calculator/",
+        "/portfolio-dividend-yield-calculator/",
+        "/single-stock-dividend-calculator/",
+        "/dividend-growth-calculator/",
+        "/drip-calculator/",
+        "/compound-interest-calculator/",
+        "/dca-calculator/",
+        "/average-cost-calculator/",
+        "/dividend-nest-egg-calculator/",
+        "/fire-calculator/",
+        "/safe-withdrawal-rate-calculator/",
+        "/401k-calculator/",
+        "/real-return-calculator/",
+        "/capital-gains-calculator/",
+        "/guides/dividend-calculators-how-to/",
+        "/guides/schd-dividend-investing-basics/",
+        "/about/",
+        "/faq/",
+        "/contact/",
+        "/privacy-policy/",
+        "/terms-disclaimer/"
+      ],
+      "/single-stock-dividend-calculator/": [
+        "/",
+        "/schd-dividend-calculator/",
+        "/monthly-dividend-income-calculator/",
+        "/portfolio-dividend-yield-calculator/",
+        "/single-stock-dividend-calculator/",
+        "/dividend-growth-calculator/",
+        "/drip-calculator/",
+        "/compound-interest-calculator/",
+        "/dca-calculator/",
+        "/average-cost-calculator/",
+        "/dividend-nest-egg-calculator/",
+        "/fire-calculator/",
+        "/safe-withdrawal-rate-calculator/",
+        "/401k-calculator/",
+        "/real-return-calculator/",
+        "/capital-gains-calculator/",
+        "/guides/dividend-calculators-how-to/",
+        "/guides/schd-dividend-investing-basics/",
+        "/about/",
+        "/faq/",
+        "/contact/",
+        "/privacy-policy/",
+        "/terms-disclaimer/"
+      ],
+      "/compound-interest-calculator/": [
+        "/",
+        "/schd-dividend-calculator/",
+        "/monthly-dividend-income-calculator/",
+        "/portfolio-dividend-yield-calculator/",
+        "/single-stock-dividend-calculator/",
+        "/dividend-growth-calculator/",
+        "/drip-calculator/",
+        "/compound-interest-calculator/",
+        "/dca-calculator/",
+        "/average-cost-calculator/",
+        "/dividend-nest-egg-calculator/",
+        "/fire-calculator/",
+        "/safe-withdrawal-rate-calculator/",
+        "/401k-calculator/",
+        "/real-return-calculator/",
+        "/capital-gains-calculator/",
+        "/guides/dividend-calculators-how-to/",
+        "/guides/schd-dividend-investing-basics/",
+        "/about/",
+        "/faq/",
+        "/contact/",
+        "/privacy-policy/",
+        "/terms-disclaimer/"
+      ],
+      "/fire-calculator/": [
+        "/",
+        "/schd-dividend-calculator/",
+        "/monthly-dividend-income-calculator/",
+        "/portfolio-dividend-yield-calculator/",
+        "/single-stock-dividend-calculator/",
+        "/dividend-growth-calculator/",
+        "/drip-calculator/",
+        "/compound-interest-calculator/",
+        "/dca-calculator/",
+        "/average-cost-calculator/",
+        "/dividend-nest-egg-calculator/",
+        "/fire-calculator/",
+        "/safe-withdrawal-rate-calculator/",
+        "/401k-calculator/",
+        "/real-return-calculator/",
+        "/capital-gains-calculator/",
+        "/guides/dividend-calculators-how-to/",
+        "/guides/schd-dividend-investing-basics/",
+        "/about/",
+        "/faq/",
+        "/contact/",
+        "/privacy-policy/",
+        "/terms-disclaimer/"
+      ],
+      "/safe-withdrawal-rate-calculator/": [
+        "/",
+        "/schd-dividend-calculator/",
+        "/monthly-dividend-income-calculator/",
+        "/portfolio-dividend-yield-calculator/",
+        "/single-stock-dividend-calculator/",
+        "/dividend-growth-calculator/",
+        "/drip-calculator/",
+        "/compound-interest-calculator/",
+        "/dca-calculator/",
+        "/average-cost-calculator/",
+        "/dividend-nest-egg-calculator/",
+        "/fire-calculator/",
+        "/safe-withdrawal-rate-calculator/",
+        "/401k-calculator/",
+        "/real-return-calculator/",
+        "/capital-gains-calculator/",
+        "/guides/dividend-calculators-how-to/",
+        "/guides/schd-dividend-investing-basics/",
+        "/about/",
+        "/faq/",
+        "/contact/",
+        "/privacy-policy/",
+        "/terms-disclaimer/"
+      ],
+      "/dca-calculator/": [
+        "/",
+        "/schd-dividend-calculator/",
+        "/monthly-dividend-income-calculator/",
+        "/portfolio-dividend-yield-calculator/",
+        "/single-stock-dividend-calculator/",
+        "/dividend-growth-calculator/",
+        "/drip-calculator/",
+        "/compound-interest-calculator/",
+        "/dca-calculator/",
+        "/average-cost-calculator/",
+        "/dividend-nest-egg-calculator/",
+        "/fire-calculator/",
+        "/safe-withdrawal-rate-calculator/",
+        "/401k-calculator/",
+        "/real-return-calculator/",
+        "/capital-gains-calculator/",
+        "/guides/dividend-calculators-how-to/",
+        "/guides/schd-dividend-investing-basics/",
+        "/about/",
+        "/faq/",
+        "/contact/",
+        "/privacy-policy/",
+        "/terms-disclaimer/"
+      ],
+      "/average-cost-calculator/": [
+        "/",
+        "/schd-dividend-calculator/",
+        "/monthly-dividend-income-calculator/",
+        "/portfolio-dividend-yield-calculator/",
+        "/single-stock-dividend-calculator/",
+        "/dividend-growth-calculator/",
+        "/drip-calculator/",
+        "/compound-interest-calculator/",
+        "/dca-calculator/",
+        "/average-cost-calculator/",
+        "/dividend-nest-egg-calculator/",
+        "/fire-calculator/",
+        "/safe-withdrawal-rate-calculator/",
+        "/401k-calculator/",
+        "/real-return-calculator/",
+        "/capital-gains-calculator/",
+        "/guides/dividend-calculators-how-to/",
+        "/guides/schd-dividend-investing-basics/",
+        "/about/",
+        "/faq/",
+        "/contact/",
+        "/privacy-policy/",
+        "/terms-disclaimer/"
+      ],
+      "/dividend-nest-egg-calculator/": [
+        "/",
+        "/schd-dividend-calculator/",
+        "/monthly-dividend-income-calculator/",
+        "/portfolio-dividend-yield-calculator/",
+        "/single-stock-dividend-calculator/",
+        "/dividend-growth-calculator/",
+        "/drip-calculator/",
+        "/compound-interest-calculator/",
+        "/dca-calculator/",
+        "/average-cost-calculator/",
+        "/dividend-nest-egg-calculator/",
+        "/fire-calculator/",
+        "/safe-withdrawal-rate-calculator/",
+        "/401k-calculator/",
+        "/real-return-calculator/",
+        "/capital-gains-calculator/",
+        "/guides/dividend-calculators-how-to/",
+        "/guides/schd-dividend-investing-basics/",
+        "/about/",
+        "/faq/",
+        "/contact/",
+        "/privacy-policy/",
+        "/terms-disclaimer/"
+      ],
+      "/401k-calculator/": [
+        "/",
+        "/schd-dividend-calculator/",
+        "/monthly-dividend-income-calculator/",
+        "/portfolio-dividend-yield-calculator/",
+        "/single-stock-dividend-calculator/",
+        "/dividend-growth-calculator/",
+        "/drip-calculator/",
+        "/compound-interest-calculator/",
+        "/dca-calculator/",
+        "/average-cost-calculator/",
+        "/dividend-nest-egg-calculator/",
+        "/fire-calculator/",
+        "/safe-withdrawal-rate-calculator/",
+        "/401k-calculator/",
+        "/real-return-calculator/",
+        "/capital-gains-calculator/",
+        "/guides/dividend-calculators-how-to/",
+        "/guides/schd-dividend-investing-basics/",
+        "/about/",
+        "/faq/",
+        "/contact/",
+        "/privacy-policy/",
+        "/terms-disclaimer/"
+      ],
+      "/real-return-calculator/": [
+        "/",
+        "/schd-dividend-calculator/",
+        "/monthly-dividend-income-calculator/",
+        "/portfolio-dividend-yield-calculator/",
+        "/single-stock-dividend-calculator/",
+        "/dividend-growth-calculator/",
+        "/drip-calculator/",
+        "/compound-interest-calculator/",
+        "/dca-calculator/",
+        "/average-cost-calculator/",
+        "/dividend-nest-egg-calculator/",
+        "/fire-calculator/",
+        "/safe-withdrawal-rate-calculator/",
+        "/401k-calculator/",
+        "/real-return-calculator/",
+        "/capital-gains-calculator/",
+        "/guides/dividend-calculators-how-to/",
+        "/guides/schd-dividend-investing-basics/",
+        "/about/",
+        "/faq/",
+        "/contact/",
+        "/privacy-policy/",
+        "/terms-disclaimer/"
+      ],
+      "/dividend-growth-calculator/": [
+        "/",
+        "/schd-dividend-calculator/",
+        "/monthly-dividend-income-calculator/",
+        "/portfolio-dividend-yield-calculator/",
+        "/single-stock-dividend-calculator/",
+        "/dividend-growth-calculator/",
+        "/drip-calculator/",
+        "/compound-interest-calculator/",
+        "/dca-calculator/",
+        "/average-cost-calculator/",
+        "/dividend-nest-egg-calculator/",
+        "/fire-calculator/",
+        "/safe-withdrawal-rate-calculator/",
+        "/401k-calculator/",
+        "/real-return-calculator/",
+        "/capital-gains-calculator/",
+        "/guides/dividend-calculators-how-to/",
+        "/guides/schd-dividend-investing-basics/",
+        "/about/",
+        "/faq/",
+        "/contact/",
+        "/privacy-policy/",
+        "/terms-disclaimer/"
+      ],
+      "/capital-gains-calculator/": [
+        "/",
+        "/schd-dividend-calculator/",
+        "/monthly-dividend-income-calculator/",
+        "/portfolio-dividend-yield-calculator/",
+        "/single-stock-dividend-calculator/",
+        "/dividend-growth-calculator/",
+        "/drip-calculator/",
+        "/compound-interest-calculator/",
+        "/dca-calculator/",
+        "/average-cost-calculator/",
+        "/dividend-nest-egg-calculator/",
+        "/fire-calculator/",
+        "/safe-withdrawal-rate-calculator/",
+        "/401k-calculator/",
+        "/real-return-calculator/",
+        "/capital-gains-calculator/",
+        "/guides/dividend-calculators-how-to/",
+        "/guides/schd-dividend-investing-basics/",
+        "/about/",
+        "/faq/",
+        "/contact/",
+        "/privacy-policy/",
+        "/terms-disclaimer/"
+      ],
+      "/about/": [
+        "/",
+        "/schd-dividend-calculator/",
+        "/monthly-dividend-income-calculator/",
+        "/portfolio-dividend-yield-calculator/",
+        "/single-stock-dividend-calculator/",
+        "/dividend-growth-calculator/",
+        "/drip-calculator/",
+        "/compound-interest-calculator/",
+        "/dca-calculator/",
+        "/average-cost-calculator/",
+        "/dividend-nest-egg-calculator/",
+        "/fire-calculator/",
+        "/safe-withdrawal-rate-calculator/",
+        "/401k-calculator/",
+        "/real-return-calculator/",
+        "/capital-gains-calculator/",
+        "/guides/dividend-calculators-how-to/",
+        "/guides/schd-dividend-investing-basics/",
+        "/about/",
+        "/contact/",
+        "/faq/",
+        "/privacy-policy/",
+        "/terms-disclaimer/"
+      ],
+      "/contact/": [
+        "/",
+        "/schd-dividend-calculator/",
+        "/monthly-dividend-income-calculator/",
+        "/portfolio-dividend-yield-calculator/",
+        "/single-stock-dividend-calculator/",
+        "/dividend-growth-calculator/",
+        "/drip-calculator/",
+        "/compound-interest-calculator/",
+        "/dca-calculator/",
+        "/average-cost-calculator/",
+        "/dividend-nest-egg-calculator/",
+        "/fire-calculator/",
+        "/safe-withdrawal-rate-calculator/",
+        "/401k-calculator/",
+        "/real-return-calculator/",
+        "/capital-gains-calculator/",
+        "/guides/dividend-calculators-how-to/",
+        "/guides/schd-dividend-investing-basics/",
+        "/about/",
+        "/faq/",
+        "/contact/",
+        "/privacy-policy/",
+        "/terms-disclaimer/"
+      ],
+      "/privacy-policy/": [
+        "/",
+        "/schd-dividend-calculator/",
+        "/monthly-dividend-income-calculator/",
+        "/portfolio-dividend-yield-calculator/",
+        "/single-stock-dividend-calculator/",
+        "/dividend-growth-calculator/",
+        "/drip-calculator/",
+        "/compound-interest-calculator/",
+        "/dca-calculator/",
+        "/average-cost-calculator/",
+        "/dividend-nest-egg-calculator/",
+        "/fire-calculator/",
+        "/safe-withdrawal-rate-calculator/",
+        "/401k-calculator/",
+        "/real-return-calculator/",
+        "/capital-gains-calculator/",
+        "/guides/dividend-calculators-how-to/",
+        "/guides/schd-dividend-investing-basics/",
+        "/about/",
+        "/terms-disclaimer/",
+        "/faq/",
+        "/contact/",
+        "/privacy-policy/"
+      ],
+      "/terms-disclaimer/": [
+        "/",
+        "/schd-dividend-calculator/",
+        "/monthly-dividend-income-calculator/",
+        "/portfolio-dividend-yield-calculator/",
+        "/single-stock-dividend-calculator/",
+        "/dividend-growth-calculator/",
+        "/drip-calculator/",
+        "/compound-interest-calculator/",
+        "/dca-calculator/",
+        "/average-cost-calculator/",
+        "/dividend-nest-egg-calculator/",
+        "/fire-calculator/",
+        "/safe-withdrawal-rate-calculator/",
+        "/401k-calculator/",
+        "/real-return-calculator/",
+        "/capital-gains-calculator/",
+        "/guides/dividend-calculators-how-to/",
+        "/guides/schd-dividend-investing-basics/",
+        "/about/",
+        "/contact/",
+        "/privacy-policy/",
+        "/faq/",
+        "/terms-disclaimer/"
+      ],
+      "/faq/": [
+        "/",
+        "/schd-dividend-calculator/",
+        "/monthly-dividend-income-calculator/",
+        "/portfolio-dividend-yield-calculator/",
+        "/single-stock-dividend-calculator/",
+        "/dividend-growth-calculator/",
+        "/drip-calculator/",
+        "/compound-interest-calculator/",
+        "/dca-calculator/",
+        "/average-cost-calculator/",
+        "/dividend-nest-egg-calculator/",
+        "/fire-calculator/",
+        "/safe-withdrawal-rate-calculator/",
+        "/401k-calculator/",
+        "/real-return-calculator/",
+        "/capital-gains-calculator/",
+        "/guides/dividend-calculators-how-to/",
+        "/guides/schd-dividend-investing-basics/",
+        "/about/",
+        "/privacy-policy/",
+        "/terms-disclaimer/",
+        "/contact/",
+        "/faq/"
+      ],
+      "/guides/dividend-calculators-how-to/": [
+        "/",
+        "/schd-dividend-calculator/",
+        "/monthly-dividend-income-calculator/",
+        "/portfolio-dividend-yield-calculator/",
+        "/single-stock-dividend-calculator/",
+        "/dividend-growth-calculator/",
+        "/drip-calculator/",
+        "/compound-interest-calculator/",
+        "/dca-calculator/",
+        "/average-cost-calculator/",
+        "/dividend-nest-egg-calculator/",
+        "/fire-calculator/",
+        "/safe-withdrawal-rate-calculator/",
+        "/401k-calculator/",
+        "/real-return-calculator/",
+        "/capital-gains-calculator/",
+        "/guides/dividend-calculators-how-to/",
+        "/guides/schd-dividend-investing-basics/",
+        "/about/",
+        "/contact/",
+        "/faq/",
+        "/privacy-policy/",
+        "/terms-disclaimer/"
+      ],
+      "/guides/schd-dividend-investing-basics/": [
+        "/",
+        "/schd-dividend-calculator/",
+        "/monthly-dividend-income-calculator/",
+        "/portfolio-dividend-yield-calculator/",
+        "/single-stock-dividend-calculator/",
+        "/dividend-growth-calculator/",
+        "/drip-calculator/",
+        "/compound-interest-calculator/",
+        "/dca-calculator/",
+        "/average-cost-calculator/",
+        "/dividend-nest-egg-calculator/",
+        "/fire-calculator/",
+        "/safe-withdrawal-rate-calculator/",
+        "/401k-calculator/",
+        "/real-return-calculator/",
+        "/capital-gains-calculator/",
+        "/guides/dividend-calculators-how-to/",
+        "/guides/schd-dividend-investing-basics/",
+        "/about/",
+        "/contact/",
+        "/faq/",
+        "/privacy-policy/",
+        "/terms-disclaimer/"
+      ]
+    },
+    "homeDepths": {
+      "/": 0,
+      "/schd-dividend-calculator/": 1,
+      "/monthly-dividend-income-calculator/": 1,
+      "/portfolio-dividend-yield-calculator/": 1,
+      "/single-stock-dividend-calculator/": 1,
+      "/dividend-growth-calculator/": 1,
+      "/drip-calculator/": 1,
+      "/compound-interest-calculator/": 1,
+      "/dca-calculator/": 1,
+      "/average-cost-calculator/": 1,
+      "/dividend-nest-egg-calculator/": 1,
+      "/fire-calculator/": 1,
+      "/safe-withdrawal-rate-calculator/": 1,
+      "/401k-calculator/": 1,
+      "/real-return-calculator/": 1,
+      "/capital-gains-calculator/": 1,
+      "/guides/dividend-calculators-how-to/": 1,
+      "/guides/schd-dividend-investing-basics/": 1,
+      "/about/": 1,
+      "/contact/": 1,
+      "/faq/": 1,
+      "/privacy-policy/": 1,
+      "/terms-disclaimer/": 1
+    },
+    "maximumHomeDepth": 1
+  },
+  "contentChecks": {
+    "wordCounts": {
+      "/about/": 491,
+      "/contact/": 216,
+      "/privacy-policy/": 623,
+      "/terms-disclaimer/": 476,
+      "/faq/": 513,
+      "/guides/dividend-calculators-how-to/": 1386,
+      "/guides/schd-dividend-investing-basics/": 1250
+    },
+    "faqCount": 12,
+    "guideMinimum": 1200,
+    "guideMaximum": 2000,
+    "aboutCredentialsReview": "No claimed professional credentials or fabricated years/statistics; editorial process and display-ad model are stated plainly.",
+    "contactMailto": true,
+    "privacyCurrentStatus": true,
+    "termsNonAffiliationExact": true
+  },
+  "homepage": {
+    "valueProposition": true,
+    "trustBar": true,
+    "steps": 3,
+    "groups": [
+      "Dividend Income",
+      "Growth & Compound",
+      "Retirement"
+    ],
+    "tools": 15,
+    "featuredGuides": 2,
+    "aboutTrustLink": true,
+    "finalCta": true
+  },
+  "responsive": [
+    {
+      "route": "/",
+      "width": 320,
+      "theme": "light",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": []
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "theme": "light",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": []
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "theme": "light",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": []
+    },
+    {
+      "route": "/",
+      "width": 320,
+      "theme": "dark",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": []
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "theme": "dark",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": []
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "theme": "dark",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": []
+    },
+    {
+      "route": "/about/",
+      "width": 320,
+      "theme": "light",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "please tell us",
+          "id": "",
+          "width": 96,
+          "height": 20
+        },
+        {
+          "label": "How to Use Dividend Calculators",
+          "id": "",
+          "width": 247,
+          "height": 20
+        },
+        {
+          "label": "SCHD Dividend Investing Basics",
+          "id": "",
+          "width": 240,
+          "height": 20
+        },
+        {
+          "label": "contact page",
+          "id": "",
+          "width": 98,
+          "height": 20
+        },
+        {
+          "label": "FAQ",
+          "id": "",
+          "width": 30,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/about/",
+      "width": 768,
+      "theme": "light",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "please tell us",
+          "id": "",
+          "width": 96,
+          "height": 20
+        },
+        {
+          "label": "How to Use Dividend Calculators",
+          "id": "",
+          "width": 247,
+          "height": 20
+        },
+        {
+          "label": "contact page",
+          "id": "",
+          "width": 98,
+          "height": 20
+        },
+        {
+          "label": "FAQ",
+          "id": "",
+          "width": 30,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/about/",
+      "width": 1440,
+      "theme": "light",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "please tell us",
+          "id": "",
+          "width": 96,
+          "height": 20
+        },
+        {
+          "label": "How to Use Dividend Calculators",
+          "id": "",
+          "width": 247,
+          "height": 20
+        },
+        {
+          "label": "SCHD Dividend Investing Basics",
+          "id": "",
+          "width": 240,
+          "height": 20
+        },
+        {
+          "label": "contact page",
+          "id": "",
+          "width": 98,
+          "height": 20
+        },
+        {
+          "label": "FAQ",
+          "id": "",
+          "width": 30,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/about/",
+      "width": 320,
+      "theme": "dark",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "please tell us",
+          "id": "",
+          "width": 96,
+          "height": 20
+        },
+        {
+          "label": "How to Use Dividend Calculators",
+          "id": "",
+          "width": 247,
+          "height": 20
+        },
+        {
+          "label": "SCHD Dividend Investing Basics",
+          "id": "",
+          "width": 240,
+          "height": 20
+        },
+        {
+          "label": "contact page",
+          "id": "",
+          "width": 98,
+          "height": 20
+        },
+        {
+          "label": "FAQ",
+          "id": "",
+          "width": 30,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/about/",
+      "width": 768,
+      "theme": "dark",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "please tell us",
+          "id": "",
+          "width": 96,
+          "height": 20
+        },
+        {
+          "label": "How to Use Dividend Calculators",
+          "id": "",
+          "width": 247,
+          "height": 20
+        },
+        {
+          "label": "contact page",
+          "id": "",
+          "width": 98,
+          "height": 20
+        },
+        {
+          "label": "FAQ",
+          "id": "",
+          "width": 30,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/about/",
+      "width": 1440,
+      "theme": "dark",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "please tell us",
+          "id": "",
+          "width": 96,
+          "height": 20
+        },
+        {
+          "label": "How to Use Dividend Calculators",
+          "id": "",
+          "width": 247,
+          "height": 20
+        },
+        {
+          "label": "SCHD Dividend Investing Basics",
+          "id": "",
+          "width": 240,
+          "height": 20
+        },
+        {
+          "label": "contact page",
+          "id": "",
+          "width": 98,
+          "height": 20
+        },
+        {
+          "label": "FAQ",
+          "id": "",
+          "width": 30,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/contact/",
+      "width": 320,
+      "theme": "light",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "hello@yieldtoolkit.com",
+          "id": "",
+          "width": 171,
+          "height": 20
+        },
+        {
+          "label": "hello@yieldtoolkit.com",
+          "id": "",
+          "width": 171,
+          "height": 20
+        },
+        {
+          "label": "FAQ",
+          "id": "",
+          "width": 30,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/contact/",
+      "width": 768,
+      "theme": "light",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "hello@yieldtoolkit.com",
+          "id": "",
+          "width": 171,
+          "height": 20
+        },
+        {
+          "label": "hello@yieldtoolkit.com",
+          "id": "",
+          "width": 171,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        },
+        {
+          "label": "dividend calculator guide",
+          "id": "",
+          "width": 189,
+          "height": 20
+        },
+        {
+          "label": "FAQ",
+          "id": "",
+          "width": 30,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/contact/",
+      "width": 1440,
+      "theme": "light",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "hello@yieldtoolkit.com",
+          "id": "",
+          "width": 171,
+          "height": 20
+        },
+        {
+          "label": "hello@yieldtoolkit.com",
+          "id": "",
+          "width": 171,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        },
+        {
+          "label": "FAQ",
+          "id": "",
+          "width": 30,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/contact/",
+      "width": 320,
+      "theme": "dark",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "hello@yieldtoolkit.com",
+          "id": "",
+          "width": 171,
+          "height": 20
+        },
+        {
+          "label": "hello@yieldtoolkit.com",
+          "id": "",
+          "width": 171,
+          "height": 20
+        },
+        {
+          "label": "FAQ",
+          "id": "",
+          "width": 30,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/contact/",
+      "width": 768,
+      "theme": "dark",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "hello@yieldtoolkit.com",
+          "id": "",
+          "width": 171,
+          "height": 20
+        },
+        {
+          "label": "hello@yieldtoolkit.com",
+          "id": "",
+          "width": 171,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        },
+        {
+          "label": "dividend calculator guide",
+          "id": "",
+          "width": 189,
+          "height": 20
+        },
+        {
+          "label": "FAQ",
+          "id": "",
+          "width": 30,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/contact/",
+      "width": 1440,
+      "theme": "dark",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "hello@yieldtoolkit.com",
+          "id": "",
+          "width": 171,
+          "height": 20
+        },
+        {
+          "label": "hello@yieldtoolkit.com",
+          "id": "",
+          "width": 171,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        },
+        {
+          "label": "FAQ",
+          "id": "",
+          "width": 30,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/privacy-policy/",
+      "width": 320,
+      "theme": "light",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "hello@yieldtoolkit.com",
+          "id": "",
+          "width": 171,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/privacy-policy/",
+      "width": 768,
+      "theme": "light",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "controlling the ads you see and ad personalization",
+          "id": "",
+          "width": 374,
+          "height": 20
+        },
+        {
+          "label": "hello@yieldtoolkit.com",
+          "id": "",
+          "width": 171,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        },
+        {
+          "label": "Terms & Disclaimer",
+          "id": "",
+          "width": 143,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/privacy-policy/",
+      "width": 1440,
+      "theme": "light",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "controlling the ads you see and ad personalization",
+          "id": "",
+          "width": 374,
+          "height": 20
+        },
+        {
+          "label": "hello@yieldtoolkit.com",
+          "id": "",
+          "width": 171,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        },
+        {
+          "label": "Terms & Disclaimer",
+          "id": "",
+          "width": 143,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/privacy-policy/",
+      "width": 320,
+      "theme": "dark",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "hello@yieldtoolkit.com",
+          "id": "",
+          "width": 171,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/privacy-policy/",
+      "width": 768,
+      "theme": "dark",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "controlling the ads you see and ad personalization",
+          "id": "",
+          "width": 374,
+          "height": 20
+        },
+        {
+          "label": "hello@yieldtoolkit.com",
+          "id": "",
+          "width": 171,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        },
+        {
+          "label": "Terms & Disclaimer",
+          "id": "",
+          "width": 143,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/privacy-policy/",
+      "width": 1440,
+      "theme": "dark",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "controlling the ads you see and ad personalization",
+          "id": "",
+          "width": 374,
+          "height": 20
+        },
+        {
+          "label": "hello@yieldtoolkit.com",
+          "id": "",
+          "width": 171,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        },
+        {
+          "label": "Terms & Disclaimer",
+          "id": "",
+          "width": 143,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/terms-disclaimer/",
+      "width": 320,
+      "theme": "light",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "YieldToolkit",
+          "id": "",
+          "width": 89,
+          "height": 20
+        },
+        {
+          "label": "Privacy Policy",
+          "id": "",
+          "width": 106,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/terms-disclaimer/",
+      "width": 768,
+      "theme": "light",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "YieldToolkit",
+          "id": "",
+          "width": 89,
+          "height": 20
+        },
+        {
+          "label": "Privacy Policy",
+          "id": "",
+          "width": 106,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/terms-disclaimer/",
+      "width": 1440,
+      "theme": "light",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "YieldToolkit",
+          "id": "",
+          "width": 89,
+          "height": 20
+        },
+        {
+          "label": "Privacy Policy",
+          "id": "",
+          "width": 106,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/terms-disclaimer/",
+      "width": 320,
+      "theme": "dark",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "YieldToolkit",
+          "id": "",
+          "width": 89,
+          "height": 20
+        },
+        {
+          "label": "Privacy Policy",
+          "id": "",
+          "width": 106,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/terms-disclaimer/",
+      "width": 768,
+      "theme": "dark",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "YieldToolkit",
+          "id": "",
+          "width": 89,
+          "height": 20
+        },
+        {
+          "label": "Privacy Policy",
+          "id": "",
+          "width": 106,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/terms-disclaimer/",
+      "width": 1440,
+      "theme": "dark",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "YieldToolkit",
+          "id": "",
+          "width": 89,
+          "height": 20
+        },
+        {
+          "label": "Privacy Policy",
+          "id": "",
+          "width": 106,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/faq/",
+      "width": 320,
+      "theme": "light",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "How the site is supported",
+          "id": "",
+          "width": 189,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        },
+        {
+          "label": "step-by-step guide",
+          "id": "",
+          "width": 149,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/faq/",
+      "width": 768,
+      "theme": "light",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "How the site is supported",
+          "id": "",
+          "width": 189,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        },
+        {
+          "label": "step-by-step guide",
+          "id": "",
+          "width": 149,
+          "height": 20
+        },
+        {
+          "label": "send us a question or correction",
+          "id": "",
+          "width": 239,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/faq/",
+      "width": 1440,
+      "theme": "light",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "How the site is supported",
+          "id": "",
+          "width": 189,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        },
+        {
+          "label": "step-by-step guide",
+          "id": "",
+          "width": 149,
+          "height": 20
+        },
+        {
+          "label": "send us a question or correction",
+          "id": "",
+          "width": 239,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/faq/",
+      "width": 320,
+      "theme": "dark",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "How the site is supported",
+          "id": "",
+          "width": 189,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        },
+        {
+          "label": "step-by-step guide",
+          "id": "",
+          "width": 149,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/faq/",
+      "width": 768,
+      "theme": "dark",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "How the site is supported",
+          "id": "",
+          "width": 189,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        },
+        {
+          "label": "step-by-step guide",
+          "id": "",
+          "width": 149,
+          "height": 20
+        },
+        {
+          "label": "send us a question or correction",
+          "id": "",
+          "width": 239,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/faq/",
+      "width": 1440,
+      "theme": "dark",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "How the site is supported",
+          "id": "",
+          "width": 189,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        },
+        {
+          "label": "step-by-step guide",
+          "id": "",
+          "width": 149,
+          "height": 20
+        },
+        {
+          "label": "send us a question or correction",
+          "id": "",
+          "width": 239,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/guides/dividend-calculators-how-to/",
+      "width": 320,
+      "theme": "light",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "SCHD Dividend Calculator",
+          "id": "",
+          "width": 198,
+          "height": 20
+        },
+        {
+          "label": "SCHD Dividend Calculator",
+          "id": "",
+          "width": 41,
+          "height": 106.56
+        },
+        {
+          "label": "DRIP Calculator",
+          "id": "",
+          "width": 40,
+          "height": 61.78
+        },
+        {
+          "label": "Portfolio Yield Calculator",
+          "id": "",
+          "width": 43,
+          "height": 106.56
+        },
+        {
+          "label": "Single Stock Dividend Calculator",
+          "id": "",
+          "width": 41,
+          "height": 128.95
+        },
+        {
+          "label": "FIRE Calculator",
+          "id": "",
+          "width": 40,
+          "height": 61.78
+        },
+        {
+          "label": "DCA Calculator",
+          "id": "",
+          "width": 40,
+          "height": 61.78
+        },
+        {
+          "label": "Average Cost Calculator",
+          "id": "",
+          "width": 40,
+          "height": 106.56
+        },
+        {
+          "label": "Dividend Nest Egg Calculator",
+          "id": "",
+          "width": 41,
+          "height": 128.95
+        },
+        {
+          "label": "Real Return Calculator",
+          "id": "",
+          "width": 43,
+          "height": 84.17
+        },
+        {
+          "label": "Dividend Growth Calculator",
+          "id": "",
+          "width": 41,
+          "height": 128.95
+        },
+        {
+          "label": "Capital Gains Calculator",
+          "id": "",
+          "width": 43,
+          "height": 84.17
+        },
+        {
+          "label": "Dividend Nest Egg Calculator",
+          "id": "",
+          "width": 220,
+          "height": 20
+        },
+        {
+          "label": "DCA",
+          "id": "",
+          "width": 35,
+          "height": 20
+        },
+        {
+          "label": "FIRE Calculator",
+          "id": "",
+          "width": 114,
+          "height": 20
+        },
+        {
+          "label": "401(k) Calculator",
+          "id": "",
+          "width": 132,
+          "height": 20
+        },
+        {
+          "label": "Real Return Calculator",
+          "id": "",
+          "width": 165,
+          "height": 20
+        },
+        {
+          "label": "Average Cost",
+          "id": "",
+          "width": 101,
+          "height": 20
+        },
+        {
+          "label": "Capital Gains",
+          "id": "",
+          "width": 99,
+          "height": 20
+        },
+        {
+          "label": "About page",
+          "id": "",
+          "width": 87,
+          "height": 20
+        },
+        {
+          "label": "contact page",
+          "id": "",
+          "width": 98,
+          "height": 20
+        },
+        {
+          "label": "SCHD Dividend Investing Basics",
+          "id": "",
+          "width": 240,
+          "height": 20
+        },
+        {
+          "label": "FAQ",
+          "id": "",
+          "width": 30,
+          "height": 20
+        },
+        {
+          "label": "Privacy Policy",
+          "id": "",
+          "width": 106,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/guides/dividend-calculators-how-to/",
+      "width": 768,
+      "theme": "light",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "Portfolio Yield Calculator",
+          "id": "",
+          "width": 188,
+          "height": 20
+        },
+        {
+          "label": "SCHD Dividend Calculator",
+          "id": "",
+          "width": 198,
+          "height": 20
+        },
+        {
+          "label": "DRIP Calculator",
+          "id": "",
+          "width": 117,
+          "height": 20
+        },
+        {
+          "label": "Dividend Growth Calculator",
+          "id": "",
+          "width": 207,
+          "height": 20
+        },
+        {
+          "label": "SCHD Dividend Calculator",
+          "id": "",
+          "width": 101,
+          "height": 39.39
+        },
+        {
+          "label": "DRIP Calculator",
+          "id": "",
+          "width": 102,
+          "height": 17
+        },
+        {
+          "label": "Monthly Dividend Income Calculator",
+          "id": "",
+          "width": 118,
+          "height": 39.39
+        },
+        {
+          "label": "Portfolio Yield Calculator",
+          "id": "",
+          "width": 91,
+          "height": 39.39
+        },
+        {
+          "label": "Single Stock Dividend Calculator",
+          "id": "",
+          "width": 144,
+          "height": 39.39
+        },
+        {
+          "label": "Compound Interest Calculator",
+          "id": "",
+          "width": 126,
+          "height": 39.39
+        },
+        {
+          "label": "FIRE Calculator",
+          "id": "",
+          "width": 99,
+          "height": 17
+        },
+        {
+          "label": "Safe Withdrawal Rate Calculator",
+          "id": "",
+          "width": 142,
+          "height": 39.39
+        },
+        {
+          "label": "DCA Calculator",
+          "id": "",
+          "width": 100,
+          "height": 17
+        },
+        {
+          "label": "Average Cost Calculator",
+          "id": "",
+          "width": 89,
+          "height": 39.39
+        },
+        {
+          "label": "Dividend Nest Egg Calculator",
+          "id": "",
+          "width": 123,
+          "height": 39.39
+        },
+        {
+          "label": "401(k) Calculator",
+          "id": "",
+          "width": 115,
+          "height": 17
+        },
+        {
+          "label": "Real Return Calculator",
+          "id": "",
+          "width": 75,
+          "height": 39.39
+        },
+        {
+          "label": "Dividend Growth Calculator",
+          "id": "",
+          "width": 109,
+          "height": 39.39
+        },
+        {
+          "label": "Capital Gains Calculator",
+          "id": "",
+          "width": 86,
+          "height": 39.39
+        },
+        {
+          "label": "Monthly Dividend Income Calculator",
+          "id": "",
+          "width": 271,
+          "height": 20
+        },
+        {
+          "label": "Dividend Nest Egg Calculator",
+          "id": "",
+          "width": 220,
+          "height": 20
+        },
+        {
+          "label": "Compound Interest",
+          "id": "",
+          "width": 143,
+          "height": 20
+        },
+        {
+          "label": "DCA",
+          "id": "",
+          "width": 35,
+          "height": 20
+        },
+        {
+          "label": "FIRE Calculator",
+          "id": "",
+          "width": 114,
+          "height": 20
+        },
+        {
+          "label": "401(k) Calculator",
+          "id": "",
+          "width": 132,
+          "height": 20
+        },
+        {
+          "label": "Real Return Calculator",
+          "id": "",
+          "width": 165,
+          "height": 20
+        },
+        {
+          "label": "Average Cost",
+          "id": "",
+          "width": 101,
+          "height": 20
+        },
+        {
+          "label": "Capital Gains",
+          "id": "",
+          "width": 99,
+          "height": 20
+        },
+        {
+          "label": "About page",
+          "id": "",
+          "width": 87,
+          "height": 20
+        },
+        {
+          "label": "contact page",
+          "id": "",
+          "width": 98,
+          "height": 20
+        },
+        {
+          "label": "SCHD Dividend Investing Basics",
+          "id": "",
+          "width": 240,
+          "height": 20
+        },
+        {
+          "label": "FAQ",
+          "id": "",
+          "width": 30,
+          "height": 20
+        },
+        {
+          "label": "Privacy Policy",
+          "id": "",
+          "width": 106,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/guides/dividend-calculators-how-to/",
+      "width": 1440,
+      "theme": "light",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "Single Stock Dividend Calculator",
+          "id": "",
+          "width": 245,
+          "height": 20
+        },
+        {
+          "label": "Portfolio Yield Calculator",
+          "id": "",
+          "width": 188,
+          "height": 20
+        },
+        {
+          "label": "SCHD Dividend Calculator",
+          "id": "",
+          "width": 198,
+          "height": 20
+        },
+        {
+          "label": "DRIP Calculator",
+          "id": "",
+          "width": 117,
+          "height": 20
+        },
+        {
+          "label": "Dividend Growth Calculator",
+          "id": "",
+          "width": 207,
+          "height": 20
+        },
+        {
+          "label": "SCHD Dividend Calculator",
+          "id": "",
+          "width": 171,
+          "height": 17
+        },
+        {
+          "label": "DRIP Calculator",
+          "id": "",
+          "width": 102,
+          "height": 17
+        },
+        {
+          "label": "Monthly Dividend Income Calculator",
+          "id": "",
+          "width": 167,
+          "height": 39.39
+        },
+        {
+          "label": "Portfolio Yield Calculator",
+          "id": "",
+          "width": 161,
+          "height": 17
+        },
+        {
+          "label": "Single Stock Dividend Calculator",
+          "id": "",
+          "width": 144,
+          "height": 39.39
+        },
+        {
+          "label": "Compound Interest Calculator",
+          "id": "",
+          "width": 126,
+          "height": 39.39
+        },
+        {
+          "label": "FIRE Calculator",
+          "id": "",
+          "width": 99,
+          "height": 17
+        },
+        {
+          "label": "Safe Withdrawal Rate Calculator",
+          "id": "",
+          "width": 142,
+          "height": 39.39
+        },
+        {
+          "label": "DCA Calculator",
+          "id": "",
+          "width": 100,
+          "height": 17
+        },
+        {
+          "label": "Average Cost Calculator",
+          "id": "",
+          "width": 159,
+          "height": 17
+        },
+        {
+          "label": "Dividend Nest Egg Calculator",
+          "id": "",
+          "width": 123,
+          "height": 39.39
+        },
+        {
+          "label": "401(k) Calculator",
+          "id": "",
+          "width": 115,
+          "height": 17
+        },
+        {
+          "label": "Real Return Calculator",
+          "id": "",
+          "width": 145,
+          "height": 17
+        },
+        {
+          "label": "Dividend Growth Calculator",
+          "id": "",
+          "width": 109,
+          "height": 39.39
+        },
+        {
+          "label": "Capital Gains Calculator",
+          "id": "",
+          "width": 156,
+          "height": 17
+        },
+        {
+          "label": "Monthly Dividend Income Calculator",
+          "id": "",
+          "width": 271,
+          "height": 20
+        },
+        {
+          "label": "Dividend Nest Egg Calculator",
+          "id": "",
+          "width": 220,
+          "height": 20
+        },
+        {
+          "label": "Compound Interest",
+          "id": "",
+          "width": 143,
+          "height": 20
+        },
+        {
+          "label": "DCA",
+          "id": "",
+          "width": 35,
+          "height": 20
+        },
+        {
+          "label": "FIRE Calculator",
+          "id": "",
+          "width": 114,
+          "height": 20
+        },
+        {
+          "label": "Safe Withdrawal Rate Calculator",
+          "id": "",
+          "width": 241,
+          "height": 20
+        },
+        {
+          "label": "401(k) Calculator",
+          "id": "",
+          "width": 132,
+          "height": 20
+        },
+        {
+          "label": "Real Return Calculator",
+          "id": "",
+          "width": 165,
+          "height": 20
+        },
+        {
+          "label": "Average Cost",
+          "id": "",
+          "width": 101,
+          "height": 20
+        },
+        {
+          "label": "Capital Gains",
+          "id": "",
+          "width": 99,
+          "height": 20
+        },
+        {
+          "label": "About page",
+          "id": "",
+          "width": 87,
+          "height": 20
+        },
+        {
+          "label": "contact page",
+          "id": "",
+          "width": 98,
+          "height": 20
+        },
+        {
+          "label": "SCHD Dividend Investing Basics",
+          "id": "",
+          "width": 240,
+          "height": 20
+        },
+        {
+          "label": "FAQ",
+          "id": "",
+          "width": 30,
+          "height": 20
+        },
+        {
+          "label": "Privacy Policy",
+          "id": "",
+          "width": 106,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/guides/dividend-calculators-how-to/",
+      "width": 320,
+      "theme": "dark",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "SCHD Dividend Calculator",
+          "id": "",
+          "width": 198,
+          "height": 20
+        },
+        {
+          "label": "SCHD Dividend Calculator",
+          "id": "",
+          "width": 41,
+          "height": 106.56
+        },
+        {
+          "label": "DRIP Calculator",
+          "id": "",
+          "width": 40,
+          "height": 61.78
+        },
+        {
+          "label": "Portfolio Yield Calculator",
+          "id": "",
+          "width": 43,
+          "height": 106.56
+        },
+        {
+          "label": "Single Stock Dividend Calculator",
+          "id": "",
+          "width": 41,
+          "height": 128.95
+        },
+        {
+          "label": "FIRE Calculator",
+          "id": "",
+          "width": 40,
+          "height": 61.78
+        },
+        {
+          "label": "DCA Calculator",
+          "id": "",
+          "width": 40,
+          "height": 61.78
+        },
+        {
+          "label": "Average Cost Calculator",
+          "id": "",
+          "width": 40,
+          "height": 106.56
+        },
+        {
+          "label": "Dividend Nest Egg Calculator",
+          "id": "",
+          "width": 41,
+          "height": 128.95
+        },
+        {
+          "label": "Real Return Calculator",
+          "id": "",
+          "width": 43,
+          "height": 84.17
+        },
+        {
+          "label": "Dividend Growth Calculator",
+          "id": "",
+          "width": 41,
+          "height": 128.95
+        },
+        {
+          "label": "Capital Gains Calculator",
+          "id": "",
+          "width": 43,
+          "height": 84.17
+        },
+        {
+          "label": "Dividend Nest Egg Calculator",
+          "id": "",
+          "width": 220,
+          "height": 20
+        },
+        {
+          "label": "DCA",
+          "id": "",
+          "width": 35,
+          "height": 20
+        },
+        {
+          "label": "FIRE Calculator",
+          "id": "",
+          "width": 114,
+          "height": 20
+        },
+        {
+          "label": "401(k) Calculator",
+          "id": "",
+          "width": 132,
+          "height": 20
+        },
+        {
+          "label": "Real Return Calculator",
+          "id": "",
+          "width": 165,
+          "height": 20
+        },
+        {
+          "label": "Average Cost",
+          "id": "",
+          "width": 101,
+          "height": 20
+        },
+        {
+          "label": "Capital Gains",
+          "id": "",
+          "width": 99,
+          "height": 20
+        },
+        {
+          "label": "About page",
+          "id": "",
+          "width": 87,
+          "height": 20
+        },
+        {
+          "label": "contact page",
+          "id": "",
+          "width": 98,
+          "height": 20
+        },
+        {
+          "label": "SCHD Dividend Investing Basics",
+          "id": "",
+          "width": 240,
+          "height": 20
+        },
+        {
+          "label": "FAQ",
+          "id": "",
+          "width": 30,
+          "height": 20
+        },
+        {
+          "label": "Privacy Policy",
+          "id": "",
+          "width": 106,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/guides/dividend-calculators-how-to/",
+      "width": 768,
+      "theme": "dark",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "Portfolio Yield Calculator",
+          "id": "",
+          "width": 188,
+          "height": 20
+        },
+        {
+          "label": "SCHD Dividend Calculator",
+          "id": "",
+          "width": 198,
+          "height": 20
+        },
+        {
+          "label": "DRIP Calculator",
+          "id": "",
+          "width": 117,
+          "height": 20
+        },
+        {
+          "label": "Dividend Growth Calculator",
+          "id": "",
+          "width": 207,
+          "height": 20
+        },
+        {
+          "label": "SCHD Dividend Calculator",
+          "id": "",
+          "width": 101,
+          "height": 39.39
+        },
+        {
+          "label": "DRIP Calculator",
+          "id": "",
+          "width": 102,
+          "height": 17
+        },
+        {
+          "label": "Monthly Dividend Income Calculator",
+          "id": "",
+          "width": 118,
+          "height": 39.39
+        },
+        {
+          "label": "Portfolio Yield Calculator",
+          "id": "",
+          "width": 91,
+          "height": 39.39
+        },
+        {
+          "label": "Single Stock Dividend Calculator",
+          "id": "",
+          "width": 144,
+          "height": 39.39
+        },
+        {
+          "label": "Compound Interest Calculator",
+          "id": "",
+          "width": 126,
+          "height": 39.39
+        },
+        {
+          "label": "FIRE Calculator",
+          "id": "",
+          "width": 99,
+          "height": 17
+        },
+        {
+          "label": "Safe Withdrawal Rate Calculator",
+          "id": "",
+          "width": 142,
+          "height": 39.39
+        },
+        {
+          "label": "DCA Calculator",
+          "id": "",
+          "width": 100,
+          "height": 17
+        },
+        {
+          "label": "Average Cost Calculator",
+          "id": "",
+          "width": 89,
+          "height": 39.39
+        },
+        {
+          "label": "Dividend Nest Egg Calculator",
+          "id": "",
+          "width": 123,
+          "height": 39.39
+        },
+        {
+          "label": "401(k) Calculator",
+          "id": "",
+          "width": 115,
+          "height": 17
+        },
+        {
+          "label": "Real Return Calculator",
+          "id": "",
+          "width": 75,
+          "height": 39.39
+        },
+        {
+          "label": "Dividend Growth Calculator",
+          "id": "",
+          "width": 109,
+          "height": 39.39
+        },
+        {
+          "label": "Capital Gains Calculator",
+          "id": "",
+          "width": 86,
+          "height": 39.39
+        },
+        {
+          "label": "Monthly Dividend Income Calculator",
+          "id": "",
+          "width": 271,
+          "height": 20
+        },
+        {
+          "label": "Dividend Nest Egg Calculator",
+          "id": "",
+          "width": 220,
+          "height": 20
+        },
+        {
+          "label": "Compound Interest",
+          "id": "",
+          "width": 143,
+          "height": 20
+        },
+        {
+          "label": "DCA",
+          "id": "",
+          "width": 35,
+          "height": 20
+        },
+        {
+          "label": "FIRE Calculator",
+          "id": "",
+          "width": 114,
+          "height": 20
+        },
+        {
+          "label": "401(k) Calculator",
+          "id": "",
+          "width": 132,
+          "height": 20
+        },
+        {
+          "label": "Real Return Calculator",
+          "id": "",
+          "width": 165,
+          "height": 20
+        },
+        {
+          "label": "Average Cost",
+          "id": "",
+          "width": 101,
+          "height": 20
+        },
+        {
+          "label": "Capital Gains",
+          "id": "",
+          "width": 99,
+          "height": 20
+        },
+        {
+          "label": "About page",
+          "id": "",
+          "width": 87,
+          "height": 20
+        },
+        {
+          "label": "contact page",
+          "id": "",
+          "width": 98,
+          "height": 20
+        },
+        {
+          "label": "SCHD Dividend Investing Basics",
+          "id": "",
+          "width": 240,
+          "height": 20
+        },
+        {
+          "label": "FAQ",
+          "id": "",
+          "width": 30,
+          "height": 20
+        },
+        {
+          "label": "Privacy Policy",
+          "id": "",
+          "width": 106,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/guides/dividend-calculators-how-to/",
+      "width": 1440,
+      "theme": "dark",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "Single Stock Dividend Calculator",
+          "id": "",
+          "width": 245,
+          "height": 20
+        },
+        {
+          "label": "Portfolio Yield Calculator",
+          "id": "",
+          "width": 188,
+          "height": 20
+        },
+        {
+          "label": "SCHD Dividend Calculator",
+          "id": "",
+          "width": 198,
+          "height": 20
+        },
+        {
+          "label": "DRIP Calculator",
+          "id": "",
+          "width": 117,
+          "height": 20
+        },
+        {
+          "label": "Dividend Growth Calculator",
+          "id": "",
+          "width": 207,
+          "height": 20
+        },
+        {
+          "label": "SCHD Dividend Calculator",
+          "id": "",
+          "width": 171,
+          "height": 17
+        },
+        {
+          "label": "DRIP Calculator",
+          "id": "",
+          "width": 102,
+          "height": 17
+        },
+        {
+          "label": "Monthly Dividend Income Calculator",
+          "id": "",
+          "width": 167,
+          "height": 39.39
+        },
+        {
+          "label": "Portfolio Yield Calculator",
+          "id": "",
+          "width": 161,
+          "height": 17
+        },
+        {
+          "label": "Single Stock Dividend Calculator",
+          "id": "",
+          "width": 144,
+          "height": 39.39
+        },
+        {
+          "label": "Compound Interest Calculator",
+          "id": "",
+          "width": 126,
+          "height": 39.39
+        },
+        {
+          "label": "FIRE Calculator",
+          "id": "",
+          "width": 99,
+          "height": 17
+        },
+        {
+          "label": "Safe Withdrawal Rate Calculator",
+          "id": "",
+          "width": 142,
+          "height": 39.39
+        },
+        {
+          "label": "DCA Calculator",
+          "id": "",
+          "width": 100,
+          "height": 17
+        },
+        {
+          "label": "Average Cost Calculator",
+          "id": "",
+          "width": 159,
+          "height": 17
+        },
+        {
+          "label": "Dividend Nest Egg Calculator",
+          "id": "",
+          "width": 123,
+          "height": 39.39
+        },
+        {
+          "label": "401(k) Calculator",
+          "id": "",
+          "width": 115,
+          "height": 17
+        },
+        {
+          "label": "Real Return Calculator",
+          "id": "",
+          "width": 145,
+          "height": 17
+        },
+        {
+          "label": "Dividend Growth Calculator",
+          "id": "",
+          "width": 109,
+          "height": 39.39
+        },
+        {
+          "label": "Capital Gains Calculator",
+          "id": "",
+          "width": 156,
+          "height": 17
+        },
+        {
+          "label": "Monthly Dividend Income Calculator",
+          "id": "",
+          "width": 271,
+          "height": 20
+        },
+        {
+          "label": "Dividend Nest Egg Calculator",
+          "id": "",
+          "width": 220,
+          "height": 20
+        },
+        {
+          "label": "Compound Interest",
+          "id": "",
+          "width": 143,
+          "height": 20
+        },
+        {
+          "label": "DCA",
+          "id": "",
+          "width": 35,
+          "height": 20
+        },
+        {
+          "label": "FIRE Calculator",
+          "id": "",
+          "width": 114,
+          "height": 20
+        },
+        {
+          "label": "Safe Withdrawal Rate Calculator",
+          "id": "",
+          "width": 241,
+          "height": 20
+        },
+        {
+          "label": "401(k) Calculator",
+          "id": "",
+          "width": 132,
+          "height": 20
+        },
+        {
+          "label": "Real Return Calculator",
+          "id": "",
+          "width": 165,
+          "height": 20
+        },
+        {
+          "label": "Average Cost",
+          "id": "",
+          "width": 101,
+          "height": 20
+        },
+        {
+          "label": "Capital Gains",
+          "id": "",
+          "width": 99,
+          "height": 20
+        },
+        {
+          "label": "About page",
+          "id": "",
+          "width": 87,
+          "height": 20
+        },
+        {
+          "label": "contact page",
+          "id": "",
+          "width": 98,
+          "height": 20
+        },
+        {
+          "label": "SCHD Dividend Investing Basics",
+          "id": "",
+          "width": 240,
+          "height": 20
+        },
+        {
+          "label": "FAQ",
+          "id": "",
+          "width": 30,
+          "height": 20
+        },
+        {
+          "label": "Privacy Policy",
+          "id": "",
+          "width": 106,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/guides/schd-dividend-investing-basics/",
+      "width": 320,
+      "theme": "light",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "DRIP Calculator",
+          "id": "",
+          "width": 117,
+          "height": 20
+        },
+        {
+          "label": "How to Use Dividend Calculators",
+          "id": "",
+          "width": 247,
+          "height": 20
+        },
+        {
+          "label": "Single Stock Calculator",
+          "id": "",
+          "width": 174,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        },
+        {
+          "label": "Contact",
+          "id": "",
+          "width": 59,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/guides/schd-dividend-investing-basics/",
+      "width": 768,
+      "theme": "light",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "Schwab Asset Management's SCHD page",
+          "id": "",
+          "width": 311,
+          "height": 20
+        },
+        {
+          "label": "YieldToolkit SCHD Dividend Calculator",
+          "id": "",
+          "width": 291,
+          "height": 20
+        },
+        {
+          "label": "Dividend Growth",
+          "id": "",
+          "width": 126,
+          "height": 20
+        },
+        {
+          "label": "Dividend Nest Egg",
+          "id": "",
+          "width": 139,
+          "height": 20
+        },
+        {
+          "label": "How to Use Dividend Calculators",
+          "id": "",
+          "width": 247,
+          "height": 20
+        },
+        {
+          "label": "Single Stock Calculator",
+          "id": "",
+          "width": 174,
+          "height": 20
+        },
+        {
+          "label": "Real Return Calculator",
+          "id": "",
+          "width": 165,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        },
+        {
+          "label": "Contact",
+          "id": "",
+          "width": 59,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/guides/schd-dividend-investing-basics/",
+      "width": 1440,
+      "theme": "light",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "Schwab Asset Management's SCHD page",
+          "id": "",
+          "width": 311,
+          "height": 20
+        },
+        {
+          "label": "YieldToolkit SCHD Dividend Calculator",
+          "id": "",
+          "width": 291,
+          "height": 20
+        },
+        {
+          "label": "DRIP Calculator",
+          "id": "",
+          "width": 117,
+          "height": 20
+        },
+        {
+          "label": "Dividend Growth",
+          "id": "",
+          "width": 126,
+          "height": 20
+        },
+        {
+          "label": "Monthly Dividend Income",
+          "id": "",
+          "width": 190,
+          "height": 20
+        },
+        {
+          "label": "Dividend Nest Egg",
+          "id": "",
+          "width": 139,
+          "height": 20
+        },
+        {
+          "label": "How to Use Dividend Calculators",
+          "id": "",
+          "width": 247,
+          "height": 20
+        },
+        {
+          "label": "Portfolio Yield Calculator",
+          "id": "",
+          "width": 188,
+          "height": 20
+        },
+        {
+          "label": "Single Stock Calculator",
+          "id": "",
+          "width": 174,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        },
+        {
+          "label": "Contact",
+          "id": "",
+          "width": 59,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/guides/schd-dividend-investing-basics/",
+      "width": 320,
+      "theme": "dark",
+      "viewportWidth": 320,
+      "documentScrollWidth": 320,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "DRIP Calculator",
+          "id": "",
+          "width": 117,
+          "height": 20
+        },
+        {
+          "label": "How to Use Dividend Calculators",
+          "id": "",
+          "width": 247,
+          "height": 20
+        },
+        {
+          "label": "Single Stock Calculator",
+          "id": "",
+          "width": 174,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        },
+        {
+          "label": "Contact",
+          "id": "",
+          "width": 59,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/guides/schd-dividend-investing-basics/",
+      "width": 768,
+      "theme": "dark",
+      "viewportWidth": 768,
+      "documentScrollWidth": 768,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "Schwab Asset Management's SCHD page",
+          "id": "",
+          "width": 311,
+          "height": 20
+        },
+        {
+          "label": "YieldToolkit SCHD Dividend Calculator",
+          "id": "",
+          "width": 291,
+          "height": 20
+        },
+        {
+          "label": "Dividend Growth",
+          "id": "",
+          "width": 126,
+          "height": 20
+        },
+        {
+          "label": "Dividend Nest Egg",
+          "id": "",
+          "width": 139,
+          "height": 20
+        },
+        {
+          "label": "How to Use Dividend Calculators",
+          "id": "",
+          "width": 247,
+          "height": 20
+        },
+        {
+          "label": "Single Stock Calculator",
+          "id": "",
+          "width": 174,
+          "height": 20
+        },
+        {
+          "label": "Real Return Calculator",
+          "id": "",
+          "width": 165,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        },
+        {
+          "label": "Contact",
+          "id": "",
+          "width": 59,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "route": "/guides/schd-dividend-investing-basics/",
+      "width": 1440,
+      "theme": "dark",
+      "viewportWidth": 1440,
+      "documentScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "undersizedTargets": [
+        {
+          "label": "Schwab Asset Management's SCHD page",
+          "id": "",
+          "width": 311,
+          "height": 20
+        },
+        {
+          "label": "YieldToolkit SCHD Dividend Calculator",
+          "id": "",
+          "width": 291,
+          "height": 20
+        },
+        {
+          "label": "DRIP Calculator",
+          "id": "",
+          "width": 117,
+          "height": 20
+        },
+        {
+          "label": "Dividend Growth",
+          "id": "",
+          "width": 126,
+          "height": 20
+        },
+        {
+          "label": "Monthly Dividend Income",
+          "id": "",
+          "width": 190,
+          "height": 20
+        },
+        {
+          "label": "Dividend Nest Egg",
+          "id": "",
+          "width": 139,
+          "height": 20
+        },
+        {
+          "label": "How to Use Dividend Calculators",
+          "id": "",
+          "width": 247,
+          "height": 20
+        },
+        {
+          "label": "Portfolio Yield Calculator",
+          "id": "",
+          "width": 188,
+          "height": 20
+        },
+        {
+          "label": "Single Stock Calculator",
+          "id": "",
+          "width": 174,
+          "height": 20
+        },
+        {
+          "label": "About YieldToolkit",
+          "id": "",
+          "width": 138,
+          "height": 20
+        },
+        {
+          "label": "Contact",
+          "id": "",
+          "width": 59,
+          "height": 20
+        }
+      ]
+    }
+  ],
+  "axe": [
+    {
+      "route": "/",
+      "width": 320,
+      "theme": "light",
+      "violations": [],
+      "passedRules": 28
+    },
+    {
+      "route": "/",
+      "width": 320,
+      "theme": "dark",
+      "violations": [],
+      "passedRules": 28
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "theme": "light",
+      "violations": [],
+      "passedRules": 29
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "theme": "dark",
+      "violations": [],
+      "passedRules": 29
+    },
+    {
+      "route": "/about/",
+      "width": 320,
+      "theme": "light",
+      "violations": [],
+      "passedRules": 27
+    },
+    {
+      "route": "/about/",
+      "width": 320,
+      "theme": "dark",
+      "violations": [],
+      "passedRules": 27
+    },
+    {
+      "route": "/about/",
+      "width": 1440,
+      "theme": "light",
+      "violations": [],
+      "passedRules": 28
+    },
+    {
+      "route": "/about/",
+      "width": 1440,
+      "theme": "dark",
+      "violations": [],
+      "passedRules": 28
+    },
+    {
+      "route": "/contact/",
+      "width": 320,
+      "theme": "light",
+      "violations": [],
+      "passedRules": 30
+    },
+    {
+      "route": "/contact/",
+      "width": 320,
+      "theme": "dark",
+      "violations": [],
+      "passedRules": 30
+    },
+    {
+      "route": "/contact/",
+      "width": 1440,
+      "theme": "light",
+      "violations": [],
+      "passedRules": 31
+    },
+    {
+      "route": "/contact/",
+      "width": 1440,
+      "theme": "dark",
+      "violations": [],
+      "passedRules": 31
+    },
+    {
+      "route": "/privacy-policy/",
+      "width": 320,
+      "theme": "light",
+      "violations": [],
+      "passedRules": 27
+    },
+    {
+      "route": "/privacy-policy/",
+      "width": 320,
+      "theme": "dark",
+      "violations": [],
+      "passedRules": 27
+    },
+    {
+      "route": "/privacy-policy/",
+      "width": 1440,
+      "theme": "light",
+      "violations": [],
+      "passedRules": 28
+    },
+    {
+      "route": "/privacy-policy/",
+      "width": 1440,
+      "theme": "dark",
+      "violations": [],
+      "passedRules": 28
+    },
+    {
+      "route": "/terms-disclaimer/",
+      "width": 320,
+      "theme": "light",
+      "violations": [],
+      "passedRules": 27
+    },
+    {
+      "route": "/terms-disclaimer/",
+      "width": 320,
+      "theme": "dark",
+      "violations": [],
+      "passedRules": 27
+    },
+    {
+      "route": "/terms-disclaimer/",
+      "width": 1440,
+      "theme": "light",
+      "violations": [],
+      "passedRules": 28
+    },
+    {
+      "route": "/terms-disclaimer/",
+      "width": 1440,
+      "theme": "dark",
+      "violations": [],
+      "passedRules": 28
+    },
+    {
+      "route": "/faq/",
+      "width": 320,
+      "theme": "light",
+      "violations": [],
+      "passedRules": 27
+    },
+    {
+      "route": "/faq/",
+      "width": 320,
+      "theme": "dark",
+      "violations": [],
+      "passedRules": 27
+    },
+    {
+      "route": "/faq/",
+      "width": 1440,
+      "theme": "light",
+      "violations": [],
+      "passedRules": 27
+    },
+    {
+      "route": "/faq/",
+      "width": 1440,
+      "theme": "dark",
+      "violations": [],
+      "passedRules": 27
+    },
+    {
+      "route": "/guides/dividend-calculators-how-to/",
+      "width": 320,
+      "theme": "light",
+      "violations": [],
+      "passedRules": 29
+    },
+    {
+      "route": "/guides/dividend-calculators-how-to/",
+      "width": 320,
+      "theme": "dark",
+      "violations": [],
+      "passedRules": 29
+    },
+    {
+      "route": "/guides/dividend-calculators-how-to/",
+      "width": 1440,
+      "theme": "light",
+      "violations": [],
+      "passedRules": 30
+    },
+    {
+      "route": "/guides/dividend-calculators-how-to/",
+      "width": 1440,
+      "theme": "dark",
+      "violations": [],
+      "passedRules": 30
+    },
+    {
+      "route": "/guides/schd-dividend-investing-basics/",
+      "width": 320,
+      "theme": "light",
+      "violations": [],
+      "passedRules": 27
+    },
+    {
+      "route": "/guides/schd-dividend-investing-basics/",
+      "width": 320,
+      "theme": "dark",
+      "violations": [],
+      "passedRules": 27
+    },
+    {
+      "route": "/guides/schd-dividend-investing-basics/",
+      "width": 1440,
+      "theme": "light",
+      "violations": [],
+      "passedRules": 28
+    },
+    {
+      "route": "/guides/schd-dividend-investing-basics/",
+      "width": 1440,
+      "theme": "dark",
+      "violations": [],
+      "passedRules": 28
+    }
+  ],
+  "network": {
+    "monitors": 5,
+    "externalRequests": [],
+    "consoleProblems": [],
+    "failedRequests": []
+  }
+}

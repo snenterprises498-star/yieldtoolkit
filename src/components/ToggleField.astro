@@ -1,0 +1,35 @@
+---
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  description: string;
+  checked?: boolean;
+}
+
+const { id, name, label, description, checked = false } = Astro.props;
+---
+
+<div class="toggle-section">
+  <label class="toggle-field" for={id}>
+    <span class="toggle-field__copy">
+      <strong id={`${id}-label`}>{label}</strong>
+      <small id={`${id}-description`}>{description}</small>
+    </span>
+    <span class="toggle-field__control">
+      <input
+        class="toggle-field__input"
+        id={id}
+        type="checkbox"
+        role="switch"
+        name={name}
+        data-field={name}
+        data-tool-toggle
+        checked={checked}
+        aria-labelledby={`${id}-label`}
+        aria-describedby={`${id}-description`}
+      />
+      <span class="toggle-field__track" aria-hidden="true"><span></span></span>
+    </span>
+  </label>
+</div>

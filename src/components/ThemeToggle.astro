@@ -1,0 +1,76 @@
+---
+import Icon from './Icon.astro';
+---
+
+<button
+  class="theme-toggle"
+  type="button"
+  data-theme-toggle
+  aria-label="Switch color theme"
+  aria-pressed="false"
+  title="Switch color theme"
+>
+  <span class="theme-toggle__icon theme-toggle__icon--sun">
+    <Icon name="sun" size={19} />
+  </span>
+  <span class="theme-toggle__icon theme-toggle__icon--moon">
+    <Icon name="moon" size={18} />
+  </span>
+</button>
+
+<script>
+  import '../scripts/theme';
+</script>
+
+<style>
+  .theme-toggle {
+    position: relative;
+    display: inline-grid;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    transition:
+      border-color var(--duration-fast) var(--ease-standard),
+      background-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--color-border-strong);
+    background: var(--color-surface-subtle);
+  }
+
+  .theme-toggle__icon {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    transition:
+      opacity var(--duration-fast) var(--ease-standard),
+      transform var(--duration-normal) var(--ease-standard);
+  }
+
+  .theme-toggle__icon--sun {
+    opacity: 0;
+    transform: rotate(-35deg) scale(0.7);
+  }
+
+  .theme-toggle__icon--moon {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+
+  :global(:root[data-theme='dark']) .theme-toggle__icon--sun {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+
+  :global(:root[data-theme='dark']) .theme-toggle__icon--moon {
+    opacity: 0;
+    transform: rotate(35deg) scale(0.7);
+  }
+</style>

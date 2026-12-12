@@ -1,0 +1,901 @@
+{
+  "count": 112,
+  "images": [
+    {
+      "file": "average-cost-1440-dark-full.jpg",
+      "format": "JPEG",
+      "width": 1440,
+      "height": 4976,
+      "bytes": 582862,
+      "sha256": "86b4fe270ec77583b73aa18095fe2a6b94a39dd32bb8e1e417150c720055d8f5"
+    },
+    {
+      "file": "average-cost-1440-light-full.jpg",
+      "format": "JPEG",
+      "width": 1440,
+      "height": 4976,
+      "bytes": 582954,
+      "sha256": "b6d064396b02252a7af0473df1c1743964f185c9dc7f95c0666931ce480e96e8"
+    },
+    {
+      "file": "average-cost-320-dark-full.jpg",
+      "format": "JPEG",
+      "width": 320,
+      "height": 9502,
+      "bytes": 493985,
+      "sha256": "20836d8ba989a5e87fa3893478c783b91a47d7482f5d142ac3f31488c66aae52"
+    },
+    {
+      "file": "average-cost-320-light-full.jpg",
+      "format": "JPEG",
+      "width": 320,
+      "height": 9502,
+      "bytes": 493900,
+      "sha256": "eaf26562ac1beca82620a73235146bba0bdafce9599c981bf6610eb2bd792398"
+    },
+    {
+      "file": "average-cost-768-dark-full.jpg",
+      "format": "JPEG",
+      "width": 768,
+      "height": 6334,
+      "bytes": 542167,
+      "sha256": "4c380b5f20abd70727f166e6c153a44a22b660a5af3fe01c8709e84e50d315b8"
+    },
+    {
+      "file": "average-cost-768-light-full.jpg",
+      "format": "JPEG",
+      "width": 768,
+      "height": 6334,
+      "bytes": 542609,
+      "sha256": "c75dbfa5c2dd78bbf2ff7572e662826a02919aa70446e81b317672a357a26653"
+    },
+    {
+      "file": "average-cost-dynamic-validation-320.png",
+      "format": "PNG",
+      "width": 254,
+      "height": 1088,
+      "bytes": 53122,
+      "sha256": "32621e9dc6f8073cc691f298be05789865f542452a54aefc7405cfe75f7d4636"
+    },
+    {
+      "file": "average-cost-three-lots-1440-light.jpg",
+      "format": "JPEG",
+      "width": 1440,
+      "height": 5183,
+      "bytes": 623952,
+      "sha256": "c0995886a74436005e637bb26e8ec4b10fbd244111b0c9ad351063d7e0bfd42a"
+    },
+    {
+      "file": "average-cost-validation-320.png",
+      "format": "PNG",
+      "width": 220,
+      "height": 128,
+      "bytes": 7323,
+      "sha256": "b5ebd136849a218860109d45d12ded049f4233151a7744778d181875f58a2eb2"
+    },
+    {
+      "file": "compound-interest-1440-dark-full.jpg",
+      "format": "JPEG",
+      "width": 1440,
+      "height": 5449,
+      "bytes": 631572,
+      "sha256": "0242a7cc6ca375f543ed61dcce3bb8792d3c359c87a64ead9423deedb83a6d12"
+    },
+    {
+      "file": "compound-interest-1440-light-full.jpg",
+      "format": "JPEG",
+      "width": 1440,
+      "height": 5449,
+      "bytes": 632556,
+      "sha256": "4a3d7f6ceb4c463e79c5a5917ef050b57326d86e8c98c1697c7c84f0a5472f87"
+    },
+    {
+      "file": "compound-interest-320-dark-full.jpg",
+      "format": "JPEG",
+      "width": 320,
+      "height": 10002,
+      "bytes": 520864,
+      "sha256": "726f1555d62749320776c4e0082651402032f6af4a3963fb3f69466f9313549b"
+    },
+    {
+      "file": "compound-interest-320-light-full.jpg",
+      "format": "JPEG",
+      "width": 320,
+      "height": 10002,
+      "bytes": 521204,
+      "sha256": "df1d075001774b3b820f6dc997a03d8a72291c65aa9b546e8d9005ea233cb8d7"
+    },
+    {
+      "file": "compound-interest-768-dark-full.jpg",
+      "format": "JPEG",
+      "width": 768,
+      "height": 6658,
+      "bytes": 574670,
+      "sha256": "d532e0e968dd27703b6154252ca2d9e77035e9b23976eaae183253373920f003"
+    },
+    {
+      "file": "compound-interest-768-light-full.jpg",
+      "format": "JPEG",
+      "width": 768,
+      "height": 6658,
+      "bytes": 575808,
+      "sha256": "dc0c457c7d64a758aafe7bd829672bd0c7f67f156be4b81e998ada178f61db2b"
+    },
+    {
+      "file": "compound-interest-chart-1440-dark.png",
+      "format": "PNG",
+      "width": 1200,
+      "height": 580,
+      "bytes": 42689,
+      "sha256": "2c49190488db5300bddc6ab9f01b2ae9b1d5ddd2636119d9c26c6b783d3634f6"
+    },
+    {
+      "file": "compound-interest-chart-1440-light.png",
+      "format": "PNG",
+      "width": 1200,
+      "height": 580,
+      "bytes": 42158,
+      "sha256": "29c1ff2a901ec85e4453972dd5367d741e76277d98423a8907bfdb1d2da0ddb1"
+    },
+    {
+      "file": "compound-interest-chart-320-dark.png",
+      "format": "PNG",
+      "width": 288,
+      "height": 702,
+      "bytes": 32978,
+      "sha256": "3d4ef420721b343cf50a24311b1fd65573f740685668c0c48af142ed4255148e"
+    },
+    {
+      "file": "compound-interest-chart-320-light.png",
+      "format": "PNG",
+      "width": 288,
+      "height": 702,
+      "bytes": 32711,
+      "sha256": "ab85ae9b3465d6812b332a2c47ceb697550e6e1fc3d13917200253afc78351f2"
+    },
+    {
+      "file": "compound-interest-validation-320.png",
+      "format": "PNG",
+      "width": 254,
+      "height": 128,
+      "bytes": 7766,
+      "sha256": "d318c04641b83b289af2baa1e04aca4b6a00a32dd25f6b8e8e50bc43debf00a4"
+    },
+    {
+      "file": "dca-1440-dark-full.jpg",
+      "format": "JPEG",
+      "width": 1440,
+      "height": 5362,
+      "bytes": 616877,
+      "sha256": "c39de2b557f8d60b4b2ed4b875c5b1b5f2b9998cffb5dd5f257e7d544bbb5d3c"
+    },
+    {
+      "file": "dca-1440-light-full.jpg",
+      "format": "JPEG",
+      "width": 1440,
+      "height": 5362,
+      "bytes": 617776,
+      "sha256": "af8ef7ecdddd81eccda618417a7a5cf6e9403f9e40b51b3f97bcf58854ef6bbb"
+    },
+    {
+      "file": "dca-320-dark-full.jpg",
+      "format": "JPEG",
+      "width": 320,
+      "height": 9986,
+      "bytes": 520038,
+      "sha256": "f6150bac7c30f007e1011c04eebfa59ff32b4a2eb8b1e7dd9f64ee4d1cea5886"
+    },
+    {
+      "file": "dca-320-light-full.jpg",
+      "format": "JPEG",
+      "width": 320,
+      "height": 9986,
+      "bytes": 521185,
+      "sha256": "e4499f0b004bebf802bae0a85abdf52204271aaadcdcfafb8edd4a1b760a1fd3"
+    },
+    {
+      "file": "dca-768-dark-full.jpg",
+      "format": "JPEG",
+      "width": 768,
+      "height": 6641,
+      "bytes": 565600,
+      "sha256": "97f40910bc90b2e6731cfbb3f4cf749da681d89869f43a4cf0a8992e5d4389be"
+    },
+    {
+      "file": "dca-768-light-full.jpg",
+      "format": "JPEG",
+      "width": 768,
+      "height": 6641,
+      "bytes": 566814,
+      "sha256": "36e857f471f87e44f929cf945dc062835afba7e084421c4ceca8b59aad23e41a"
+    },
+    {
+      "file": "dca-chart-1440-dark.png",
+      "format": "PNG",
+      "width": 1200,
+      "height": 580,
+      "bytes": 50350,
+      "sha256": "fef9ccb22f663524347117b0640f325e44481782fc30745d2fad44d0e0987a87"
+    },
+    {
+      "file": "dca-chart-1440-light.png",
+      "format": "PNG",
+      "width": 1200,
+      "height": 580,
+      "bytes": 49178,
+      "sha256": "549961e2e227e4c6208f49fee4714e15d31a1c6d064b14c2c84fad14d964c7f4"
+    },
+    {
+      "file": "dca-chart-320-dark.png",
+      "format": "PNG",
+      "width": 288,
+      "height": 702,
+      "bytes": 36155,
+      "sha256": "03cd7b58cdc7b0bd9e08fdcebcaefed449a3d873f41a2e67175dda0ae5bdf09f"
+    },
+    {
+      "file": "dca-chart-320-light.png",
+      "format": "PNG",
+      "width": 288,
+      "height": 702,
+      "bytes": 35720,
+      "sha256": "7ee4f63ff6e1cbcf0b94c704762458df77119b59981131f4d6c17adfc8b412ca"
+    },
+    {
+      "file": "dca-validation-320.png",
+      "format": "PNG",
+      "width": 254,
+      "height": 129,
+      "bytes": 8808,
+      "sha256": "09f97dd7005f3dc85a7cf3110066f94307578cf53b55730bb49f5a1f9e21a1d3"
+    },
+    {
+      "file": "drip-1440-dark-full.jpg",
+      "format": "JPEG",
+      "width": 1440,
+      "height": 5317,
+      "bytes": 571695,
+      "sha256": "a8276680dab15275451a3fa1c5b06a502ab4f4149747c86e03c9f4491c2dd75b"
+    },
+    {
+      "file": "drip-1440-light-full.jpg",
+      "format": "JPEG",
+      "width": 1440,
+      "height": 5317,
+      "bytes": 574498,
+      "sha256": "df0a635f0280d5acb6d5b7627a64ea7494f06bcd2e587d3e0d913246f6ab8876"
+    },
+    {
+      "file": "drip-320-dark-full.jpg",
+      "format": "JPEG",
+      "width": 320,
+      "height": 9601,
+      "bytes": 467156,
+      "sha256": "7e53f0206e947bfb558f7d147df490d47732831af8ffd62b859ce55565d87165"
+    },
+    {
+      "file": "drip-320-light-full.jpg",
+      "format": "JPEG",
+      "width": 320,
+      "height": 9601,
+      "bytes": 468427,
+      "sha256": "a1c7a9cd7a4905fd050463d30dfe1b563dfb7f58a6329181dee2d9740f89e92b"
+    },
+    {
+      "file": "drip-768-dark-full.jpg",
+      "format": "JPEG",
+      "width": 768,
+      "height": 6662,
+      "bytes": 523578,
+      "sha256": "cf300d0661379764ef6521b2c042111755e13afd500fe41af0f167c6784c7adb"
+    },
+    {
+      "file": "drip-768-light-full.jpg",
+      "format": "JPEG",
+      "width": 768,
+      "height": 6662,
+      "bytes": 525896,
+      "sha256": "67dfbb377b5d0aaf89b18fb795257bfa53bf5a1f1995a14548112baf2cf1e0c0"
+    },
+    {
+      "file": "drip-chart-1440-dark.png",
+      "format": "PNG",
+      "width": 1200,
+      "height": 580,
+      "bytes": 46517,
+      "sha256": "baa332a4a583f56c8d72484469471240d6ce3b3162aec486418f12b056392d64"
+    },
+    {
+      "file": "drip-chart-1440-light.png",
+      "format": "PNG",
+      "width": 1200,
+      "height": 580,
+      "bytes": 45428,
+      "sha256": "030b1d8293fc5e5b674f965fdafa99faad12b23c314d5325a7b2c517205b98a0"
+    },
+    {
+      "file": "drip-chart-320-dark.png",
+      "format": "PNG",
+      "width": 288,
+      "height": 699,
+      "bytes": 34191,
+      "sha256": "96b99161437da6e9d698be5ed8453670b3c45e7fc5954d80b93fdcaf54587bb1"
+    },
+    {
+      "file": "drip-chart-320-light.png",
+      "format": "PNG",
+      "width": 288,
+      "height": 699,
+      "bytes": 33624,
+      "sha256": "f477f342a6f94ce9bd05bc9d8066bfe8f587e82bce743aa7c2909dc9202a48e9"
+    },
+    {
+      "file": "drip-chart-768-dark.png",
+      "format": "PNG",
+      "width": 708,
+      "height": 567,
+      "bytes": 40489,
+      "sha256": "3f74fe0a44602b664fa3c867bfa956aaeb99f9c3cd92f8dd5730a4af0cc50542"
+    },
+    {
+      "file": "drip-chart-768-light.png",
+      "format": "PNG",
+      "width": 708,
+      "height": 567,
+      "bytes": 39603,
+      "sha256": "6f3514a5cb680d471f3bd1db90e4c95da17fb1da7382299b557d86ec374e5f7d"
+    },
+    {
+      "file": "drip-validation-320.png",
+      "format": "PNG",
+      "width": 254,
+      "height": 129,
+      "bytes": 7142,
+      "sha256": "e7a50b1e3bb3c61612931740ac63b9dd39ec4ec1d5ae7f46f6fead729bee0367"
+    },
+    {
+      "file": "fire-1440-dark-full.jpg",
+      "format": "JPEG",
+      "width": 1440,
+      "height": 5619,
+      "bytes": 641432,
+      "sha256": "2e4c9eed8ee74c6f889781171b687eeb5dada2b952e22a90a6491ebbffc1c922"
+    },
+    {
+      "file": "fire-1440-light-full.jpg",
+      "format": "JPEG",
+      "width": 1440,
+      "height": 5619,
+      "bytes": 642719,
+      "sha256": "0f23191ac64071f6fc42cec4315e41e7bb75ca377103389b369dfccfddf26723"
+    },
+    {
+      "file": "fire-320-dark-full.jpg",
+      "format": "JPEG",
+      "width": 320,
+      "height": 10256,
+      "bytes": 538867,
+      "sha256": "ad7767dd049869bf734df1d7d5206f8f22f534cbedb7a21bdae569d943425302"
+    },
+    {
+      "file": "fire-320-light-full.jpg",
+      "format": "JPEG",
+      "width": 320,
+      "height": 10256,
+      "bytes": 539717,
+      "sha256": "45e268b2ac736b05dfefc78eb472f5a1427499306fecc2b63f94b129e3351e75"
+    },
+    {
+      "file": "fire-768-dark-full.jpg",
+      "format": "JPEG",
+      "width": 768,
+      "height": 6840,
+      "bytes": 593260,
+      "sha256": "cc8eb469e43d929d7e576af0d8891c72a04b0a3ef52e41666bdf22cf4a14d0ad"
+    },
+    {
+      "file": "fire-768-light-full.jpg",
+      "format": "JPEG",
+      "width": 768,
+      "height": 6840,
+      "bytes": 594901,
+      "sha256": "68f380b5d636c9cf59de6a066841fae6ebb567568582dd72f9a752bd53867407"
+    },
+    {
+      "file": "fire-chart-1440-dark.png",
+      "format": "PNG",
+      "width": 1200,
+      "height": 580,
+      "bytes": 41201,
+      "sha256": "779877408fa7db7665e216aa9ee8358470cc3710e58e6d2a303d02449442d692"
+    },
+    {
+      "file": "fire-chart-1440-light.png",
+      "format": "PNG",
+      "width": 1200,
+      "height": 580,
+      "bytes": 40207,
+      "sha256": "c4bdb2c15541227a0a48f3e7a6c08281bbf94aad66a18c2ba01653efa5be0087"
+    },
+    {
+      "file": "fire-chart-320-dark.png",
+      "format": "PNG",
+      "width": 288,
+      "height": 737,
+      "bytes": 35476,
+      "sha256": "4b71c9ec33e9de5a7fb68dc81b491583a3086ea999bb9630ddf1952aecf82479"
+    },
+    {
+      "file": "fire-chart-320-light.png",
+      "format": "PNG",
+      "width": 288,
+      "height": 737,
+      "bytes": 35061,
+      "sha256": "efd41a2faf0b320a4d5367cbc6dac4a845e8359a6fb9e418f3790db5d81144dc"
+    },
+    {
+      "file": "fire-validation-320.png",
+      "format": "PNG",
+      "width": 254,
+      "height": 147,
+      "bytes": 8663,
+      "sha256": "3d0f40b993ec10a76dfd652213bbd7cd42ba2ff0e65a2ec969b77e28e80c84b9"
+    },
+    {
+      "file": "homepage-1440-dark.png",
+      "format": "PNG",
+      "width": 1440,
+      "height": 4424,
+      "bytes": 442506,
+      "sha256": "a43eacdf746bed1cc459d700be13371424b982346db67f19f3fa835a57eea9f5"
+    },
+    {
+      "file": "homepage-1440-light.png",
+      "format": "PNG",
+      "width": 1440,
+      "height": 4424,
+      "bytes": 441261,
+      "sha256": "6d43a82a555af84b5aa16c5ed3789237778c6eb64517fe8a83cc0ec0d300f4a0"
+    },
+    {
+      "file": "homepage-1920-dark.png",
+      "format": "PNG",
+      "width": 1920,
+      "height": 4423,
+      "bytes": 454640,
+      "sha256": "60c08d6077345277c309d1c995f5e240223c0ed1c8944bba8c0d00db2075d6ad"
+    },
+    {
+      "file": "homepage-1920-light.png",
+      "format": "PNG",
+      "width": 1920,
+      "height": 4423,
+      "bytes": 453486,
+      "sha256": "58cbb49bd9304bbd1a098a74bf0604fb64588c6463d7eedb4173dd449efcc462"
+    },
+    {
+      "file": "homepage-320-dark.png",
+      "format": "PNG",
+      "width": 320,
+      "height": 8572,
+      "bytes": 419208,
+      "sha256": "9f9e60b9158dd44135725b064b92006d500ec6cd17739b525a35c2bb0d504e47"
+    },
+    {
+      "file": "homepage-320-light.png",
+      "format": "PNG",
+      "width": 320,
+      "height": 8572,
+      "bytes": 417688,
+      "sha256": "61a3418dae2ac7d814700e4ab7d67740f58169cf8e199eed25e9d62b8ca65620"
+    },
+    {
+      "file": "homepage-768-dark.png",
+      "format": "PNG",
+      "width": 768,
+      "height": 5736,
+      "bytes": 420769,
+      "sha256": "264b5d08286d7d212e8ccd91d82d3679157123512132a9296f6b6e659d9ab29d"
+    },
+    {
+      "file": "homepage-768-light.png",
+      "format": "PNG",
+      "width": 768,
+      "height": 5736,
+      "bytes": 418525,
+      "sha256": "efc718f723fcdd643f1acfac16798d13c208b51e9aab885a84d6af23fcc3b888"
+    },
+    {
+      "file": "mobile-menu-320.png",
+      "format": "PNG",
+      "width": 320,
+      "height": 1000,
+      "bytes": 49776,
+      "sha256": "fc9539ff85b58d315135a819016fc6d8e301aeaba147002baf3708b4a9e77870"
+    },
+    {
+      "file": "monthly-income-1440-dark-full.jpg",
+      "format": "JPEG",
+      "width": 1440,
+      "height": 4613,
+      "bytes": 514535,
+      "sha256": "595ff999817ed62be17e58b2588964451ecbae6b9aec4446f7bc56b607828198"
+    },
+    {
+      "file": "monthly-income-1440-light-full.jpg",
+      "format": "JPEG",
+      "width": 1440,
+      "height": 4613,
+      "bytes": 514547,
+      "sha256": "ed827755674b30a489f6386803463adfecac706a96cd3303c2f72823444172fc"
+    },
+    {
+      "file": "monthly-income-320-dark-full.jpg",
+      "format": "JPEG",
+      "width": 320,
+      "height": 8445,
+      "bytes": 430639,
+      "sha256": "64f5bbe7f02bde725899cf2ffccf30b5f46f5527a98b0e8ddb552d68d2afc816"
+    },
+    {
+      "file": "monthly-income-320-light-full.jpg",
+      "format": "JPEG",
+      "width": 320,
+      "height": 8445,
+      "bytes": 430245,
+      "sha256": "a51c8f9236dbd32e01170866493b3b2fb4c0368675fcd9c2fbf5326d50092568"
+    },
+    {
+      "file": "monthly-income-768-dark-full.jpg",
+      "format": "JPEG",
+      "width": 768,
+      "height": 5697,
+      "bytes": 468749,
+      "sha256": "503a3a0679b489a6e1b765571a3157b57f0adfc5b6fd27280e0a0a80498f0890"
+    },
+    {
+      "file": "monthly-income-768-light-full.jpg",
+      "format": "JPEG",
+      "width": 768,
+      "height": 5697,
+      "bytes": 468673,
+      "sha256": "13e6106271c61fdc707c57dc4f5fe197e675ec95da00b9a54701cfbf274b3d96"
+    },
+    {
+      "file": "monthly-income-validation-320.png",
+      "format": "PNG",
+      "width": 254,
+      "height": 129,
+      "bytes": 7621,
+      "sha256": "6307dd859a2817e6ed905355c40ad77ad9a7a9fbacb3a2b8aed235d20f673b48"
+    },
+    {
+      "file": "portfolio-yield-1440-dark-full.jpg",
+      "format": "JPEG",
+      "width": 1440,
+      "height": 4691,
+      "bytes": 530335,
+      "sha256": "4878e7e1cadebd424f23198cc85d85f1ef46d73a1d975cafebfc50f2e44c2d80"
+    },
+    {
+      "file": "portfolio-yield-1440-light-full.jpg",
+      "format": "JPEG",
+      "width": 1440,
+      "height": 4691,
+      "bytes": 530458,
+      "sha256": "06ba474bb4b300793e34ac9195127722df62da2ae19851e1eb32ca385d85d685"
+    },
+    {
+      "file": "portfolio-yield-320-dark-full.jpg",
+      "format": "JPEG",
+      "width": 320,
+      "height": 8747,
+      "bytes": 448737,
+      "sha256": "0ad15cc7fc56176b8b49c7a68678a913bf2d44874c163428a12e956a721354e7"
+    },
+    {
+      "file": "portfolio-yield-320-light-full.jpg",
+      "format": "JPEG",
+      "width": 320,
+      "height": 8747,
+      "bytes": 448770,
+      "sha256": "b408a9ae52440e04cb5c2f5fdbb1eb52d038c93ffd027b753a58ddd320404f22"
+    },
+    {
+      "file": "portfolio-yield-768-dark-full.jpg",
+      "format": "JPEG",
+      "width": 768,
+      "height": 5722,
+      "bytes": 489173,
+      "sha256": "efbd9ecc86da159102864a6a362ad8468ead13a5cf79460e59b464374e6cd861"
+    },
+    {
+      "file": "portfolio-yield-768-light-full.jpg",
+      "format": "JPEG",
+      "width": 768,
+      "height": 5722,
+      "bytes": 489006,
+      "sha256": "404b578e89265f2bec1b084c8d78521a3fb918138f559112808383557536521b"
+    },
+    {
+      "file": "portfolio-yield-validation-320.png",
+      "format": "PNG",
+      "width": 254,
+      "height": 147,
+      "bytes": 8949,
+      "sha256": "55eeaf3c125b36bc56229ed2784a47dedf9ddaae35a4ca279b338e3fac23d067"
+    },
+    {
+      "file": "safe-withdrawal-1440-dark-full.jpg",
+      "format": "JPEG",
+      "width": 1440,
+      "height": 5670,
+      "bytes": 660272,
+      "sha256": "3924fa1a1323b8a1fbae3b3401874a61070789c819832a9ec15b273a484ac4f8"
+    },
+    {
+      "file": "safe-withdrawal-1440-light-full.jpg",
+      "format": "JPEG",
+      "width": 1440,
+      "height": 5670,
+      "bytes": 662887,
+      "sha256": "3675782b1e3914b929d7898478765afb80639fc4839a888ded8e3b369bd5f253"
+    },
+    {
+      "file": "safe-withdrawal-320-dark-full.jpg",
+      "format": "JPEG",
+      "width": 320,
+      "height": 10353,
+      "bytes": 540755,
+      "sha256": "883fe837740ba702cea3ab042b2406259a372979d0491f3c98d61503b31ff657"
+    },
+    {
+      "file": "safe-withdrawal-320-light-full.jpg",
+      "format": "JPEG",
+      "width": 320,
+      "height": 10353,
+      "bytes": 541909,
+      "sha256": "f02d18559bc8273436daa5ae65972e69944cc2607f5892d5b21f543daa3a25d4"
+    },
+    {
+      "file": "safe-withdrawal-768-dark-full.jpg",
+      "format": "JPEG",
+      "width": 768,
+      "height": 6917,
+      "bytes": 598493,
+      "sha256": "e859672d3feb0dcdd69e9730334c3290913b5fb157585db1ec765d0e1158b54b"
+    },
+    {
+      "file": "safe-withdrawal-768-light-full.jpg",
+      "format": "JPEG",
+      "width": 768,
+      "height": 6917,
+      "bytes": 600110,
+      "sha256": "6e3849e0d040c75fc08f3ce3a019277a1df000f017e4bacd1907eb9c940f7d5d"
+    },
+    {
+      "file": "safe-withdrawal-chart-1440-dark.png",
+      "format": "PNG",
+      "width": 1200,
+      "height": 580,
+      "bytes": 43985,
+      "sha256": "9b79e32cf0598fd91c72d05be0d86ecfd07a6c56b93dea6a386a714f030317c5"
+    },
+    {
+      "file": "safe-withdrawal-chart-1440-light.png",
+      "format": "PNG",
+      "width": 1200,
+      "height": 580,
+      "bytes": 42748,
+      "sha256": "311fe41137e738835ba36f9c38224fc1cd384ce77029f6778282964dd2c88e43"
+    },
+    {
+      "file": "safe-withdrawal-chart-320-dark.png",
+      "format": "PNG",
+      "width": 288,
+      "height": 737,
+      "bytes": 37161,
+      "sha256": "b9b20ddacaf9cad7973d91ee86261c62770c3ed574844269f7bc2888642857d9"
+    },
+    {
+      "file": "safe-withdrawal-chart-320-light.png",
+      "format": "PNG",
+      "width": 288,
+      "height": 737,
+      "bytes": 36444,
+      "sha256": "609008a2537f29e6307a193ac6b205decbe8add435265d7d5c13244e76e2fba3"
+    },
+    {
+      "file": "safe-withdrawal-table-1440-dark.png",
+      "format": "PNG",
+      "width": 1134,
+      "height": 402,
+      "bytes": 50183,
+      "sha256": "e0e8a6bcf22ad68bef049917003028a69efec804a3add43357918d048339613b"
+    },
+    {
+      "file": "safe-withdrawal-table-1440-light.png",
+      "format": "PNG",
+      "width": 1134,
+      "height": 402,
+      "bytes": 49227,
+      "sha256": "cc1d3919f87f8a66a5ba69eb747efe10aafeb904831fa0096000499a6821df72"
+    },
+    {
+      "file": "safe-withdrawal-validation-320.png",
+      "format": "PNG",
+      "width": 254,
+      "height": 147,
+      "bytes": 8523,
+      "sha256": "86f649cb56ed4d3d368a0a507771ed11ceb54b4aa4eab01395a098092acadaaa"
+    },
+    {
+      "file": "schd-1440-dark-full.png",
+      "format": "PNG",
+      "width": 1440,
+      "height": 5395,
+      "bytes": 570659,
+      "sha256": "c57918ea586f4104b4bc3747e79731f66765568a90613fb31524f7545abdb3cf"
+    },
+    {
+      "file": "schd-1440-light-full.png",
+      "format": "PNG",
+      "width": 1440,
+      "height": 5395,
+      "bytes": 569312,
+      "sha256": "34c1a552705cd2871b62f53f45e5dbf1fd2eab582157e6d906717fa4149c4cbd"
+    },
+    {
+      "file": "schd-320-dark-full.png",
+      "format": "PNG",
+      "width": 320,
+      "height": 9529,
+      "bytes": 520477,
+      "sha256": "689363e98703c6fc88eb99729388bb5389363aae47707b1599094a1ce1f0a61d"
+    },
+    {
+      "file": "schd-320-light-full.png",
+      "format": "PNG",
+      "width": 320,
+      "height": 9529,
+      "bytes": 517867,
+      "sha256": "18905989f98f7f0b2283c1595a0a9aa47a99d5ab5f6724191ffad7b7f114ee1f"
+    },
+    {
+      "file": "schd-768-dark-full.png",
+      "format": "PNG",
+      "width": 768,
+      "height": 6841,
+      "bytes": 527859,
+      "sha256": "adb4ed3e9b128b8e51e3cea8bcde4d13e46abf40c50e61a1678ce82607fbcdca"
+    },
+    {
+      "file": "schd-768-light-full.png",
+      "format": "PNG",
+      "width": 768,
+      "height": 6841,
+      "bytes": 525806,
+      "sha256": "1ac8bbc04dba418eccfd29f1f85a730394d5ad5bf87c66a6659d989f6e546c1f"
+    },
+    {
+      "file": "schd-chart-1440-dark.png",
+      "format": "PNG",
+      "width": 1200,
+      "height": 580,
+      "bytes": 47628,
+      "sha256": "2ecac484d97da2abf71375592249f306d5e88498893a88b73804cab380f0e141"
+    },
+    {
+      "file": "schd-chart-1440-light.png",
+      "format": "PNG",
+      "width": 1200,
+      "height": 580,
+      "bytes": 46447,
+      "sha256": "ab71d834112be97c74e8363d809dc6dc1d94af7acb74dfe928fe2b4accaf47c8"
+    },
+    {
+      "file": "schd-chart-320-dark.png",
+      "format": "PNG",
+      "width": 288,
+      "height": 718,
+      "bytes": 35593,
+      "sha256": "d0976101c1ad861749ac985e3be9527b951ad4c6bd240c9e80c4b6254b12e65a"
+    },
+    {
+      "file": "schd-chart-320-light.png",
+      "format": "PNG",
+      "width": 288,
+      "height": 718,
+      "bytes": 34971,
+      "sha256": "6779923fe4ead282cd652135a298a9ea8e8a52df54874b870df615abfb672fe5"
+    },
+    {
+      "file": "schd-chart-768-dark.png",
+      "format": "PNG",
+      "width": 708,
+      "height": 567,
+      "bytes": 42220,
+      "sha256": "55ba2cdc9bd116382bf217403abe51cdc929887ac5d1a36a2bdb7ba40c07e6e7"
+    },
+    {
+      "file": "schd-chart-768-light.png",
+      "format": "PNG",
+      "width": 708,
+      "height": 567,
+      "bytes": 41186,
+      "sha256": "9e81fc01b736e80fa0e893ca20a51107b814fb2a3305a1c4549441a8441d694f"
+    },
+    {
+      "file": "schd-validation-320-light.png",
+      "format": "PNG",
+      "width": 254,
+      "height": 129,
+      "bytes": 7273,
+      "sha256": "342fa580baa8b11ae20d764077a1c808356b90382c214b2e707f4283cfed364f"
+    },
+    {
+      "file": "single-stock-1440-dark-full.jpg",
+      "format": "JPEG",
+      "width": 1440,
+      "height": 4764,
+      "bytes": 516173,
+      "sha256": "e0fd5d0831caf08417dcfd2b9f5bc785bbe620b2f177c8c7d816d8d588d9101f"
+    },
+    {
+      "file": "single-stock-1440-light-full.jpg",
+      "format": "JPEG",
+      "width": 1440,
+      "height": 4764,
+      "bytes": 515799,
+      "sha256": "95a7b03799ca5916c30e2b4a23810623fbd2d28d8dd8405d7bde833c194bc481"
+    },
+    {
+      "file": "single-stock-320-dark-full.jpg",
+      "format": "JPEG",
+      "width": 320,
+      "height": 8704,
+      "bytes": 426850,
+      "sha256": "cf36c75eba35f1cd768afca28b48248b284968673f80e1e993f03cbec35cc1b3"
+    },
+    {
+      "file": "single-stock-320-light-full.jpg",
+      "format": "JPEG",
+      "width": 320,
+      "height": 8704,
+      "bytes": 427028,
+      "sha256": "b28f1797f755c05d2e698a2bb103d432bd2c22b48fc45b2831aae0a5f5067b64"
+    },
+    {
+      "file": "single-stock-768-dark-full.jpg",
+      "format": "JPEG",
+      "width": 768,
+      "height": 5936,
+      "bytes": 473228,
+      "sha256": "e28cdcd544c1df5b5c824de45c0c715a0e46d2ce25e3cb5687ad955b2c68b3ca"
+    },
+    {
+      "file": "single-stock-768-light-full.jpg",
+      "format": "JPEG",
+      "width": 768,
+      "height": 5936,
+      "bytes": 474327,
+      "sha256": "aecd1d61a98f3cf8bca7c739d5162692d208374513bf80263e5cc3202ad04fce"
+    },
+    {
+      "file": "single-stock-validation-320.png",
+      "format": "PNG",
+      "width": 254,
+      "height": 128,
+      "bytes": 7736,
+      "sha256": "0022152c332904786510dc9ef571450edd8c7fadcc08558867d7cf9b5f39c11b"
+    },
+    {
+      "file": "tools-dropdown-1440.png",
+      "format": "PNG",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 129793,
+      "sha256": "c60e313558f7ab4f9f813f93b590d8de290318489d6a32a98f69384988dfda2e"
+    }
+  ]
+}

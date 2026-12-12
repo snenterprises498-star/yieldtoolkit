@@ -1,0 +1,75 @@
+=== VITEST ===
+
+> yieldtoolkit@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/user[39m
+
+ [32m✓[39m src/lib/calculators/schd.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m src/lib/chart.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m src/lib/calculators/drip.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/lib/calculators/fire.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/lib/calculators/compound-interest.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/lib/calculators/average-cost.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/lib/calculators/dca.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/lib/calculators/safe-withdrawal.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/lib/calculators/monthly-income.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/lib/calculators/portfolio-yield.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/lib/calculators/single-stock.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m      Tests [22m [1m[32m60 passed[39m[22m[90m (60)[39m
+[2m   Start at [22m 06:33:29
+[2m   Duration [22m 3.05s[2m (import 46%, transform 22%, tests 16%, worker 15%)[22m
+
+[2m    Isolate [22m [33m11 workers spawned[39m[2m · ~205ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~2.05s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+=== ASTRO CHECK ===
+
+> yieldtoolkit@0.1.0 check
+> ASTRO_TELEMETRY_DISABLED=1 astro check
+
+06:33:41 [types] Generated 126ms
+06:33:41 [check] Getting diagnostics for Astro files in /home/user...
+Result (93 files): 
+- 0 errors
+- 0 warnings
+- 0 hints
+
+=== TYPESCRIPT ===
+=== PRODUCTION BUILD ===
+
+> yieldtoolkit@0.1.0 build
+> ASTRO_TELEMETRY_DISABLED=1 astro build
+
+06:34:00 [types] Generated 92ms
+06:34:00 [build] output: "static"
+06:34:00 [build] mode: "static"
+06:34:00 [build] directory: /home/user/dist/
+06:34:00 [build] Collecting build info...
+06:34:00 [build] ✓ Completed in 176ms.
+06:34:00 [build] Building static entrypoints...
+06:34:01 [vite] ✓ built in 931ms
+06:34:01 [vite] ✓ built in 218ms
+06:34:02 [build] Rearranging server assets...
+
+ generating static routes 
+06:34:02   ├─ /average-cost-calculator/index.html (+54ms) 
+06:34:02   ├─ /compound-interest-calculator/index.html (+18ms) 
+06:34:02   ├─ /dca-calculator/index.html (+17ms) 
+06:34:02   ├─ /drip-calculator/index.html (+21ms) 
+06:34:02   ├─ /fire-calculator/index.html (+24ms) 
+06:34:02   ├─ /monthly-dividend-income-calculator/index.html (+9ms) 
+06:34:02   ├─ /portfolio-dividend-yield-calculator/index.html (+10ms) 
+06:34:02   ├─ /safe-withdrawal-rate-calculator/index.html (+11ms) 
+06:34:02   ├─ /schd-dividend-calculator/index.html (+15ms) 
+06:34:02   ├─ /single-stock-dividend-calculator/index.html (+11ms) 
+06:34:02   ├─ /index.html (+7ms) 
+06:34:02 ✓ Completed in 232ms.
+
+06:34:02 [build] ✓ Completed in 1.55s.
+06:34:02 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+06:34:02 [build] 11 page(s) built in 1.88s
+06:34:02 [build] Complete!

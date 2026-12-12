@@ -1,0 +1,65 @@
+=== npm run test ===
+
+> yieldtoolkit@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/user[39m
+
+ [32m✓[39m src/lib/calculators/schd.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m src/lib/chart.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/lib/calculators/drip.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/lib/calculators/portfolio-yield.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/lib/calculators/monthly-income.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/lib/calculators/single-stock.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m34 passed[39m[22m[90m (34)[39m
+[2m   Start at [22m 04:41:27
+[2m   Duration [22m 4.00s[2m (transform 73%, worker 13%, import 9%, tests 4%)[22m
+
+[2m    Isolate [22m [33m6 workers spawned[39m[2m · ~341ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~1.70s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+=== npm run check ===
+
+> yieldtoolkit@0.1.0 check
+> ASTRO_TELEMETRY_DISABLED=1 astro check
+
+04:41:38 [types] Generated 117ms
+04:41:38 [check] Getting diagnostics for Astro files in /home/user...
+Result (63 files): 
+- 0 errors
+- 0 warnings
+- 0 hints
+
+=== npx tsc --noEmit ===
+=== npm run build ===
+
+> yieldtoolkit@0.1.0 build
+> ASTRO_TELEMETRY_DISABLED=1 astro build
+
+04:41:58 [types] Generated 88ms
+04:41:58 [build] output: "static"
+04:41:58 [build] mode: "static"
+04:41:58 [build] directory: /home/user/dist/
+04:41:58 [build] Collecting build info...
+04:41:58 [build] ✓ Completed in 125ms.
+04:41:58 [build] Building static entrypoints...
+04:41:58 [vite] ✓ built in 738ms
+04:41:59 [vite] ✓ built in 118ms
+04:41:59 [build] Rearranging server assets...
+
+ generating static routes 
+04:41:59   ├─ /drip-calculator/index.html (+38ms) 
+04:41:59   ├─ /monthly-dividend-income-calculator/index.html (+11ms) 
+04:41:59   ├─ /portfolio-dividend-yield-calculator/index.html (+9ms) 
+04:41:59   ├─ /schd-dividend-calculator/index.html (+13ms) 
+04:41:59   ├─ /single-stock-dividend-calculator/index.html (+21ms) 
+04:41:59   ├─ /index.html (+7ms) 
+04:41:59 ✓ Completed in 123ms.
+
+04:41:59 [build] ✓ Completed in 1.13s.
+04:41:59 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+04:41:59 [build] 6 page(s) built in 1.31s
+04:41:59 [build] Complete!

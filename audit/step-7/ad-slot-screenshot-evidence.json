@@ -1,0 +1,94 @@
+[
+  {
+    "route": "/",
+    "theme": "light",
+    "width": 768,
+    "devPreview": true,
+    "slots": [
+      {
+        "name": "home-tools",
+        "height": 90,
+        "borderStyle": "dashed",
+        "label": "visible"
+      },
+      {
+        "name": "home-guides",
+        "height": 90,
+        "borderStyle": "dashed",
+        "label": "visible"
+      }
+    ]
+  },
+  {
+    "route": "/",
+    "theme": "dark",
+    "width": 768,
+    "devPreview": true,
+    "slots": [
+      {
+        "name": "home-tools",
+        "height": 90,
+        "borderStyle": "dashed",
+        "label": "visible"
+      },
+      {
+        "name": "home-guides",
+        "height": 90,
+        "borderStyle": "dashed",
+        "label": "visible"
+      }
+    ]
+  },
+  {
+    "route": "/dca-calculator/",
+    "theme": "light",
+    "width": 768,
+    "devPreview": true,
+    "slots": [
+      {
+        "name": "tool-top",
+        "height": 90,
+        "borderStyle": "dashed",
+        "label": "visible"
+      },
+      {
+        "name": "tool-mid",
+        "height": 250,
+        "borderStyle": "dashed",
+        "label": "visible"
+      },
+      {
+        "name": "tool-end",
+        "height": 90,
+        "borderStyle": "dashed",
+        "label": "visible"
+      }
+    ]
+  },
+  {
+    "route": "/dca-calculator/",
+    "theme": "dark",
+    "width": 768,
+    "devPreview": true,
+    "slots": [
+      {
+        "name": "tool-top",
+        "height": 90,
+        "borderStyle": "dashed",
+        "label": "visible"
+      },
+      {
+        "name": "tool-mid",
+        "height": 250,
+        "borderStyle": "dashed",
+        "label": "visible"
+      },
+      {
+        "name": "tool-end",
+        "height": 90,
+        "borderStyle": "dashed",
+        "label": "visible"
+      }
+    ]
+  }
+]

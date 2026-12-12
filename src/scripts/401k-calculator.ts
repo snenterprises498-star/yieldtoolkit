@@ -1,0 +1,2 @@
+import {FOUR_O_ONE_K_DEFAULT_FORM_STATE,calculateFourOhOneK,parseFourOhOneKForm} from '../lib/calculators/401k';import {createFourOhOneKViewModel} from '../lib/calculators/401k-view';import {initializeViewCalculator} from './view-calculator';
+export function initializeFourOhOneKCalculators(){initializeViewCalculator({toolId:'401k',defaults:FOUR_O_ONE_K_DEFAULT_FORM_STATE,parse:parseFourOhOneKForm,calculate:calculateFourOhOneK,createView:createFourOhOneKViewModel,resetMessage:'Reset to the illustrative salary, contribution, and return defaults.'})}

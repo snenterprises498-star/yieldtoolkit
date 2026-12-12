@@ -1,0 +1,13 @@
+import {parseSafeNumber} from '../parse';
+import {hasFieldErrors,validateNumericValue,type FieldErrors,type NumberValidationRules} from '../validation';
+export const DIVIDEND_GROWTH_DATA_LAST_UPDATED='Dec 2026';
+export type DividendGrowthField='annualDps'|'growthPercent'|'years'|'shares';
+export type DividendGrowthFormState=Record<DividendGrowthField,string>;
+export interface DividendGrowthInputs {annualDps:number;growthPercent:number;years:number;shares:number}
+export interface DividendGrowthResult {futureDps:number;futureAnnualIncome:number;totalReceived:number;years:number;incomeSeries:number[];dpsSeries:number[]}
+export const DIVIDEND_GROWTH_DEFAULT_INPUTS:Readonly<DividendGrowthInputs>={annualDps:1.12,growthPercent:6,years:10,shares:100};
+export const DIVIDEND_GROWTH_DEFAULT_FORM_STATE:Readonly<DividendGrowthFormState>={annualDps:'1.12',growthPercent:'6',years:'10',shares:'100'};
+const rules:Record<DividendGrowthField,NumberValidationRules>={annualDps:{label:'current annual dividend per share',exclusiveMin:0,max:1e6,emptyMessage:'Enter current annual DPS.',minMessage:'Annual DPS must be greater than 0.'},growthPercent:{label:'annual dividend growth rate',min:-99.99,max:1000,emptyMessage:'Enter an annual growth rate.',minMessage:'Growth rate must be above -100%.'},years:{label:'years',min:0,max:100,integer:true,emptyMessage:'Enter a number of years.',minMessage:'Years cannot be negative.'},shares:{label:'shares owned',min:0,max:1e9,emptyMessage:'Enter shares owned.',minMessage:'Shares cannot be negative.'}};
+export function parseDividendGrowthForm(state:DividendGrowthFormState){const values=Object.fromEntries(Object.entries(state).map(([k,v])=>[k,parseSafeNumber(v)])) as Record<DividendGrowthField,number|null>;const errors:FieldErrors<DividendGrowthField>={};for(const field of Object.keys(rules) as DividendGrowthField[]){const msg=validateNumericValue(values[field],rules[field]);if(msg)errors[field]=msg;}if(hasFieldErrors(errors))return{isValid:false,errors,inputs:null};return{isValid:true,errors,inputs:values as DividendGrowthInputs};}
+/** Year-k dividend is DPS0×(1+g)^(k−1); future DPS after N years is DPS0×(1+g)^N. */
+export function calculateDividendGrowth(input:DividendGrowthInputs):DividendGrowthResult {const years=Math.floor(input.years),g=input.growthPercent/100,factor=1+g;const futureDps=input.annualDps*factor**years;const totalPerShare=g===0?input.annualDps*years:input.annualDps*((factor**years-1)/g);const dpsSeries=Array.from({length:years+1},(_,k)=>input.annualDps*factor**k);const incomeSeries=dpsSeries.map((dps)=>dps*input.shares);return{futureDps,futureAnnualIncome:futureDps*input.shares,totalReceived:totalPerShare*input.shares,years,incomeSeries,dpsSeries};}

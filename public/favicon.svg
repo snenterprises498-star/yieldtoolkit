@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .badge { fill: #145c41; }
+    .bars { stroke: #f6f7f2; }
+    @media (prefers-color-scheme: dark) {
+      .badge { fill: #79cba3; }
+      .bars { stroke: #0f1512; }
+    }
+  </style>
+  <rect class="badge" x="2" y="2" width="60" height="60" rx="15"/>
+  <path class="bars" d="M19 46V35m13 11V25m13 21V14" fill="none" stroke-width="6" stroke-linecap="round"/>
+</svg>

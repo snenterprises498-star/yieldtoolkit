@@ -1,0 +1,186 @@
+[
+  {
+    "route": "/",
+    "title": "YieldToolkit — Free Dividend & Investing Calculators",
+    "titleLength": 52,
+    "description": "Free dividend and investing calculators that run entirely in your browser. Plan dividend income, compounding, retirement, and more.",
+    "descriptionLength": 131,
+    "canonical": "https://yieldtoolkit.com/"
+  },
+  {
+    "route": "/schd-dividend-calculator/",
+    "title": "SCHD Dividend Calculator | YieldToolkit",
+    "titleLength": 39,
+    "description": "Estimate SCHD dividend income, share growth, and reinvestment scenarios with a free calculator. Explore assumptions; not investment advice.",
+    "descriptionLength": 139,
+    "canonical": "https://yieldtoolkit.com/schd-dividend-calculator/"
+  },
+  {
+    "route": "/drip-calculator/",
+    "title": "DRIP Calculator | YieldToolkit",
+    "titleLength": 30,
+    "description": "Compare dividend reinvestment with cash payouts. Estimate shares, income, and projected value with adjustable assumptions.",
+    "descriptionLength": 122,
+    "canonical": "https://yieldtoolkit.com/drip-calculator/"
+  },
+  {
+    "route": "/monthly-dividend-income-calculator/",
+    "title": "Monthly Dividend Calculator | YieldToolkit",
+    "titleLength": 42,
+    "description": "Estimate a portfolio target for monthly dividend income or calculate income from an amount and assumed yield.",
+    "descriptionLength": 109,
+    "canonical": "https://yieldtoolkit.com/monthly-dividend-income-calculator/"
+  },
+  {
+    "route": "/portfolio-dividend-yield-calculator/",
+    "title": "Portfolio Yield Calculator | YieldToolkit",
+    "titleLength": 41,
+    "description": "Calculate portfolio dividend yield, monthly income, and yield on cost from your holdings with adjustable assumptions.",
+    "descriptionLength": 117,
+    "canonical": "https://yieldtoolkit.com/portfolio-dividend-yield-calculator/"
+  },
+  {
+    "route": "/single-stock-dividend-calculator/",
+    "title": "Single-Stock Dividend Calculator | YieldToolkit",
+    "titleLength": 47,
+    "description": "Estimate dividend yield and annual, quarterly, or monthly income from one stock position using editable assumptions.",
+    "descriptionLength": 116,
+    "canonical": "https://yieldtoolkit.com/single-stock-dividend-calculator/"
+  },
+  {
+    "route": "/compound-interest-calculator/",
+    "title": "Compound Interest Calculator | YieldToolkit",
+    "titleLength": 43,
+    "description": "Project compound growth from a starting balance, deposits, return, and frequency. Compare contributions with illustrative growth.",
+    "descriptionLength": 129,
+    "canonical": "https://yieldtoolkit.com/compound-interest-calculator/"
+  },
+  {
+    "route": "/fire-calculator/",
+    "title": "FIRE Calculator | YieldToolkit",
+    "titleLength": 30,
+    "description": "Estimate a financial independence target and timeline from annual spending, savings, and return assumptions.",
+    "descriptionLength": 108,
+    "canonical": "https://yieldtoolkit.com/fire-calculator/"
+  },
+  {
+    "route": "/safe-withdrawal-rate-calculator/",
+    "title": "Safe Withdrawal Rate Calculator | YieldToolkit",
+    "titleLength": 46,
+    "description": "Illustrate inflation-adjusted retirement withdrawals and balances over time. Change the rate and assumptions.",
+    "descriptionLength": 109,
+    "canonical": "https://yieldtoolkit.com/safe-withdrawal-rate-calculator/"
+  },
+  {
+    "route": "/dca-calculator/",
+    "title": "DCA Calculator | YieldToolkit",
+    "titleLength": 29,
+    "description": "Project recurring weekly, biweekly, or monthly investments. Compare deposits with illustrative future value.",
+    "descriptionLength": 108,
+    "canonical": "https://yieldtoolkit.com/dca-calculator/"
+  },
+  {
+    "route": "/average-cost-calculator/",
+    "title": "Average Cost Calculator | YieldToolkit",
+    "titleLength": 38,
+    "description": "Calculate weighted average cost basis across stock or ETF purchase lots, with an optional market-price comparison.",
+    "descriptionLength": 114,
+    "canonical": "https://yieldtoolkit.com/average-cost-calculator/"
+  },
+  {
+    "route": "/dividend-nest-egg-calculator/",
+    "title": "Dividend Nest Egg Calculator | YieldToolkit",
+    "titleLength": 43,
+    "description": "Estimate a portfolio target for dividend income or income from an assumed corpus and yield.",
+    "descriptionLength": 91,
+    "canonical": "https://yieldtoolkit.com/dividend-nest-egg-calculator/"
+  },
+  {
+    "route": "/401k-calculator/",
+    "title": "401(k) Calculator | YieldToolkit",
+    "titleLength": 32,
+    "description": "Project a 401(k) balance from salary contributions, employer match, current balance, and an assumed return.",
+    "descriptionLength": 107,
+    "canonical": "https://yieldtoolkit.com/401k-calculator/"
+  },
+  {
+    "route": "/real-return-calculator/",
+    "title": "Real Return Calculator | YieldToolkit",
+    "titleLength": 37,
+    "description": "Adjust a nominal return for inflation with the Fisher equation and compare purchasing power over time.",
+    "descriptionLength": 102,
+    "canonical": "https://yieldtoolkit.com/real-return-calculator/"
+  },
+  {
+    "route": "/dividend-growth-calculator/",
+    "title": "Dividend Growth Calculator | YieldToolkit",
+    "titleLength": 41,
+    "description": "Illustrate future dividend per share, income, and cumulative payouts under a constant growth assumption.",
+    "descriptionLength": 104,
+    "canonical": "https://yieldtoolkit.com/dividend-growth-calculator/"
+  },
+  {
+    "route": "/capital-gains-calculator/",
+    "title": "Capital Gains Calculator | YieldToolkit",
+    "titleLength": 39,
+    "description": "Estimate price-based gain or loss, total return, and annualized CAGR from a holding period.",
+    "descriptionLength": 91,
+    "canonical": "https://yieldtoolkit.com/capital-gains-calculator/"
+  },
+  {
+    "route": "/about/",
+    "title": "About YieldToolkit",
+    "titleLength": 18,
+    "description": "Independent investing calculators with transparent assumptions. Learn how formulas are documented, tested, and reviewed.",
+    "descriptionLength": 120,
+    "canonical": "https://yieldtoolkit.com/about/"
+  },
+  {
+    "route": "/contact/",
+    "title": "Contact YieldToolkit",
+    "titleLength": 20,
+    "description": "Contact YieldToolkit about calculator bugs, formula corrections, accessibility, or editorial questions.",
+    "descriptionLength": 103,
+    "canonical": "https://yieldtoolkit.com/contact/"
+  },
+  {
+    "route": "/privacy-policy/",
+    "title": "Privacy Policy | YieldToolkit",
+    "titleLength": 29,
+    "description": "Learn what YieldToolkit stores today, how browser calculations and theme preference work, and what changes before ads or analytics.",
+    "descriptionLength": 131,
+    "canonical": "https://yieldtoolkit.com/privacy-policy/"
+  },
+  {
+    "route": "/terms-disclaimer/",
+    "title": "Terms and Disclaimer | YieldToolkit",
+    "titleLength": 35,
+    "description": "Review the educational-use terms and financial, investment, tax, and liability disclaimers for YieldToolkit.",
+    "descriptionLength": 108,
+    "canonical": "https://yieldtoolkit.com/terms-disclaimer/"
+  },
+  {
+    "route": "/faq/",
+    "title": "YieldToolkit FAQ",
+    "titleLength": 16,
+    "description": "Answers about free browser-based calculators, formulas, privacy, mobile support, assumptions, and reporting a correction.",
+    "descriptionLength": 121,
+    "canonical": "https://yieldtoolkit.com/faq/"
+  },
+  {
+    "route": "/guides/dividend-calculators-how-to/",
+    "title": "How to Use Dividend Calculators | YieldToolkit",
+    "titleLength": 46,
+    "description": "A practical guide to calculator inputs, dividend yield, income, reinvestment, worked examples, and investment risks.",
+    "descriptionLength": 116,
+    "canonical": "https://yieldtoolkit.com/guides/dividend-calculators-how-to/"
+  },
+  {
+    "route": "/guides/schd-dividend-investing-basics/",
+    "title": "SCHD Dividend Investing Basics | YieldToolkit",
+    "titleLength": 45,
+    "description": "An educational guide to SCHD, dividend ETFs, distributions, reinvestment scenarios, and the risks of investing.",
+    "descriptionLength": 111,
+    "canonical": "https://yieldtoolkit.com/guides/schd-dividend-investing-basics/"
+  }
+]

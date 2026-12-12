@@ -1,0 +1,31 @@
+{
+  "live": {
+    "/": 200,
+    "/schd-dividend-calculator/": 200,
+    "/drip-calculator/": 200,
+    "/monthly-dividend-income-calculator/": 200,
+    "/portfolio-dividend-yield-calculator/": 200,
+    "/single-stock-dividend-calculator/": 200,
+    "/compound-interest-calculator/": 200,
+    "/fire-calculator/": 200,
+    "/safe-withdrawal-rate-calculator/": 200,
+    "/dca-calculator/": 200,
+    "/average-cost-calculator/": 200,
+    "/dividend-nest-egg-calculator/": 200,
+    "/401k-calculator/": 200,
+    "/real-return-calculator/": 200,
+    "/dividend-growth-calculator/": 200,
+    "/capital-gains-calculator/": 200
+  },
+  "reserved404": {
+    "/about/": 404,
+    "/contact/": 404,
+    "/privacy-policy/": 404,
+    "/terms-disclaimer/": 404,
+    "/faq/": 404,
+    "/guides/dividend-calculators-how-to/": 404,
+    "/guides/schd-dividend-investing-basics/": 404
+  },
+  "liveAll200": true,
+  "reservedAll404": true
+}

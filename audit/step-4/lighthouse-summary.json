@@ -1,0 +1,166 @@
+{
+  "methodology": {
+    "lighthouseVersion": "13.8.0",
+    "formFactor": "mobile",
+    "throttling": "simulate (Lighthouse mobile default)",
+    "runsPerRoute": 3,
+    "selection": "median Performance run",
+    "chromePath": "/home/user/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell"
+  },
+  "routes": {
+    "compound-interest-calculator": {
+      "medianRun": 1,
+      "runs": [
+        {
+          "run": 1,
+          "scores": {
+            "performance": 96,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "firstContentfulPaint": "0.9\u00a0s",
+            "largestContentfulPaint": "0.9\u00a0s",
+            "totalBlockingTime": "210\u00a0ms",
+            "cumulativeLayoutShift": "0",
+            "speedIndex": "0.9\u00a0s"
+          },
+          "numeric": {
+            "performance": 96.0,
+            "tbt": 212.5,
+            "lcp": 918.6099999999999
+          },
+          "requestCount": 10,
+          "externalRequests": [],
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36"
+        },
+        {
+          "run": 2,
+          "scores": {
+            "performance": 94,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "firstContentfulPaint": "0.9\u00a0s",
+            "largestContentfulPaint": "0.9\u00a0s",
+            "totalBlockingTime": "280\u00a0ms",
+            "cumulativeLayoutShift": "0",
+            "speedIndex": "0.9\u00a0s"
+          },
+          "numeric": {
+            "performance": 94.0,
+            "tbt": 281.0459999999998,
+            "lcp": 947.816
+          },
+          "requestCount": 10,
+          "externalRequests": [],
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36"
+        },
+        {
+          "run": 3,
+          "scores": {
+            "performance": 96,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "firstContentfulPaint": "0.9\u00a0s",
+            "largestContentfulPaint": "0.9\u00a0s",
+            "totalBlockingTime": "250\u00a0ms",
+            "cumulativeLayoutShift": "0",
+            "speedIndex": "0.9\u00a0s"
+          },
+          "numeric": {
+            "performance": 96.0,
+            "tbt": 246,
+            "lcp": 919.608
+          },
+          "requestCount": 10,
+          "externalRequests": [],
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36"
+        }
+      ]
+    },
+    "fire-calculator": {
+      "medianRun": 2,
+      "runs": [
+        {
+          "run": 1,
+          "scores": {
+            "performance": 96,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "firstContentfulPaint": "0.9\u00a0s",
+            "largestContentfulPaint": "0.9\u00a0s",
+            "totalBlockingTime": "230\u00a0ms",
+            "cumulativeLayoutShift": "0",
+            "speedIndex": "0.9\u00a0s"
+          },
+          "numeric": {
+            "performance": 96.0,
+            "tbt": 234.5,
+            "lcp": 915.6410000000001
+          },
+          "requestCount": 10,
+          "externalRequests": [],
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36"
+        },
+        {
+          "run": 2,
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "firstContentfulPaint": "0.9\u00a0s",
+            "largestContentfulPaint": "0.9\u00a0s",
+            "totalBlockingTime": "80\u00a0ms",
+            "cumulativeLayoutShift": "0",
+            "speedIndex": "0.9\u00a0s"
+          },
+          "numeric": {
+            "performance": 100,
+            "tbt": 83.91599999999994,
+            "lcp": 918.1679999999999
+          },
+          "requestCount": 10,
+          "externalRequests": [],
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36"
+        },
+        {
+          "run": 3,
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "firstContentfulPaint": "0.9\u00a0s",
+            "largestContentfulPaint": "0.9\u00a0s",
+            "totalBlockingTime": "50\u00a0ms",
+            "cumulativeLayoutShift": "0",
+            "speedIndex": "0.9\u00a0s"
+          },
+          "numeric": {
+            "performance": 100,
+            "tbt": 54,
+            "lcp": 913.5930000000001
+          },
+          "requestCount": 10,
+          "externalRequests": [],
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36"
+        }
+      ]
+    }
+  }
+}

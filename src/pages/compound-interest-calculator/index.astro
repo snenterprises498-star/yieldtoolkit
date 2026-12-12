@@ -1,0 +1,174 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import ToolForm from '../../components/ToolForm.astro';
+import NumberField from '../../components/NumberField.astro';
+import SelectField from '../../components/SelectField.astro';
+import ResultCard from '../../components/ResultCard.astro';
+import MetricSection from '../../components/MetricSection.astro';
+import ResultBreakdown from '../../components/ResultBreakdown.astro';
+import GrowthChart from '../../components/GrowthChart.astro';
+import ToolArticle from '../../components/ToolArticle.astro';
+import {
+  COMPOUND_INTEREST_DATA_LAST_UPDATED,
+  COMPOUND_INTEREST_DEFAULT_FORM_STATE,
+  COMPOUND_INTEREST_DEFAULT_INPUTS,
+  calculateCompoundInterest,
+} from '../../lib/calculators/compound-interest';
+import { createCompoundInterestViewModel } from '../../lib/calculators/compound-interest-view';
+
+const view = createCompoundInterestViewModel(
+  COMPOUND_INTEREST_DEFAULT_INPUTS,
+  calculateCompoundInterest(COMPOUND_INTEREST_DEFAULT_INPUTS),
+);
+const v = (key: string) => view.values[key] ?? '';
+
+const faqs = [
+  {
+    question: 'What is the difference between monthly and annual compounding?',
+    answer: 'Monthly compounding divides the nominal annual rate by 12 and applies it 12 times each year, so interest begins earning interest sooner. At the same 7% nominal rate, monthly compounding produces slightly more than one annual credit.',
+  },
+  {
+    question: 'When are monthly contributions added?',
+    answer: 'Contributions arrive at the end of each compounding period. With monthly compounding, a deposit earns its first interest in the following month. For quarterly or annual compounding, the calculator converts the monthly amount to 3× or 12× per period.',
+  },
+  {
+    question: 'Why does total contributions include my starting principal?',
+    answer: 'The breakdown defines total contributions as every dollar you supplied: starting principal plus all later deposits. That makes future value minus total contributions equal to total interest, with no missing principal.',
+  },
+  {
+    question: 'Can I calculate simple growth with a 0% rate?',
+    answer: 'Yes. A 0% rate removes interest entirely, so future value equals principal plus scheduled contributions exactly. Setting years to 0 shows only your starting principal because no period-end deposits have occurred yet.',
+  },
+  {
+    question: 'Does this account for taxes, fees, or inflation?',
+    answer: 'No. The result is a nominal mathematical projection before taxes, account fees, fund expenses, and inflation. Use a lower net return or a separate inflation adjustment for a more conservative purchasing-power illustration.',
+  },
+];
+---
+
+<ToolLayout
+  schemaFaqs={faqs}
+  toolId="compound-interest"
+  seoTitle="Compound Interest Calculator | YieldToolkit"
+  h1="Compound Interest Calculator"
+  description="Project principal and recurring contributions with monthly, quarterly, or annual compounding. Separate every dollar contributed from the interest earned."
+  metaDescription="Project compound growth from a starting balance, deposits, return, and frequency. Compare contributions with illustrative growth."
+  eyebrow="Build & compound · Calculator 06"
+  toolNumber="06"
+  lastUpdated={COMPOUND_INTEREST_DATA_LAST_UPDATED}
+  pathname="/compound-interest-calculator/"
+>
+  <ToolForm
+    slot="form"
+    title="Build a compounding projection"
+    lastUpdated={COMPOUND_INTEREST_DATA_LAST_UPDATED}
+    note="Use an illustrative nominal annual rate, not a guaranteed return. Contributions are credited at each compounding period end."
+  >
+    <fieldset class="form-section">
+      <legend><span>01</span> Principal & rate</legend>
+      <div class="form-grid">
+        <NumberField id="compound-principal" name="principal" label="Starting principal" value={COMPOUND_INTEREST_DEFAULT_FORM_STATE.principal} prefix="$" suffix="USD" unitLabel="US dollars" helper="Amount invested at the start of Year 0." />
+        <NumberField id="compound-rate" name="annualRatePercent" label="Annual interest rate" value={COMPOUND_INTEREST_DEFAULT_FORM_STATE.annualRatePercent} suffix="%" unitLabel="percent per year" helper="Nominal annual rate; use 0 for no interest." />
+        <SelectField id="compound-frequency" name="frequency" label="Compounding frequency" value={COMPOUND_INTEREST_DEFAULT_FORM_STATE.frequency} helper="How often earned interest is credited." options={[{ value: 'monthly', label: 'Monthly (12× / year)' }, { value: 'quarterly', label: 'Quarterly (4× / year)' }, { value: 'annual', label: 'Annual (1× / year)' }]} />
+      </div>
+    </fieldset>
+    <fieldset class="form-section">
+      <legend><span>02</span> Timeline & additions</legend>
+      <div class="form-grid">
+        <NumberField id="compound-years" name="years" label="Projection period" value={COMPOUND_INTEREST_DEFAULT_FORM_STATE.years} suffix="years" unitLabel="years" step="1" helper="Whole years, from 0 to 50." />
+        <NumberField id="compound-contribution" name="monthlyContribution" label="Monthly contribution (optional)" value={COMPOUND_INTEREST_DEFAULT_FORM_STATE.monthlyContribution} prefix="$" suffix="/ month" unitLabel="USD per month" helper="Converted to each selected period; blank means $0." required={false} />
+      </div>
+    </fieldset>
+  </ToolForm>
+
+  <ResultCard
+    slot="results"
+    title="Compounding results"
+    primaryLabel={v('primary-label')}
+    primaryValue={v('primary-value')}
+    primaryNote={v('primary-note')}
+    footerNote="Nominal projection · USD · Before taxes and fees"
+  >
+    <MetricSection
+      id="compound-growth-title"
+      title="Where the ending value comes from"
+      badge={v('frequency-badge')}
+      badgeKey="frequency-badge"
+      note="Principal + contributions + interest reconcile to future value"
+      items={[
+        { key: 'total-contributions', label: 'Total contributed', value: v('total-contributions') },
+        { key: 'total-interest', label: 'Interest earned', value: v('total-interest') },
+        { key: 'interest-share', label: 'Interest share', value: v('interest-share') },
+      ]}
+    />
+    <ResultBreakdown
+      id="compound-detail-title"
+      title="Capital & timing detail"
+      rows={[
+        { key: 'principal', label: 'Starting principal', value: v('principal') },
+        { key: 'recurring-contributions', label: 'Later contributions', value: v('recurring-contributions') },
+        { key: 'period-contribution', label: 'Deposit per compounding period', value: v('period-contribution') },
+        { key: 'compounding-periods', label: 'Total compounding periods', value: v('compounding-periods') },
+        { key: 'annual-rate', label: 'Rate assumption', value: v('annual-rate') },
+      ]}
+    />
+  </ResultCard>
+
+  <GrowthChart
+    slot="chart"
+    id="compound-growth-chart"
+    data={view.chart!}
+    eyebrow="Compounding over time"
+    subtitle="Two components of future value: the dollars you supply and the cumulative interest those dollars earn."
+    footnote="The two curves are additive components, not stacked areas. Contributions arrive at each selected period end."
+  />
+
+  <ToolArticle
+    lead="Compound growth has two engines: the capital you commit and the interest that remains invested long enough to earn more interest. Separating those engines makes a long-term projection easier to audit."
+    faqTitle="Compound interest FAQ"
+    faqId="compound-interest-faq-title"
+    faqs={faqs}
+    relatedTools={[{ href: '/dca-calculator/', title: 'DCA Calculator', description: 'Compare recurring weekly, biweekly, or monthly investments with projected portfolio value.' }, { href: '/real-return-calculator/', title: 'Real Return Calculator', description: 'Adjust a nominal growth scenario for inflation and purchasing power.' }]}
+  >
+    <section>
+      <h2>How to use the compound interest calculator</h2>
+      <ol class="article-steps">
+        <li><strong>Enter starting principal.</strong> This is the balance present before the first compounding period. Use $0 if you are building a balance entirely from later contributions.</li>
+        <li><strong>Set the nominal annual rate and frequency.</strong> The calculator divides the annual rate by 12 for monthly, 4 for quarterly, or 1 for annual compounding, then applies that periodic rate over time.</li>
+        <li><strong>Choose whole years.</strong> Ten years creates 120 monthly periods, 40 quarterly periods, or 10 annual periods. Zero years is a useful check that returns principal unchanged.</li>
+        <li><strong>Add an optional monthly amount.</strong> Leave it at $0 for a lump-sum calculation, or enter a recurring deposit. Read total contributed alongside interest so growth is never mistaken for money you added yourself.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>The formula, with real default numbers</h2>
+      <div class="formula-block" aria-label="Compound interest formula with default values">
+        <p><code>FV = P(1 + r/n)^(nt) + C × [((1 + r/n)^(nt) − 1) ÷ (r/n)]</code></p>
+        <p><code>Monthly rate = 0.07 ÷ 12 = 0.005833333…; periods = 12 × 10 = 120</code></p>
+        <p><code>Principal FV = $10,000 × (1 + 0.07/12)^120 = $20,096.61</code></p>
+        <p><code>With $500/month: $20,096.61 + $500 × 173.084807 = $106,639.02</code></p>
+      </div>
+      <p>In the contribution term, <strong>C is the deposit per compounding period</strong>, not always the monthly entry. Monthly compounding uses C = $500. Quarterly compounding converts that to $1,500 at each quarter end; annual compounding uses $6,000 at each year end. This timing convention is deliberate: a period’s deposit does not earn interest until the next period.</p>
+      <p>If the rate is zero, the fractional annuity term would divide by zero. The engine handles that case directly as payment × periods, producing principal plus contributions with no artificial growth. Annual compounding provides another check: $10,000 × 1.07<sup>10</sup> = <strong>$19,671.51</strong>, slightly below the monthly result.</p>
+    </section>
+
+    <section>
+      <h2>Worked example: $10,000 for 10 years</h2>
+      <dl class="example-ledger">
+        <div><dt>Future value, no additions</dt><dd>$20,096.61</dd></div>
+        <div><dt>Total contributed</dt><dd>$10,000.00</dd></div>
+        <div><dt>Total interest earned</dt><dd>$10,096.61</dd></div>
+        <div><dt>Interest share of ending value</dt><dd>50.24%</dd></div>
+        <div><dt>Future value adding $500/month</dt><dd>$106,639.02</dd></div>
+      </dl>
+      <p>Adding $500 at every month end supplies another $60,000 over 120 months. Total contributions therefore become <strong>$70,000</strong>: the original $10,000 plus $60,000 of deposits. Interest rises to <strong>$36,639.02</strong>, and $70,000 + $36,639.02 reconciles exactly to $106,639.02.</p>
+      <p>The chart plots those two components separately. Its solid line is principal plus accumulated deposits; its dashed line is cumulative interest. At Year 0 interest starts at $0, while the capital line starts at your principal. Comparing their slopes shows when growth on prior interest becomes more visible.</p>
+    </section>
+
+    <section>
+      <h2>What a smooth projection leaves out</h2>
+      <p>A fixed 7% illustration credits the same rate every period. Real savings accounts can change rates, and market investments move unevenly, sometimes losing value. The nominal rate here is not an effective-yield quote or a promise of investment performance. Account type also matters: taxable interest, tax-deferred growth, expense ratios, and advisory fees can produce materially different outcomes.</p>
+      <p>Inflation changes what the ending balance can buy. A $20,096.61 nominal balance ten years from now does not have the same purchasing power as $20,096.61 today. Treat the answer as a transparent baseline, then test lower rates, fewer contributions, and the effect of costs before making a financial commitment.</p>
+    </section>
+  </ToolArticle>
+</ToolLayout>

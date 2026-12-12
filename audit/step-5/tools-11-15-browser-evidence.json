@@ -1,0 +1,770 @@
+{
+  "nestEgg": {
+    "debounce": {
+      "before": "$20,000.00",
+      "immediate": "$20,000.00",
+      "after": "$25,000.00",
+      "waitMs": 383
+    },
+    "defaultAnnual": "$20,000.00",
+    "defaultMonthly": "$1,666.67",
+    "reverseAnnualCorpus": "$500,000.00",
+    "reverseMonthlyCorpus": "$150,000.00",
+    "zeroYieldGuard": true,
+    "resetAndCopy": true
+  },
+  "fourOhOneK": {
+    "defaultBalance": "$685,430.13",
+    "employee": "$160,000",
+    "match": "$80,000",
+    "growth": "$395,430.13",
+    "zeroContributions": "$193,484.22",
+    "zeroReturn": "$290,000.00",
+    "yearsZero": "$50,000.00",
+    "irsLimitNote": "verify against IRS.gov for current year",
+    "debounce": {
+      "before": "$685,430.13",
+      "immediate": "$685,430.13",
+      "after": "$357,466.19",
+      "waitMs": 414
+    },
+    "resetAndCopy": true
+  },
+  "realReturn": {
+    "defaultReal": "4.8544%",
+    "realValue": "$160,644.30",
+    "zeroNominal": "-2.9126%",
+    "zeroInflation": "8.0000%",
+    "bothZero": "0.0000%",
+    "debounce": {
+      "before": "4.8544%",
+      "immediate": "4.8544%",
+      "after": "5.8252%",
+      "waitMs": 223
+    },
+    "resetAndCopy": true
+  },
+  "dividendGrowth": {
+    "futureDps": "$2.0057",
+    "annualIncome": "$200.57",
+    "totalReceived": "$1,476.25",
+    "zeroGrowthTotal": "$1,120.00",
+    "negativeGrowthAccepted": true,
+    "zeroYears": true,
+    "debounce": {
+      "before": "$200.57",
+      "immediate": "$200.57",
+      "after": "$220.32",
+      "waitMs": 217
+    },
+    "resetAndCopy": true
+  },
+  "capitalGains": {
+    "gain": "$1,500.00",
+    "return": "50.00%",
+    "cagr": "22.4745%",
+    "loss": "-$1,500.00",
+    "lossReturn": "-33.33%",
+    "lossCagr": "-18.3503%",
+    "zeroYears": "N/A (under 1 year)",
+    "dateReverseError": true,
+    "debounce": {
+      "before": "$1,500.00",
+      "immediate": "$1,500.00",
+      "after": "$2,000.00",
+      "waitMs": 205
+    },
+    "resetAndCopy": true
+  },
+  "contentAndClusters": {
+    "pages": [
+      {
+        "route": "/dividend-nest-egg-calculator/",
+        "title": "Dividend Nest Egg Calculator — Income & Corpus Goal | YieldToolkit",
+        "words": 618,
+        "faqs": 5,
+        "related": [
+          "/monthly-dividend-income-calculator/",
+          "/fire-calculator/",
+          "/dividend-growth-calculator/"
+        ]
+      },
+      {
+        "route": "/401k-calculator/",
+        "title": "401(k) Calculator — Retirement Balance with Match | YieldToolkit",
+        "words": 625,
+        "faqs": 5,
+        "related": [
+          "/fire-calculator/",
+          "/safe-withdrawal-rate-calculator/"
+        ]
+      },
+      {
+        "route": "/real-return-calculator/",
+        "title": "Real Return Calculator — Inflation-Adjusted Returns | YieldToolkit",
+        "words": 577,
+        "faqs": 5,
+        "related": [
+          "/compound-interest-calculator/"
+        ]
+      },
+      {
+        "route": "/dividend-growth-calculator/",
+        "title": "Dividend Growth Calculator — Future Income | YieldToolkit",
+        "words": 613,
+        "faqs": 5,
+        "related": [
+          "/schd-dividend-calculator/",
+          "/dividend-nest-egg-calculator/"
+        ]
+      },
+      {
+        "route": "/capital-gains-calculator/",
+        "title": "Capital Gains Calculator — Profit, Return & CAGR | YieldToolkit",
+        "words": 594,
+        "faqs": 5,
+        "related": [
+          "/single-stock-dividend-calculator/",
+          "/average-cost-calculator/"
+        ]
+      }
+    ],
+    "all15Live": true,
+    "homepageLinks": [
+      "/schd-dividend-calculator/",
+      "/drip-calculator/",
+      "/monthly-dividend-income-calculator/",
+      "/portfolio-dividend-yield-calculator/",
+      "/single-stock-dividend-calculator/",
+      "/compound-interest-calculator/",
+      "/fire-calculator/",
+      "/safe-withdrawal-rate-calculator/",
+      "/dca-calculator/",
+      "/average-cost-calculator/",
+      "/dividend-nest-egg-calculator/",
+      "/401k-calculator/",
+      "/real-return-calculator/",
+      "/dividend-growth-calculator/",
+      "/capital-gains-calculator/"
+    ],
+    "sitemapUrls": [
+      "/",
+      "/401k-calculator/",
+      "/average-cost-calculator/",
+      "/capital-gains-calculator/",
+      "/compound-interest-calculator/",
+      "/dca-calculator/",
+      "/dividend-growth-calculator/",
+      "/dividend-nest-egg-calculator/",
+      "/drip-calculator/",
+      "/fire-calculator/",
+      "/monthly-dividend-income-calculator/",
+      "/portfolio-dividend-yield-calculator/",
+      "/real-return-calculator/",
+      "/safe-withdrawal-rate-calculator/",
+      "/schd-dividend-calculator/",
+      "/single-stock-dividend-calculator/"
+    ],
+    "reservedStep6Content404": 7
+  },
+  "responsive": [
+    {
+      "route": "/dividend-nest-egg-calculator/",
+      "width": 320,
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 320,
+        "documentScrollWidth": 320,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/dividend-nest-egg-calculator/",
+      "width": 768,
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 768,
+        "documentScrollWidth": 768,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/dividend-nest-egg-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 1440,
+        "documentScrollWidth": 1440,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/dividend-nest-egg-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 320,
+        "documentScrollWidth": 320,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/dividend-nest-egg-calculator/",
+      "width": 768,
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 768,
+        "documentScrollWidth": 768,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/dividend-nest-egg-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 1440,
+        "documentScrollWidth": 1440,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/401k-calculator/",
+      "width": 320,
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 320,
+        "documentScrollWidth": 320,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/401k-calculator/",
+      "width": 768,
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 768,
+        "documentScrollWidth": 768,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/401k-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 1440,
+        "documentScrollWidth": 1440,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/401k-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 320,
+        "documentScrollWidth": 320,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/401k-calculator/",
+      "width": 768,
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 768,
+        "documentScrollWidth": 768,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/401k-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 1440,
+        "documentScrollWidth": 1440,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/real-return-calculator/",
+      "width": 320,
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 320,
+        "documentScrollWidth": 320,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/real-return-calculator/",
+      "width": 768,
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 768,
+        "documentScrollWidth": 768,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/real-return-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 1440,
+        "documentScrollWidth": 1440,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/real-return-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 320,
+        "documentScrollWidth": 320,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/real-return-calculator/",
+      "width": 768,
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 768,
+        "documentScrollWidth": 768,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/real-return-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 1440,
+        "documentScrollWidth": 1440,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/dividend-growth-calculator/",
+      "width": 320,
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 320,
+        "documentScrollWidth": 320,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/dividend-growth-calculator/",
+      "width": 768,
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 768,
+        "documentScrollWidth": 768,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/dividend-growth-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 1440,
+        "documentScrollWidth": 1440,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/dividend-growth-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 320,
+        "documentScrollWidth": 320,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/dividend-growth-calculator/",
+      "width": 768,
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 768,
+        "documentScrollWidth": 768,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/dividend-growth-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 1440,
+        "documentScrollWidth": 1440,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/capital-gains-calculator/",
+      "width": 320,
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 320,
+        "documentScrollWidth": 320,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/capital-gains-calculator/",
+      "width": 768,
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 768,
+        "documentScrollWidth": 768,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/capital-gains-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 1440,
+        "documentScrollWidth": 1440,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/capital-gains-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 320,
+        "documentScrollWidth": 320,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/capital-gains-calculator/",
+      "width": 768,
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 768,
+        "documentScrollWidth": 768,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    },
+    {
+      "route": "/capital-gains-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 1440,
+        "documentScrollWidth": 1440,
+        "horizontalOverflow": false,
+        "overflowElements": [],
+        "undersizedTargets": []
+      },
+      "expandedOverflow": false
+    }
+  ],
+  "axe": [
+    {
+      "route": "/dividend-nest-egg-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/dividend-nest-egg-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/dividend-nest-egg-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/dividend-nest-egg-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/dividend-nest-egg-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "validation",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/401k-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/401k-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/401k-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/401k-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/401k-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "validation",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/real-return-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/real-return-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 35
+    },
+    {
+      "route": "/real-return-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 34
+    },
+    {
+      "route": "/real-return-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 34
+    },
+    {
+      "route": "/real-return-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "validation",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/dividend-growth-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 34
+    },
+    {
+      "route": "/dividend-growth-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 34
+    },
+    {
+      "route": "/dividend-growth-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 34
+    },
+    {
+      "route": "/dividend-growth-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 34
+    },
+    {
+      "route": "/dividend-growth-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "validation",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/capital-gains-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/capital-gains-calculator/",
+      "width": 320,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/capital-gains-calculator/",
+      "width": 1440,
+      "theme": "light",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/capital-gains-calculator/",
+      "width": 1440,
+      "theme": "dark",
+      "state": "expanded",
+      "violations": [],
+      "passedRules": 32
+    },
+    {
+      "route": "/capital-gains-calculator/",
+      "width": 320,
+      "theme": "light",
+      "state": "validation",
+      "violations": [],
+      "passedRules": 32
+    }
+  ],
+  "network": {
+    "monitoredTests": 9,
+    "externalRequests": [],
+    "consoleProblems": [],
+    "failedRequests": []
+  }
+}
