@@ -1,3 +1,2 @@
-# YieldToolkit ads.txt — AdSense not yet activated.
-# After AdSense approval, replace the line below with:
-# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# YieldToolkit ads.txt — AdSense account exists, site not yet added/applied.
+google.com, pub-1249353327784430, DIRECT, f08c47fec0942fa0
