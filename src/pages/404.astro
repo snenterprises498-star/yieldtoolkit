@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/content-pages.css';
+import { tools } from '../data/site';
 ---
 <BaseLayout title="Page not found | YieldToolkit" titleIsComplete={true} description="This YieldToolkit page could not be found. Browse the calculators and guides or return to the homepage." pathname="/404/" noindex={true}>
   <div class="content-page">
@@ -14,7 +15,7 @@ import '../styles/content-pages.css';
     <main class="container content-page__body">
       <nav aria-label="Where to go next" class="content-link-grid">
         <a class="content-link-card" href="/"><strong>YieldToolkit home</strong><small>Return to the homepage.</small></a>
-        <a class="content-link-card" href="/#featured-tools"><strong>All tools</strong><small>Browse all 15 calculators.</small></a>
+        <a class="content-link-card" href="/#featured-tools"><strong>All tools</strong><small>Browse all {tools.length} calculators.</small></a>
         <a class="content-link-card" href="/#guides-title"><strong>Guides</strong><small>Read the educational field guides.</small></a>
       </nav>
     </main>

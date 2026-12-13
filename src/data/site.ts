@@ -161,6 +161,15 @@ export const tools: Tool[] = [
     featured: true,
     live: true,
   },
+  {
+    title: 'Dividend Calculator',
+    shortTitle: 'Dividend Calculator',
+    href: '/dividend-calculator/',
+    description: 'Project dividend income, reinvestment growth, and yield on cost from clear assumptions.',
+    category: 'Dividend income',
+    featured: true,
+    live: true,
+  },
 ];
 
 export interface Guide {
@@ -211,6 +220,7 @@ export const dividendFooterTools = tools.filter((tool) =>
     '/single-stock-dividend-calculator/',
     '/dividend-nest-egg-calculator/',
     '/dividend-growth-calculator/',
+    '/dividend-calculator/',
   ].includes(tool.href),
 );
 

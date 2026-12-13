@@ -52,7 +52,7 @@ const steps = [
 ];
 
 const homepageGroups = [
-  { title: 'Dividend Income', description: 'Work from a payout, yield, or income target.', hrefs: ['/schd-dividend-calculator/', '/monthly-dividend-income-calculator/', '/portfolio-dividend-yield-calculator/', '/single-stock-dividend-calculator/', '/dividend-growth-calculator/', '/dividend-nest-egg-calculator/'] },
+  { title: 'Dividend Income', description: 'Work from a payout, yield, or income target.', hrefs: ['/schd-dividend-calculator/', '/dividend-calculator/', '/monthly-dividend-income-calculator/', '/portfolio-dividend-yield-calculator/', '/single-stock-dividend-calculator/', '/dividend-growth-calculator/', '/dividend-nest-egg-calculator/'] },
   { title: 'Growth & Compound', description: 'Explore reinvestment, recurring contributions, and cost basis.', hrefs: ['/drip-calculator/', '/compound-interest-calculator/', '/dca-calculator/', '/average-cost-calculator/'] },
   { title: 'Retirement', description: 'Illustrate a savings target, withdrawal path, inflation, or price return.', hrefs: ['/fire-calculator/', '/safe-withdrawal-rate-calculator/', '/401k-calculator/', '/real-return-calculator/', '/capital-gains-calculator/'] },
 ].map((group) => ({ ...group, tools: group.hrefs.map((href) => featuredTools.find((tool) => tool.href === href)!).filter(Boolean) }));
@@ -230,15 +230,15 @@ const principles = [
     <div class="container">
       <div class="section-intro section-intro--featured">
         <div>
-          <p class="eyebrow">Calculator index · 15 live</p>
-          <h2 class="section-heading" id="featured-title">Fifteen tools live.<br />Clear math, in one place.</h2>
+          <p class="eyebrow">Calculator index · {featuredTools.length} live</p>
+          <h2 class="section-heading" id="featured-title">Sixteen tools live.<br />Clear math, in one place.</h2>
         </div>
         <div class="section-intro__aside">
           <p class="section-intro__copy">
             Move from dividend income to compounding, recurring investing, retirement, inflation,
-            dividend growth, and capital gains. All fifteen calculators are live and available.
+            dividend growth, and capital gains. All {featuredTools.length} calculators are live and available.
           </p>
-          <span class="featured__count"><strong>15</strong> live tools · the complete calculator lineup</span>
+          <span class="featured__count"><strong>{featuredTools.length}</strong> live tools · the complete calculator lineup</span>
         </div>
       </div>
 
@@ -269,7 +269,7 @@ const principles = [
       </div>
 
       <div class="featured__footer">
-        <p><strong>All 15 calculators are ready to use.</strong> Choose the question you want to answer and inspect the assumptions.</p>
+        <p><strong>All {featuredTools.length} calculators are ready to use.</strong> Choose the question you want to answer and inspect the assumptions.</p>
         <a class="text-link" href="/guides/dividend-calculators-how-to/">
           How to choose & use a calculator <Icon name="arrow-right" size={17} />
         </a>

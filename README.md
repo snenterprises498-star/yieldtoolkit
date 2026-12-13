@@ -1,8 +1,8 @@
 # YieldToolkit
 
-Static Astro site for [yieldtoolkit.com](https://yieldtoolkit.com): 15 browser-only dividend and investing calculators, seven editorial/trust pages, and a complete homepage. English, USD by default, light/dark themes, self-hosted fonts, and no runtime backend or external APIs.
+Static Astro site for [yieldtoolkit.com](https://yieldtoolkit.com): 16 browser-only dividend and investing calculators, seven editorial/trust pages, and a complete homepage. English, USD by default, light/dark themes, self-hosted fonts, and no runtime backend or external APIs.
 
-> **Build status — Step 8 complete:** all **15 calculators**, seven content routes, structured data, crawler files, and reserved ad slots are live. The production sitemap lists exactly 23 canonical page URLs. Unit tests, all 46 distinct browser cases (passed across the recorded full-run prefix and follow-up batches), route/link checks, responsive sweep, and final Lighthouse targets are green. No analytics or ad-serving code is active; verification and publisher IDs remain explicit launch placeholders.
+> **Project status:** Step 8 recorded the original 15-calculator, 23-URL baseline and its QA evidence. The current source adds a 16th browser-only tool at `/dividend-calculator/`, with a 24-URL sitemap, five binding formula cases, and a 1,400–1,700-word guide. This addition is locally implemented and is not deployed until separately pushed. No analytics or ad-serving code is active; verification and publisher IDs remain explicit launch placeholders.
 
 ## Live calculator routes
 
@@ -23,6 +23,7 @@ Static Astro site for [yieldtoolkit.com](https://yieldtoolkit.com): 15 browser-o
 | 13 | Real Return Calculator | `/real-return-calculator/` |
 | 14 | Dividend Growth Calculator | `/dividend-growth-calculator/` |
 | 15 | Capital Gains Calculator | `/capital-gains-calculator/` |
+| 16 | Dividend Calculator | `/dividend-calculator/` |
 
 ## Stack
 
@@ -145,21 +146,21 @@ No server functions, environment secrets, or build-time data API are required. `
 ```text
 src/
   components/     Shell, ToolLayout primitives, fields, results, article, GrowthChart
-  data/site.ts    Source of truth for all 15 tools, live status, guides, and URLs
+  data/site.ts    Source of truth for all 16 tools, live status, guides, and URLs
   layouts/        BaseLayout and reusable ToolLayout
   lib/            Pure calculator/chart engines, views, parsing, validation, formatting
-  pages/          Homepage + Tools 1–15 + seven Step 6 routes + branded 404 (23 canonical URLs)
+  pages/          Homepage + Tools 1–16 + seven content routes + branded 404 (24 canonical URLs)
   scripts/        Theme, generic controller/view binder, lazy initializers, SVG hydration
   styles/         Primitive/semantic tokens, global rules, shared tool/article styles
 public/           Favicons, web manifest, 1200×630 OG card, sitemap.xml, robots.txt, ads.txt, Cloudflare headers
-tests/            Foundation + Tools 1–15 Playwright/axe browser audits
+tests/            Foundation + Tools 1–16 unit and Playwright/axe browser audits
 audit/            Step-scoped logs, JSON evidence, screenshots, and Lighthouse reports
 ```
 
 ## SEO and privacy implementation notes
 
 - `BaseLayout.astro` owns canonical URLs, metadata, verification placeholders, Open Graph/Twitter tags, and safe JSON-LD serialization. Structured data is generated from the same FAQ data rendered on tool and FAQ pages.
-- `public/sitemap.xml` is the canonical 23-URL sitemap; all page URLs use trailing slashes, matching canonical links and internal navigation.
+- `public/sitemap.xml` is the canonical 24-URL sitemap; all page URLs use trailing slashes, matching canonical links and internal navigation.
 - `AdSlot.astro` reserves normal-flow layout space only. It contains no ad-serving script or network request. Dashed labels appear only in development preview; production retains the reserved dimensions.
 - Replace only the explicit launch placeholders in the launch checklist. Do not activate analytics or advertising until account approval, privacy disclosures, and any required user controls are ready.
 - Reuse the existing `ToolLayout`, form/result primitives, `ToolArticle`, `GrowthChart`, and calculator engines; use semantic design tokens and keep all calculations in-browser.

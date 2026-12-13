@@ -7,7 +7,7 @@ const contentRoutes = ['/about/', '/contact/', '/privacy-policy/', '/terms-discl
 const routes = ['/', ...tools.map((tool) => tool.href), ...contentRoutes];
 const normalize = (text: string | null) => (text ?? '').replace(/\s+/g, ' ').trim();
 
-test('23 canonical metadata records are unique, complete, and agree with the 23-URL sitemap', async ({ request }) => {
+test('24 canonical metadata records are unique, complete, and agree with the 24-URL sitemap', async ({ request }) => {
   const metas = [];
   const decode = (text: string) => text.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
   for (const route of routes) {
@@ -39,13 +39,13 @@ test('23 canonical metadata records are unique, complete, and agree with the 23-
     for (const raw of data) expect(() => JSON.parse(raw)).not.toThrow();
     metas.push({ route, title, titleLength: title.length, description, descriptionLength: description.length, canonical });
   }
-  expect(new Set(metas.map((item) => item.title)).size).toBe(23);
-  expect(new Set(metas.map((item) => item.description)).size).toBe(23);
+  expect(new Set(metas.map((item) => item.title)).size).toBe(routes.length);
+  expect(new Set(metas.map((item) => item.description)).size).toBe(routes.length);
   await writeFile('audit/step-7/meta-audit.json', `${JSON.stringify(metas, null, 2)}\n`);
 
   const xml = await (await request.get(`${origin}/sitemap.xml`)).text();
   const sitemap = [...xml.matchAll(/<url>\s*<loc>(.*?)<\/loc>\s*<lastmod>(.*?)<\/lastmod>\s*<\/url>/gs)].map((match) => ({ url: match[1]!, lastmod: match[2]! }));
-  expect(sitemap).toHaveLength(23);
+  expect(sitemap).toHaveLength(24);
   expect(sitemap.map((item) => new URL(item.url).pathname).sort()).toEqual(routes.sort());
   expect(sitemap.every((item) => item.lastmod === '2026-12-12')).toBe(true);
   expect(xml).toContain('http://www.sitemaps.org/schemas/sitemap/0.9');

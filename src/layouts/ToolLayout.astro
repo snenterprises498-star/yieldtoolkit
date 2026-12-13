@@ -3,6 +3,7 @@ import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { breadcrumbSchema, faqPageSchema, type SchemaFaq } from '../data/structured-data';
+import { tools } from '../data/site';
 import '../styles/tool.css';
 
 interface Props {
@@ -16,6 +17,7 @@ interface Props {
   lastUpdated: string;
   pathname: string;
   schemaFaqs: SchemaFaq[];
+  schemaExtras?: Record<string, unknown>[];
 }
 
 const {
@@ -29,9 +31,10 @@ const {
   lastUpdated,
   pathname,
   schemaFaqs,
+  schemaExtras = [],
 } = Astro.props;
 
-const jsonLd = [faqPageSchema(schemaFaqs), breadcrumbSchema(h1, pathname)];
+const jsonLd = [faqPageSchema(schemaFaqs), breadcrumbSchema(h1, pathname), ...schemaExtras];
 ---
 
 <BaseLayout title={seoTitle} titleIsComplete={true} description={metaDescription} pathname={pathname} jsonLd={jsonLd}>
@@ -45,7 +48,7 @@ const jsonLd = [faqPageSchema(schemaFaqs), breadcrumbSchema(h1, pathname)];
         <AdSlot slotName="tool-top" minHeight={90} />
       </div>
       <dl class="tool-hero__facts" aria-label="Calculator facts">
-        <div><dt>Tool</dt><dd>{toolNumber} of 15</dd></div>
+        <div><dt>Tool</dt><dd>{toolNumber} of {tools.length}</dd></div>
         <div><dt>Currency</dt><dd>USD</dd></div>
         <div><dt>Privacy</dt><dd>Runs in your browser</dd></div>
         <div><dt>Data last updated</dt><dd>{lastUpdated}</dd></div>

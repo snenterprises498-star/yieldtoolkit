@@ -10,6 +10,7 @@
 
 | Category | Check | Result | Evidence pointer |
 |---|---|---|---|
+| Tool 16 | Dividend Calculator page, FAQ/software schema, responsive behavior, and binding cases A–E — PASS + evidence | **PASS** | `audit/step-10/dividend-calculator.md`; unit and Playwright tests |
 | A · Formula | Full unit suite: 75/75 tests across 16 files. | **PASS** | `audit/step-8/unit-tests.log` |
 | A · Formula | Independent spreadsheet-style recomputation of the five requested default outputs; displayed results match exactly. | **PASS** | `audit/step-8/formula-cross-check.json`; worked arithmetic below |
 | B · Edge cases | Blank required input across all 15 tools: friendly inline validation; no NaN/Infinity or page errors. | **PASS** | `audit/step-8/edge-case-sweep.json` — 15/15 |
@@ -43,7 +44,7 @@
 | G · Handoff | README includes architecture, how to run, and complete launch checklist for GSC, Bing, ads.txt, GA4, contact, domain, Cloudflare, and AdSense timing. | **PASS** | `README.md` |
 | G · Handoff | QA-REPORT.md contains evidence-linked checklist, audit tables, follow-ups, and full project file tree. | **PASS** | `QA-REPORT.md` |
 
-**Checklist pass-rate: 32/32 = 100%.**
+**Checklist pass-rate: 33/33 = 100% (includes Tool 16).**
 
 ## A. Independent formula verification
 
@@ -1147,6 +1148,9 @@ src/lib/calculators/compound-interest.ts
 src/lib/calculators/dca-view.ts
 src/lib/calculators/dca.test.ts
 src/lib/calculators/dca.ts
+src/lib/calculators/dividend-calculator-view.ts
+src/lib/calculators/dividend-calculator.test.ts
+src/lib/calculators/dividend-calculator.ts
 src/lib/calculators/dividend-growth-view.ts
 src/lib/calculators/dividend-growth.test.ts
 src/lib/calculators/dividend-growth.ts
@@ -1193,6 +1197,7 @@ src/pages/capital-gains-calculator/index.astro
 src/pages/compound-interest-calculator/index.astro
 src/pages/contact/index.astro
 src/pages/dca-calculator/index.astro
+src/pages/dividend-calculator.astro
 src/pages/dividend-growth-calculator/index.astro
 src/pages/dividend-nest-egg-calculator/index.astro
 src/pages/drip-calculator/index.astro
@@ -1214,6 +1219,7 @@ src/scripts/average-cost-calculator.ts
 src/scripts/capital-gains-calculator.ts
 src/scripts/compound-interest-calculator.ts
 src/scripts/dca-calculator.ts
+src/scripts/dividend-calculator.ts
 src/scripts/dividend-growth-calculator.ts
 src/scripts/dividend-nest-egg-calculator.ts
 src/scripts/drip-calculator.ts
@@ -1236,6 +1242,7 @@ src/styles/tokens.css
 src/styles/tool.css
 tests/audit-utils.ts
 tests/content-pages.spec.ts
+tests/dividend-calculator.spec.ts
 tests/foundation.spec.ts
 tests/schd.spec.ts
 tests/seo-ads.spec.ts

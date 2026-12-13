@@ -49,6 +49,22 @@ export function renderCalculatorView(root: HTMLElement, view: CalculatorViewMode
     const key = row.dataset.resultRow!;
     row.hidden = !(view.rowVisibility?.[key] ?? true);
   });
+  const yearlyTable = document.querySelector<HTMLTableSectionElement>('[data-yearly-table]');
+  if (yearlyTable && view.yearlyRows) {
+    const yearLabel = document.querySelector<HTMLElement>('[data-result-value="years-selected"]');
+    if (yearLabel && view.values['years-selected']) yearLabel.textContent = view.values['years-selected'];
+    const fragment = document.createDocumentFragment();
+    for (const row of view.yearlyRows) {
+      const tr = document.createElement('tr');
+      for (const key of ['year', 'index', 'income', 'cumulative']) {
+        const cell = document.createElement('td');
+        cell.textContent = row[key] ?? '';
+        tr.append(cell);
+      }
+      fragment.append(tr);
+    }
+    yearlyTable.replaceChildren(fragment);
+  }
   const chart = root.querySelector<HTMLElement>('[data-growth-chart]');
   if (chart && view.chart) updateGrowthChart(chart, view.chart);
 }

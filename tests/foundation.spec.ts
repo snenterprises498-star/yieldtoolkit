@@ -68,10 +68,10 @@ test.beforeAll(async () => {
   await mkdir(auditDir, { recursive: true });
 });
 
-test('site map integrity: 15 dropdown tools, 23 unique footer destinations, required home sections', async ({ page }) => {
-  expect(tools).toHaveLength(15);
-  expect(allSitemapUrls).toHaveLength(23);
-  expect(new Set(allSitemapUrls).size).toBe(23);
+test('site map integrity: 16 dropdown tools, 24 unique footer destinations, required home sections', async ({ page }) => {
+  expect(tools).toHaveLength(16);
+  expect(allSitemapUrls).toHaveLength(24);
+  expect(new Set(allSitemapUrls).size).toBe(24);
 
   await page.goto('/');
   await page.locator('.nav-dropdown--tools > summary').click();
@@ -86,7 +86,7 @@ test('site map integrity: 15 dropdown tools, 23 unique footer destinations, requ
   const uniqueDropdownUrls = [...new Set(dropdownUrls)];
   const uniqueFooterUrls = [...new Set(footerUrls)];
 
-  expect(dropdownUrls).toHaveLength(15);
+  expect(dropdownUrls).toHaveLength(16);
   expect(uniqueDropdownUrls.sort()).toEqual(tools.map((tool) => tool.href).sort());
   expect(allSitemapUrls.filter((url) => !uniqueFooterUrls.includes(url))).toEqual([]);
 
@@ -95,7 +95,7 @@ test('site map integrity: 15 dropdown tools, 23 unique footer destinations, requ
     '100% free · No signup · Runs in your browser · Educational only — not financial advice',
   );
   await expect(page.locator('.step')).toHaveCount(3);
-  await expect(page.locator('.tool-index__item')).toHaveCount(15);
+  await expect(page.locator('.tool-index__item')).toHaveCount(16);
   await expect(page.locator('.guide-entry')).toHaveCount(2);
   await expect(page.locator('.footer__bottom')).toContainText(
     'Not financial advice · Educational only · © 2026 YieldToolkit',
@@ -240,7 +240,7 @@ test('320 / 768 / 1440 / 1920 layouts have no horizontal overflow, header overla
       if (width < 1024) {
         await page.locator('[data-menu-toggle]').click();
         await page.locator('.mobile-nav__group').first().locator('summary').click();
-        await expect(page.locator('.mobile-nav__tool-group a')).toHaveCount(15);
+        await expect(page.locator('.mobile-nav__tool-group a')).toHaveCount(16);
         menuSnapshot = await layoutSnapshot(page);
         menuSmallTargets = await undersizedTargets(page);
         expect((menuSnapshot as Awaited<ReturnType<typeof layoutSnapshot>>).horizontalOverflow).toBe(false);
@@ -330,7 +330,7 @@ test('axe WCAG A/AA scans pass for full pages and open menus in both themes', as
   evidence.axe = scans;
 });
 
-test('step discipline: homepage, Tools 1–15, and all seven Step 6 content routes are live', async ({ page }) => {
+test('step discipline: homepage, Tools 1–16, and all seven Step 6 content routes are live', async ({ page }) => {
   const pageFiles = await readdir(path.resolve('src/pages'), { recursive: true });
   const routes = pageFiles.filter((file) => file !== '404.astro' && /\.(astro|md|mdx|ts|js)$/.test(file)).sort();
   expect(routes).toEqual([
@@ -340,6 +340,7 @@ test('step discipline: homepage, Tools 1–15, and all seven Step 6 content rout
     'capital-gains-calculator/index.astro',
     'compound-interest-calculator/index.astro',
     'dca-calculator/index.astro',
+    'dividend-calculator.astro',
     'dividend-growth-calculator/index.astro',
     'dividend-nest-egg-calculator/index.astro',
     'drip-calculator/index.astro',
@@ -358,14 +359,14 @@ test('step discipline: homepage, Tools 1–15, and all seven Step 6 content rout
     'single-stock-dividend-calculator/index.astro',
     'terms-disclaimer/index.astro',
   ].sort());
-  expect(tools.filter(isToolLive)).toHaveLength(15);
+  expect(tools.filter(isToolLive)).toHaveLength(16);
   expect(tools.filter((tool) => !isToolLive(tool))).toHaveLength(0);
 
   await page.goto('/');
   await expect(page.locator('form')).toHaveCount(0);
   await expect(page.locator('ins.adsbygoogle, script[src*="adsbygoogle"]')).toHaveCount(0);
   await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(2);
-  await expect(page.locator('.tool-index__entry[href]')).toHaveCount(15);
+  await expect(page.locator('.tool-index__entry[href]')).toHaveCount(16);
   await expect(page.locator('.tool-index__status, .remaining-tools li')).toHaveCount(0);
 
   const contentRoutes = ['/about/','/contact/','/privacy-policy/','/terms-disclaimer/','/faq/','/guides/dividend-calculators-how-to/','/guides/schd-dividend-investing-basics/'];

@@ -12,6 +12,7 @@ export interface CalculatorViewModel {
   fieldVisibility?: Record<string, boolean>;
   /** Conditional result rows, keyed by data-result-row. */
   rowVisibility?: Record<string, boolean>;
+  yearlyRows?: Array<Record<string, string>>;
   chart?: GrowthChartInput;
   copyText: string;
 }

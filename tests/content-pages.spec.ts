@@ -23,7 +23,7 @@ const monitors: PageMonitor[] = [];
 test.beforeAll(async () => { await mkdir(auditDir, { recursive: true }); });
 test.beforeEach(({ page }) => { monitors.push(monitorPage(page)); });
 
-test('all 23 routes are live, all internal links resolve, and every route is reachable from the homepage', async ({ page, request }) => {
+test('all 24 routes are live, all internal links resolve, and every route is reachable from the homepage', async ({ page, request }) => {
   test.setTimeout(240_000);
   const statuses: Record<string, number> = {};
   for (const route of liveRoutes) {
@@ -38,8 +38,13 @@ test('all 23 routes are live, all internal links resolve, and every route is rea
     await page.goto(tool.href);
     const words = await page.locator('[data-tool-article]').evaluate((article) => (article.textContent ?? '').trim().split(/\s+/).filter(Boolean).length);
     toolArticleWords[tool.href] = words;
-    expect(words, `${tool.href} word count`).toBeGreaterThanOrEqual(400);
-    expect(words, `${tool.href} word count`).toBeLessThanOrEqual(800);
+    if (tool.href === '/dividend-calculator/') {
+      expect(words, `${tool.href} word count`).toBeGreaterThanOrEqual(1400);
+      expect(words, `${tool.href} word count`).toBeLessThanOrEqual(1700);
+    } else {
+      expect(words, `${tool.href} word count`).toBeGreaterThanOrEqual(400);
+      expect(words, `${tool.href} word count`).toBeLessThanOrEqual(800);
+    }
     expect(await page.locator('.related-tools a').count(), `${tool.href} related tools`).toBeGreaterThanOrEqual(2);
     expect(await page.locator('.related-guides a').count(), `${tool.href} guide links`).toBeGreaterThanOrEqual(1);
   }
@@ -72,7 +77,7 @@ test('all 23 routes are live, all internal links resolve, and every route is rea
   }
   for (const route of liveRoutes) expect(distance.has(route), `${route} is reachable from home`).toBe(true);
   expect(Math.max(...distance.values())).toBeLessThanOrEqual(3);
-  evidence.routeSmoke = { statuses, toolArticleWords, all23Return200: Object.values(statuses).every((status) => status === 200), internalLinksChecked: Object.values(linksByRoute).reduce((sum, links) => sum + links.length, 0), linksByRoute, homeDepths: Object.fromEntries(distance), maximumHomeDepth: Math.max(...distance.values()) };
+  evidence.routeSmoke = { statuses, toolArticleWords, all24Return200: Object.values(statuses).every((status) => status === 200), internalLinksChecked: Object.values(linksByRoute).reduce((sum, links) => sum + links.length, 0), linksByRoute, homeDepths: Object.fromEntries(distance), maximumHomeDepth: Math.max(...distance.values()) };
 });
 
 test('content-page titles, metadata, word counts, disclaimers, contact form, and privacy promises are accurate', async ({ page }) => {
@@ -120,11 +125,11 @@ test('content-page titles, metadata, word counts, disclaimers, contact form, and
   await expect(page.locator('[data-content-article]')).toContainText('YieldToolkit.com is an independent educational website. It is not affiliated with, endorsed by, or connected to Charles Schwab, Schwab Asset Management, or any other fund issuer.');
   await expect(page.locator('[data-content-article]')).toContainText('not a broker, dealer');
   await page.goto('/faq/');
-  await expect(page.locator('details.faq-item')).toHaveCount(12);
-  evidence.contentChecks = { wordCounts, faqCount: 12, guideMinimum: 1200, guideMaximum: 2000, aboutCredentialsReview: 'No claimed professional credentials or fabricated years/statistics; editorial process and display-ad model are stated plainly.', contactMailto: true, privacyCurrentStatus: true, termsNonAffiliationExact: true };
+  await expect(page.locator('details.faq-item')).toHaveCount(13);
+  evidence.contentChecks = { wordCounts, faqCount: 13, guideMinimum: 1200, guideMaximum: 2000, aboutCredentialsReview: 'No claimed professional credentials or fabricated years/statistics; editorial process and display-ad model are stated plainly.', contactMailto: true, privacyCurrentStatus: true, termsNonAffiliationExact: true };
 });
 
-test('homepage has the final value proposition, trust bar, how-it-works, organized 15-tool groups, guides, about strip, and CTA', async ({ page }) => {
+test('homepage has the final value proposition, trust bar, how-it-works, organized 16-tool groups, guides, about strip, and CTA', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Dividend planning, down to the dollar.');
   await expect(page.locator('.trust-bar')).toContainText('100% free');
@@ -136,12 +141,12 @@ test('homepage has the final value proposition, trust bar, how-it-works, organiz
   await expect(page.locator('.tool-group').nth(0)).toContainText('Dividend Income');
   await expect(page.locator('.tool-group').nth(1)).toContainText('Growth & Compound');
   await expect(page.locator('.tool-group').nth(2)).toContainText('Retirement');
-  await expect(page.locator('.tool-index__entry[href]')).toHaveCount(15);
+  await expect(page.locator('.tool-index__entry[href]')).toHaveCount(16);
   await expect(page.locator('.guide-entry')).toHaveCount(2);
   await expect(page.locator('.principles__proof a[href="/about/"]')).toBeVisible();
   await expect(page.locator('.home-cta')).toBeVisible();
   await expect(page.locator('.tool-index__status, .remaining-tools li')).toHaveCount(0);
-  evidence.homepage = { valueProposition: true, trustBar: true, steps: 3, groups: ['Dividend Income', 'Growth & Compound', 'Retirement'], tools: 15, featuredGuides: 2, aboutTrustLink: true, finalCta: true };
+  evidence.homepage = { valueProposition: true, trustBar: true, steps: 3, groups: ['Dividend Income', 'Growth & Compound', 'Retirement'], tools: 16, featuredGuides: 2, aboutTrustLink: true, finalCta: true };
 });
 
 test('content pages and final homepage at 320, 768, 1440 in light and dark; 48 captures, no overflow', async ({ page }) => {

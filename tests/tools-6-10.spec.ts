@@ -473,15 +473,15 @@ test('all five tools use the shared selection-based Copy fallback and remove its
   evidence.clipboardFallback = fallbackEvidence;
 });
 
-test('SSR content, formula examples, reciprocal clusters, fifteen-tool sitemap, and FAQ schema', async ({ page }) => {
+test('SSR content, formula examples, reciprocal clusters, sixteen-tool sitemap, and FAQ schema', async ({ page }) => {
   test.setTimeout(180_000);
   const contentEvidence: Array<Record<string, unknown>> = [];
   const graph: Record<string, string[]> = {
-    '/schd-dividend-calculator/': ['/drip-calculator/', '/dividend-growth-calculator/'],
-    '/drip-calculator/': ['/schd-dividend-calculator/', '/dividend-growth-calculator/'],
-    '/monthly-dividend-income-calculator/': ['/portfolio-dividend-yield-calculator/', '/single-stock-dividend-calculator/', '/dividend-nest-egg-calculator/'],
-    '/portfolio-dividend-yield-calculator/': ['/monthly-dividend-income-calculator/', '/single-stock-dividend-calculator/'],
-    '/single-stock-dividend-calculator/': ['/monthly-dividend-income-calculator/', '/portfolio-dividend-yield-calculator/', '/average-cost-calculator/', '/capital-gains-calculator/'],
+    '/schd-dividend-calculator/': ['/drip-calculator/', '/dividend-growth-calculator/', '/dividend-calculator/'],
+    '/drip-calculator/': ['/schd-dividend-calculator/', '/dividend-growth-calculator/', '/dividend-calculator/'],
+    '/monthly-dividend-income-calculator/': ['/portfolio-dividend-yield-calculator/', '/single-stock-dividend-calculator/', '/dividend-nest-egg-calculator/', '/dividend-calculator/'],
+    '/portfolio-dividend-yield-calculator/': ['/monthly-dividend-income-calculator/', '/single-stock-dividend-calculator/', '/dividend-calculator/'],
+    '/single-stock-dividend-calculator/': ['/monthly-dividend-income-calculator/', '/portfolio-dividend-yield-calculator/', '/average-cost-calculator/', '/capital-gains-calculator/', '/dividend-calculator/'],
     '/compound-interest-calculator/': ['/dca-calculator/', '/real-return-calculator/'],
     '/dca-calculator/': ['/compound-interest-calculator/', '/real-return-calculator/'],
     '/fire-calculator/': ['/safe-withdrawal-rate-calculator/', '/401k-calculator/', '/dividend-nest-egg-calculator/'],
@@ -490,16 +490,17 @@ test('SSR content, formula examples, reciprocal clusters, fifteen-tool sitemap, 
     '/dividend-nest-egg-calculator/': ['/monthly-dividend-income-calculator/', '/fire-calculator/', '/dividend-growth-calculator/'],
     '/401k-calculator/': ['/fire-calculator/', '/safe-withdrawal-rate-calculator/'],
     '/real-return-calculator/': ['/compound-interest-calculator/', '/dca-calculator/'],
-    '/dividend-growth-calculator/': ['/schd-dividend-calculator/', '/dividend-nest-egg-calculator/', '/drip-calculator/'],
+    '/dividend-growth-calculator/': ['/schd-dividend-calculator/', '/dividend-nest-egg-calculator/', '/drip-calculator/', '/dividend-calculator/'],
     '/capital-gains-calculator/': ['/single-stock-dividend-calculator/', '/average-cost-calculator/'],
+    '/dividend-calculator/': ['/dividend-growth-calculator/', '/drip-calculator/', '/single-stock-dividend-calculator/'],
   };
 
   await page.goto('/');
-  await expect(page.locator('.tool-index__item')).toHaveCount(15);
-  await expect(page.locator('.tool-index__entry[href]')).toHaveCount(15);
+  await expect(page.locator('.tool-index__item')).toHaveCount(16);
+  await expect(page.locator('.tool-index__entry[href]')).toHaveCount(16);
   await expect(page.locator('.remaining-tools li')).toHaveCount(0);
-  await expect(page.locator('#featured-tools')).toContainText('15 live');
-  await expect(page.locator('#featured-tools')).toContainText('All 15 calculators are ready to use.');
+  await expect(page.locator('#featured-tools')).toContainText('16 live');
+  await expect(page.locator('#featured-tools')).toContainText('All 16 calculators are ready to use.');
   const homeHrefs = await page.locator('.tool-index__entry[href]').evaluateAll((links) => links.map((link) => link.getAttribute('href')!));
   expect(homeHrefs.sort()).toEqual(Object.keys(graph).sort());
 

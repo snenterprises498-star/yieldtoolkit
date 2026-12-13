@@ -49,6 +49,9 @@ async function initializeCalculator(toolId: string): Promise<void> {
     case 'capital-gains':
       (await import('./capital-gains-calculator')).initializeCapitalGainsCalculators();
       return;
+    case 'dividend-calculator':
+      (await import('./dividend-calculator')).initializeDividendCalculators();
+      return;
     default:
       return;
   }

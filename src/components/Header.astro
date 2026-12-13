@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import { guides, isToolLive, toolCategories, toolsByCategory } from '../data/site';
+import { guides, isToolLive, toolCategories, tools, toolsByCategory } from '../data/site';
 ---
 
 <header class="site-header" data-site-header>
@@ -15,7 +15,7 @@ import { guides, isToolLive, toolCategories, toolsByCategory } from '../data/sit
       <details class="nav-dropdown nav-dropdown--tools" data-nav-dropdown>
         <summary class="nav-link">
           <span>Tools</span>
-          <span class="nav-link__count">15<span class="visually-hidden"> calculators</span></span>
+          <span class="nav-link__count">{tools.length}<span class="visually-hidden"> calculators</span></span>
           <Icon name="chevron-down" size={16} class="nav-link__chevron" />
         </summary>
         <div class="mega-menu">
@@ -91,7 +91,7 @@ import { guides, isToolLive, toolCategories, toolsByCategory } from '../data/sit
     <nav class="mobile-nav__inner" aria-label="Mobile navigation">
       <details class="mobile-nav__group">
         <summary class="mobile-nav__summary">
-          <span>Calculators <small>15 tools</small></span>
+          <span>Calculators <small>{tools.length} tools</small></span>
           <span class="mobile-nav__plus"><Icon name="plus" size={20} /></span>
         </summary>
         <div class="mobile-nav__content">

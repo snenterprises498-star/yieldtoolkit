@@ -18,7 +18,7 @@ const pages = [
     h1: 'DRIP Calculator',
     primary: '$5,592.18',
     example: '$519.94',
-    related: ['/schd-dividend-calculator/', '/dividend-growth-calculator/'],
+    related: ['/schd-dividend-calculator/', '/dividend-growth-calculator/', '/dividend-calculator/'],
   },
   {
     id: 'monthly-income',
@@ -27,7 +27,7 @@ const pages = [
     h1: 'Monthly Dividend Income Calculator',
     primary: '$150,000.00',
     example: '$150,000',
-    related: ['/portfolio-dividend-yield-calculator/', '/single-stock-dividend-calculator/', '/dividend-nest-egg-calculator/'],
+    related: ['/portfolio-dividend-yield-calculator/', '/single-stock-dividend-calculator/', '/dividend-nest-egg-calculator/', '/dividend-calculator/'],
   },
   {
     id: 'portfolio-yield',
@@ -36,7 +36,7 @@ const pages = [
     h1: 'Portfolio Dividend Yield Calculator',
     primary: '4.00%',
     example: '3.43%',
-    related: ['/monthly-dividend-income-calculator/', '/single-stock-dividend-calculator/'],
+    related: ['/monthly-dividend-income-calculator/', '/single-stock-dividend-calculator/', '/dividend-calculator/'],
   },
   {
     id: 'single-stock',
@@ -45,7 +45,7 @@ const pages = [
     h1: 'Single Stock Dividend Calculator',
     primary: '$400.00',
     example: '$40.00',
-    related: ['/monthly-dividend-income-calculator/', '/portfolio-dividend-yield-calculator/', '/average-cost-calculator/', '/capital-gains-calculator/'],
+    related: ['/monthly-dividend-income-calculator/', '/portfolio-dividend-yield-calculator/', '/average-cost-calculator/', '/capital-gains-calculator/', '/dividend-calculator/'],
   },
 ] as const;
 
@@ -264,14 +264,14 @@ test('all four tools use the shared selection-based Copy fallback and remove its
   evidence.clipboardFallback = fallbackEvidence;
 });
 
-test('content, cluster cross-links, homepage reachability, and fifteen-tool sitemap leave no orphan tools', async ({ page }) => {
+test('content, cluster cross-links, homepage reachability, and sixteen-tool sitemap leaves no orphan tools', async ({ page }) => {
   test.setTimeout(180_000);
   const contentEvidence: Array<Record<string, unknown>> = [];
   const graph = new Map<string, string[]>([['/schd-dividend-calculator/', ['/drip-calculator/', '/dividend-growth-calculator/']]]);
   for (const config of pages) graph.set(config.path, [...config.related]);
 
   await page.goto('/');
-  await expect(page.locator('.tool-index__entry[href]')).toHaveCount(15);
+  await expect(page.locator('.tool-index__entry[href]')).toHaveCount(16);
   const homeHrefs = await page.locator('.tool-index__entry[href]').evaluateAll((links) => links.map((link) => link.getAttribute('href')!));
   for (const href of graph.keys()) expect(homeHrefs).toContain(href);
 
