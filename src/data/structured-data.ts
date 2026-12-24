@@ -34,7 +34,7 @@ export function calculatorSchema({ name, description, pathname, updated }: { nam
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     dateModified: updated,
-    author: { '@type': 'Person', name: AUTHOR.name, url: new URL('/about/', SITE.url).toString() },
+    author: PUBLISHER,
   };
 }
 
@@ -50,18 +50,11 @@ export function faqPageSchema(faqs: SchemaFaq[]) {
   };
 }
 
-export const AUTHOR = {
-  '@type': 'Person',
-  name: 'Imran Quraishi',
-  jobTitle: 'Founder & Editor',
-  worksFor: { '@type': 'Organization', name: 'YieldToolkit' },
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Kanpur',
-    addressRegion: 'Uttar Pradesh',
-    postalCode: '208013',
-    addressCountry: 'IN',
-  },
+export const PUBLISHER = {
+  '@type': 'Organization',
+  name: 'YieldToolkit',
+  url: siteRoot,
+  email: 'hello@yieldtoolkit.com',
 } as const;
 
 export function articleSchema({ headline, description, pathname }: { headline: string; description: string; pathname: string }) {
@@ -71,7 +64,7 @@ export function articleSchema({ headline, description, pathname }: { headline: s
     '@type': 'Article',
     headline,
     description,
-    author: AUTHOR,
+    author: PUBLISHER,
     datePublished: '2026-12-12',
     dateModified: SITE_REVIEWED,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
@@ -88,11 +81,11 @@ export function aboutPageSchemas(pathname: string) {
       name: 'About YieldToolkit',
       url,
       about: { '@type': 'Organization', name: 'YieldToolkit', url: siteRoot },
-      mainEntity: AUTHOR,
+      mainEntity: PUBLISHER,
     },
     {
       '@context': 'https://schema.org',
-      ...AUTHOR,
+      ...PUBLISHER,
       url: siteRoot,
     },
   ];

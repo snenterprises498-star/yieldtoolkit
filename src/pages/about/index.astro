@@ -4,10 +4,10 @@ import { aboutPageSchemas, breadcrumbSchema } from '../../data/structured-data';
 import { tools } from '../../data/site';
 const jsonLd = [breadcrumbSchema('About YieldToolkit', '/about/'), ...aboutPageSchemas('/about/')];
 ---
-<ContentPage seoTitle="About YieldToolkit: Who Runs It and How It Works" description="Who is behind YieldToolkit, where the payouts and tax limits come from, how the calculators are checked and how the site makes money." heading="About YieldToolkit" intro={`${tools.length} free calculators for dividends, investing and retirement, run by Imran Quraishi.`} pathname="/about/" jsonLd={jsonLd}>
+<ContentPage seoTitle="About YieldToolkit: Who Runs It and How It Works" description="Who is behind YieldToolkit, where the payouts and tax limits come from, how the calculators are checked and how the site makes money." heading="About YieldToolkit" intro={`${tools.length} free calculators for dividends, investing and retirement, published and maintained by YieldToolkit.`} pathname="/about/" jsonLd={jsonLd}>
   <section>
-    <h2>Who runs this site</h2>
-    <p>My name is Imran Quraishi and I run YieldToolkit from Kanpur, India. I am not a financial advisor and I do not claim a CFA or CPA. What I can offer is careful arithmetic, sources you can open, and pages that say what they leave out.</p>
+    <h2>Who publishes this site</h2>
+    <p>YieldToolkit is an independent publisher, not a financial advisor, broker or tax adviser, and nothing on the site is personal financial advice. The aim is narrower and more useful: clear arithmetic, sources you can open, and pages that say what they leave out.</p>
     <p>The calculators are written for US investors. Amounts are in dollars and the tax rules are American.</p>
   </section>
   <section>
@@ -18,7 +18,7 @@ const jsonLd = [breadcrumbSchema('About YieldToolkit', '/about/'), ...aboutPageS
   <section>
     <h2>How a calculator is checked</h2>
     <p>Every formula is tested against examples that were worked out separately, and against odd cases such as zero years, a falling price or an empty box. These tests run again whenever something on the site changes. The examples in the text use the same code as the calculator, so the two cannot disagree.</p>
-    <p>Mistakes are still possible. If a result looks wrong, <a href="/contact/">send me the numbers you typed</a>. Corrections get fixed on the page and the date at the top changes.</p>
+    <p>Mistakes are still possible. If a result looks wrong, send the calculator name and the numbers you typed through the <a href="/contact/">contact page</a>. Corrections get fixed on the page and the date at the top changes.</p>
   </section>
   <section>
     <h2>How the site makes money</h2>
@@ -26,6 +26,6 @@ const jsonLd = [breadcrumbSchema('About YieldToolkit', '/about/'), ...aboutPageS
   </section>
   <section>
     <h2>Your numbers stay with you</h2>
-    <p>The calculators run in your browser. What you type is not sent to me or saved. The <a href="/privacy-policy/">privacy policy</a> explains what Google Analytics and ads do collect.</p>
+    <p>The calculators run in your browser. What you type is not sent to YieldToolkit or saved. The <a href="/privacy-policy/">privacy policy</a> explains what Google Analytics and ads do collect.</p>
   </section>
 </ContentPage>
