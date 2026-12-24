@@ -1,0 +1,51 @@
+name: Payout data
+
+# Checks the fund companies' pages on weekday evenings (US time) and commits new payouts.
+# Cloudflare Pages rebuilds the site after each commit.
+on:
+  schedule:
+    - cron: '30 23 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - id: payouts
+        run: node scripts/update-payouts.mjs
+      - id: changed
+        run: |
+          if git diff --quiet src/data/funds.json; then echo "yes=false" >> "$GITHUB_OUTPUT"; else echo "yes=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Test and build with the new data
+        if: steps.changed.outputs.yes == 'true'
+        run: |
+          npm ci
+          npm run test
+          npm run build
+      - name: Commit
+        if: steps.changed.outputs.yes == 'true'
+        env:
+          MESSAGE: ${{ steps.payouts.outputs.message }}
+        run: |
+          git config user.name "payout-data"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "$MESSAGE" src/data/funds.json
+          git push
+      - name: Open an issue when something needs a person
+        if: steps.payouts.outputs.todo != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TODO: ${{ steps.payouts.outputs.todo }}
+        run: |
+          open=$(gh issue list --state open --search "Payout data needs a look in:title" --json number --jq length)
+          if [ "$open" = "0" ]; then gh issue create --title "Payout data needs a look" --body "$TODO"; fi
