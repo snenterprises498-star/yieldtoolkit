@@ -1,0 +1,69 @@
+---
+import CalculatorPage from '../../layouts/CalculatorPage.astro';
+import Sources from '../../components/Sources.astro';
+import Table from '../../components/Table.astro';
+import { fundPage } from '../../data/fund-page';
+import { formatDate, formatPayout, funds, payoutRange, sharesForMonthlyIncome, trailingPayout, trailingYield, type Fund } from '../../data/funds';
+import { related } from '../../data/site';
+import { formatCurrency, formatNumber, formatPercent } from '../../lib/format';
+
+const page = fundPage({
+  ticker: 'JEPI', pathname: '/jepi-dividend-calculator/', start: { price: '1', payout: '0' },
+  presets: [{ label: 'Price up 1%, payout flat', values: { price: '1', payout: '0' } }, { label: 'Nothing changes', values: { price: '0', payout: '0' } }, { label: 'Payouts drop 5% a year', values: { price: '0', payout: '-5' } }],
+});
+const { fund, total } = page;
+const { low, high } = payoutRange(fund);
+const five = page.forIncome(500);
+const hundredK = 100000 / fund.price;
+const side = (item: Fund) => [formatPercent(trailingYield(item)), formatCurrency(100000 / item.price * trailingPayout(item) / 12, 0), formatCurrency(sharesForMonthlyIncome(item, 1000).cost, 0), `${item.expenseRatio}%`];
+const jepq = side(funds.JEPQ);
+const jepi = side(fund);
+const faqs = [
+  { question: 'How many shares of JEPI do I need for $500 a month?', answer: `About ${formatNumber(five.shares)} shares, which cost ${formatCurrency(five.cost, 0)} at ${page.priceText}. That uses the average of the last 12 payouts.` },
+  { question: 'How much would $100,000 in JEPI pay?', answer: `Around ${formatCurrency(hundredK * total, 0)} a year, or ${formatCurrency(hundredK * total / 12, 0)} a month on average. The lowest month of the past year would have paid ${formatCurrency(hundredK * low.amount, 0)}.` },
+  { question: 'Does JEPI pay every month?', answer: 'Yes, normally with an ex-date on the first business day of the month and the cash a couple of days later. The amount is different every time.' },
+  { question: 'Can JEPI lose money?', answer: 'Yes. It owns stocks. In 2022 the share price fell about 14% and the payouts, large as they were that year, did not cover the drop.' },
+  { question: 'Is JEPI a replacement for bonds?', answer: 'Not really. It has moved less than the S&P 500, but it still falls when stocks fall. A bond pays a fixed amount and gives your money back on a set date. JEPI does neither.' },
+];
+---
+
+<CalculatorPage
+  {...page.props}
+  seoTitle="JEPI Dividend Calculator: Monthly Income & Shares Needed"
+  h1="JEPI Dividend Calculator"
+  description="Enter dollars or shares to see your average JEPI income per month and what each payout has really been."
+  metaDescription="Calculate JEPI monthly dividend income, yield and shares needed for $500 or $1,000 a month. Uses the last 12 payouts, all listed with dates."
+  faqTitle="JEPI questions"
+  faqs={faqs}
+  related={related('/jepq-dividend-calculator/', '/spyi-dividend-calculator/', '/live-off-dividends-calculator/', '/dividend-calculator/')}
+>
+  <section>
+    <h2>How many shares of JEPI for the income you want</h2>
+    <Table caption="JEPI shares and cost for a monthly income" head={['Income a month', 'JEPI shares', `Cost at ${page.priceText}`]} rows={page.incomeRows([100, 250, 500, 1000, 2000, 5000])} />
+    <p>The table spreads the last 12 payouts evenly. They were not even: {formatPayout(low.amount)} in the leanest month and {formatPayout(high.amount)} in the best. If you need $500 every single month, buy for the lean month: {formatNumber(Math.ceil(500 / low.amount))} shares, not {formatNumber(five.shares)}.</p>
+  </section>
+  <section>
+    <h2>JEPI dividend history</h2>
+    <Table caption="Last 12 JEPI payouts" head={['Ex-date', 'Paid', 'Per share']} rows={page.payoutRows(12)} />
+    <p>Those 12 add up to {page.totalText}, or {page.yieldText} of the {page.priceText} share price. Go back further and the swings are wider. JEPI paid about $6.25 a share in 2022, a frightening year for stocks, and about $4.25 in 2024, a calm one. A high payout year was not a good year to own it.</p>
+  </section>
+  <section>
+    <h2>JEPI or JEPQ</h2>
+    <Table caption="JEPI and JEPQ side by side" head={['', 'JEPI', 'JEPQ']} rows={['Yield', '$100,000 pays per month', 'Money for $1,000 a month', 'Yearly fee'].map((name, index) => [name, jepi[index]!, jepq[index]!])} />
+    <p>Same company, same idea, different stocks. JEPI holds steadier large US companies picked from the S&P 500. JEPQ holds Nasdaq names, so it pays more and drops harder. The <a href="/jepq-dividend-calculator/">JEPQ calculator</a> has its own payout list.</p>
+  </section>
+  <section>
+    <h2>What the calculator assumes</h2>
+    <p>It starts with a price that rises 1% a year and a payout that stays the same. JEPI began near $50 in May 2020 and stood at {page.priceText} on {page.priceDate}, close to 2% a year. But it was near $63 at the end of 2021 and has not been back there since. One percent is a cautious middle.</p>
+    <p>Payouts arrive monthly. If you reinvest, each one buys shares at that month's price and those shares get paid from the following month. A payout that stays flat loses ground as prices go up. At 3% inflation, $500 a month will buy in 20 years what about $277 buys now. If you plan to live on JEPI, reinvest part of it.</p>
+  </section>
+  <section>
+    <h2>Tax on JEPI payouts</h2>
+    <p>In 2025 roughly 16% of what JEPI paid was qualified dividends, taxed at the lower rates. The rest was taxed as ordinary income. For someone in the 22% bracket that turns {page.yieldText} into something closer to {formatPercent(total / fund.price * (0.16 * 0.85 + 0.84 * 0.78))}. In a Roth or traditional IRA there is no yearly tax.</p>
+  </section>
+  <Sources slot="sources" note={`Payouts and price were checked on ${formatDate(fund.checked)}.`} items={[
+    { href: fund.source, label: 'J.P. Morgan Asset Management: JEPI payouts, price and fee' },
+    { href: 'https://dividend-wealth.com/nav-erosion/JEPI', label: 'Dividend Wealth: JEPI price and payouts by year' },
+    { href: 'https://www.irs.gov/taxtopics/tc404', label: 'IRS Topic 404: ordinary and qualified dividends' },
+  ]} />
+</CalculatorPage>

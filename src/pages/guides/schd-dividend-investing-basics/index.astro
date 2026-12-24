@@ -1,56 +1,68 @@
 ---
 import ContentPage from '../../../components/ContentPage.astro';
-import AdSlot from '../../../components/AdSlot.astro';
+import Sources from '../../../components/Sources.astro';
+import Table from '../../../components/Table.astro';
+import '../../../styles/tool.css';
+import { formatPayout, funds, trailingPayout, trailingYield } from '../../../data/funds';
 import { articleSchema, breadcrumbSchema } from '../../../data/structured-data';
-const fundInfo = 'https://www.schwabassetmanagement.com/products/schd';
-const articleJsonLd = [articleSchema({ headline: 'SCHD Dividend Investing Basics', description: 'An educational guide to SCHD, dividend ETFs, distributions, reinvestment, and investing risks.', pathname: '/guides/schd-dividend-investing-basics/' }), breadcrumbSchema('SCHD Dividend Investing Basics', '/guides/schd-dividend-investing-basics/')];
+import { formatCurrency, formatPercent } from '../../../lib/format';
+
+const pathname = '/guides/schd-dividend-investing-basics/';
+const heading = 'How SCHD Works';
+const description = 'How SCHD picks its 100 stocks, what changed in March 2026, when it pays, what it costs and why it can trail the S&P 500 for years.';
+const jsonLd = [articleSchema({ headline: `${heading}: Stock Rules, Dividends and Risks`, description, pathname }), breadcrumbSchema(heading, pathname)];
+const { SCHD: schd, VOO: voo } = funds;
 ---
-<ContentPage seoTitle="SCHD Dividend Investing Basics | YieldToolkit" description="An educational guide to SCHD, dividend ETFs, distributions, reinvestment scenarios, and the risks of investing." eyebrow="ETF foundations · educational guide" heading="SCHD Dividend Investing Basics" intro="Learn what a dividend ETF does, how to interpret its distributions, and how to use a calculator without turning an illustration into an investment recommendation." pathname="/guides/schd-dividend-investing-basics/" byline="By the YieldToolkit Team" lastUpdated="December 2026" showAdSlots={true} ogType="article" jsonLd={articleJsonLd}>
+<ContentPage seoTitle="How SCHD Works: Stock Rules, Dividends and Risks" description={description} heading={heading} intro="SCHD follows a list of 100 US companies picked by fixed rules. Know the rules and most of its behavior makes sense." pathname={pathname} byline ogType="article" jsonLd={jsonLd}>
   <section>
-    <h2>What SCHD is—and what it is not</h2>
-    <p>SCHD is the ticker symbol for the Schwab U.S. Dividend Equity ETF. An exchange-traded fund (ETF) pools investor assets and holds a portfolio of securities. SCHD's stated objective is to track, before fees and expenses, the total return of the Dow Jones U.S. Dividend 100 Index. The index uses rules to select U.S. companies with a dividend focus and screens related to fundamentals and dividend quality. For the fund's current objective, holdings, fees, risks, and official documents, consult <a href={fundInfo} target="_blank" rel="noopener noreferrer">Schwab Asset Management's SCHD page</a> and its current prospectus.</p>
-    <p>It is useful to describe the fund without turning its name into a recommendation. SCHD is not a bank account, a fixed-income contract, or a promise to pay a particular dividend. Its shares trade on an exchange, so the market price can rise or fall. The share price can differ from the fund's net asset value, and distributions can change. A dividend-focused screen does not remove company, sector, market, or concentration risks.</p>
-    <p>The fund has historically been described as a low-cost index ETF relative to many actively managed equity funds, but fees and fund terms can change. Always verify the latest expense ratio, index methodology, distribution history, and prospectus directly with the issuer before relying on a detail. This guide does not provide a view on whether SCHD—or any fund—is suitable for you.</p>
-  </section>
-  <AdSlot slotName="content-mid" minHeight={250} />
-  <section>
-    <h2>How a dividend ETF works</h2>
-    <p>An ETF owns a basket of investments under a stated mandate. The fund receives income from its underlying holdings and may distribute some of it to shareholders, subject to its policies and applicable rules. The amount paid per share can vary from one period to the next. The fund can also realize gains or make other distributions; a calculator focused on dividends does not model every source of return or tax consequence.</p>
-    <p>Because the shares trade during market hours, your purchase price is determined by the market, not by the calculator's example. Investors may receive distributions on a schedule, but the calendar and amount are not guaranteed. A fund's index can change constituents, market sectors can behave differently, and an individual company can reduce or suspend its dividend. A current yield number is therefore a snapshot based on a chosen convention, not a forecast.</p>
-  </section>
-  <section>
-    <h2>Yield, DPS, and DRIP in plain language</h2>
-    <p><strong>Dividend per share (DPS)</strong> is the distribution amount for one share over a defined period. For a quick annualized estimate, someone may multiply one quarterly distribution by four; a more historical approach sums the last four declared amounts. If the payout recently changed, those figures can be different. Be clear about which method a calculator uses.</p>
-    <p><strong>Dividend yield</strong> relates annualized DPS to price: <code>annual DPS ÷ share price × 100</code>. If the share price falls while the payout is unchanged, the displayed yield rises mechanically. That does not mean the fund has become safer or that the payout will persist. Yield should be read with the distribution history, underlying holdings, fund rules, fees, price risk, and your own purpose.</p>
-    <p><strong>DRIP</strong> means a dividend reinvestment plan. Cash distributions are used to buy additional shares, sometimes including fractional shares. Those shares may earn future distributions, which can increase the modeled share count over time. A DRIP does not guarantee positive returns, protect against falling prices, or erase taxes that may apply. Taking cash instead leaves more dollars available to spend but does not build the share count through that reinvestment mechanism.</p>
+    <h2>How the 100 stocks are chosen</h2>
+    <p>SCHD is the Schwab U.S. Dividend Equity ETF. It copies the Dow Jones U.S. Dividend 100 Index. Nobody at Schwab picks stocks. Once a year, in March, the index goes through these steps:</p>
+    <ol>
+      <li>Start with US companies, without property trusts (REITs).</li>
+      <li>Keep those that have paid a dividend ten years in a row and are worth at least $500 million.</li>
+      <li>Rank them by yield and keep the top half.</li>
+      <li>Score what is left on four things: cash flow compared with debt, return on equity, dividend yield, and dividend growth over five years.</li>
+      <li>Take the best 100. A company already in the index stays if it is still in the top 200.</li>
+    </ol>
+    <p>No stock may be more than 4% and no sector more than 25% when the weights are set, which happens every quarter. In between, a strong stock can grow past 4%. Qualcomm was close to 7% at the end of May 2026.</p>
+    <p>One thing people get wrong: ten years of payments does not mean ten years of raises. A company can be in SCHD with a dividend that has not moved.</p>
   </section>
   <section>
-    <h2>Use the SCHD calculator as a scenario tool</h2>
-    <p>The <a href="/schd-dividend-calculator/">YieldToolkit SCHD Dividend Calculator</a> uses fixed, clearly editable example inputs rather than live SCHD prices or distribution data. Its defaults are 100 shares, $34.50 per share, $1.12 annual DPS, 5% annual price growth, 0% annual dividend growth, a 10-year horizon, and DRIP turned on. The initial example position is $3,450; the stated annual DPS implies $112 of gross annualized income and a simple yield of about 3.25% at the entered price.</p>
-    <p>With those illustrative assumptions, the calculator's DRIP path ends near 129.3840 shares and $7,270.98 in modeled share value. The no-DRIP comparison ends with about $5,619.69 in share value and $1,120 in cumulative cash distributions. These outputs demonstrate how this model applies its assumptions; they are not a prediction of the fund's future share price, dividend, or return. No current quote, distribution series, fee, or tax table is requested from an outside service.</p>
-    <p>Try changing one input at a time. Set price growth to 0% to isolate the effect of reinvestment, then compare a lower or negative price path. Keep dividend growth at zero first, then change it to see how a payout-growth assumption affects results. Shorten the horizon. Turn DRIP off to make the cash-flow path visible. Record the inputs beside the output so you do not mistake one scenario for a current fund fact.</p>
-    <p>If your question is about reinvestment mechanics across a generic position, use the <a href="/drip-calculator/">DRIP Calculator</a>. For payout-growth assumptions, see <a href="/dividend-growth-calculator/">Dividend Growth</a>. To convert a desired monthly amount into a required corpus at an assumed yield, compare the <a href="/monthly-dividend-income-calculator/">Monthly Dividend Income</a> and <a href="/dividend-nest-egg-calculator/">Dividend Nest Egg</a> tools. For a broader explanation of inputs and output conventions, read <a href="/guides/dividend-calculators-how-to/">How to Use Dividend Calculators</a>.</p>
+    <h2>What it owns now</h2>
+    <p>The review of March 2026 was a big one. 25 companies came in, among them UnitedHealth, Procter & Gamble, Abbott, Qualcomm and Accenture. AbbVie, Cisco and Valero went out. Energy had been about a fifth of the fund and lost around eight points in one day.</p>
+    <Table caption="SCHD's largest sectors on September 25, 2026" head={['Sector', 'Share of SCHD']} rows={[
+      ['Consumer staples', '19.7%'], ['Health care', '18.9%'], ['Energy', '15.2%'], ['Technology', '12.2%'], ['Industrials', '11.2%'], ['Financials', '9.2%'],
+    ]} />
+    <p>Look at the technology row. In Vanguard's fund of the whole US market it is around 40%. SCHD owns no Apple, Microsoft or Nvidia, because their yields are too low to pass step three. That single fact explains most of the gap between SCHD and the S&P 500, in both directions.</p>
   </section>
   <section>
-    <h2>Income and growth are different goals</h2>
-    <p>Income-focused planning asks how much cash a portfolio might distribute under an assumed payout. Growth-focused planning asks how the total value or purchasing power could change under a set of assumptions. The two overlap but are not interchangeable. A distribution is one component of return; a company or fund can distribute cash while its market price declines. A lower-yielding investment can have a different total-return path, and neither a high yield nor a high projected balance tells the whole story.</p>
-    <p>Reinvesting emphasizes accumulating shares and may suit a scenario where cash is not needed immediately. Taking distributions emphasizes cash flow. The choice can have tax and account consequences. The calculator helps make one mechanical difference visible, but it cannot decide which goal should come first. For comparisons across holdings, the <a href="/portfolio-dividend-yield-calculator/">Portfolio Yield Calculator</a> estimates a weighted yield, while the <a href="/single-stock-dividend-calculator/">Single Stock Calculator</a> focuses on one position.</p>
+    <h2>What it pays and what it costs</h2>
+    <p>SCHD paid {formatPayout(trailingPayout(schd))} a share over its last four dividends. At {formatCurrency(schd.price)} that is a {formatPercent(trailingYield(schd))} yield, compared with {formatPercent(trailingYield(voo))} for VOO. It pays in March, June, September and December, and the four payments are never equal. December is often the largest.</p>
+    <p>The fee is 0.06% a year, or $6 on $10,000. It is taken out inside the fund, so you never get a bill. Exact dates, every yearly total since 2012 and the share count for a monthly income are on the <a href="/schd-dividend-calculator/">SCHD dividend calculator</a>.</p>
   </section>
   <section>
-    <h2>Risks that a yield figure cannot show</h2>
-    <ul>
-      <li><strong>Distributions are not guaranteed.</strong> Companies can change payouts, and a fund's distribution can vary.</li>
-      <li><strong>Prices move.</strong> A falling price can reduce portfolio value even when a distribution continues.</li>
-      <li><strong>Indexes and portfolios change.</strong> Rules, holdings, sector weights, and market conditions evolve.</li>
-      <li><strong>Inflation erodes purchasing power.</strong> A fixed dollar distribution may buy less in the future; the <a href="/real-return-calculator/">Real Return Calculator</a> illustrates inflation adjustments.</li>
-      <li><strong>Taxes and costs matter.</strong> Account type, jurisdiction, trading costs, and expense ratios affect net results; this calculator does not determine them.</li>
-      <li><strong>Projections compound assumptions.</strong> A constant annual rate is a simplification, not a smooth path or expected outcome.</li>
-    </ul>
-    <p>A yield screen can also concentrate exposure in certain businesses or sectors. Diversification does not eliminate risk, and a fund can underperform the broader market or lose value. Do not use a calculator output or distribution history as a stand-alone reason to buy, hold, or sell a fund.</p>
+    <h2>Where SCHD can disappoint</h2>
+    <h3>It can lag for years</h3>
+    <Table caption="Total return by year with dividends reinvested" head={['Year', 'SCHD', 'VOO (S&P 500)']} rows={[
+      ['2025', '+4.3%', '+17.8%'], ['2024', '+11.7%', '+25.0%'], ['2023', '+4.5%', '+26.3%'], ['2022', '-3.3%', '-18.2%'], ['2021', '+29.9%', '+28.8%'],
+    ]} />
+    <p>Three years in a row SCHD was more than ten points behind, because a handful of large tech companies did most of the work in the S&P 500. In 2022 it was the other way round, and in the summer of 2026 SCHD was ahead again. If you will compare the two every month, you may sell at the worst time.</p>
+    <h3>Dividend raises are not steady</h3>
+    <p>The yearly dividend grew from {formatPayout(schd.yearTotals['2016']!)} in 2016 to {formatPayout(trailingPayout(schd))} in 2026, which is close to 10% a year. But the last step, from 2025 to 2026, was under 1%. When the list of companies changes a lot, the dividend can stall.</p>
+    <h3>The list looks backwards</h3>
+    <p>The rules use past dividends and past profits. A company in trouble can stay until the next March review.</p>
+    <h3>It is still a stock fund</h3>
+    <p>SCHD fell with everything else in early 2020. A dividend does not protect the price.</p>
   </section>
   <section>
-    <h2>A careful way to continue</h2>
-    <p>First verify fund information through current official documents. Next, make the calculator inputs match a question you can explain. Then compare a range of scenarios and note what the model excludes. If a decision depends on your tax status, plan rules, cash needs, or ability to tolerate loss, discuss it with a qualified professional who can review your full situation.</p>
-    <p><strong>Educational only — not investment advice.</strong> YieldToolkit is an independent educational website, not affiliated with, endorsed by, or connected to Charles Schwab, Schwab Asset Management, or any fund issuer. Product and ticker names are used descriptively only. For our review method, visit <a href="/about/">About YieldToolkit</a>; for questions or formula corrections, use <a href="/contact/">Contact</a>.</p>
+    <h2>SCHD on its own or with something else?</h2>
+    <p>That depends on what the money is for. If you want income that has room to grow, SCHD does that in one fund. If you are 30 and will not touch the money for decades, a broad fund such as <a href="/voo-dividend-calculator/">VOO</a> gives you the companies SCHD leaves out. Holding both is common, and because they share few large companies, they do not simply double each other.</p>
+    <p>For a much higher payout people look at <a href="/jepi-dividend-calculator/">JEPI</a> or <a href="/jepq-dividend-calculator/">JEPQ</a>. Those sell options for income, and the price tends to grow less. They are a different kind of fund, not a better SCHD.</p>
   </section>
+  <Sources items={[
+    { href: schd.source, label: 'Schwab Asset Management: SCHD' },
+    { href: 'https://www.financialregulationcourses.com/articles/exchange-traded-funds/how-does-schd-choose-its-stocks', label: 'FRC: the index rules step by step and the 2026 review' },
+    { href: 'https://www.financialregulationcourses.com/articles/retail-investing/schd-performance-history', label: 'FRC: SCHD and VOO returns for every year' },
+    { href: 'https://wealthypot.com/schd-vs-vti/', label: 'WealthyPot: SCHD sectors and the index rulebook quoted' },
+  ]} />
 </ContentPage>

@@ -1,0 +1,76 @@
+---
+import CalculatorPage from '../../layouts/CalculatorPage.astro';
+import Sources from '../../components/Sources.astro';
+import Table from '../../components/Table.astro';
+import { related } from '../../data/site';
+import { calculator } from '../../lib/calculators/live-off-dividends';
+import { formatCurrency } from '../../lib/format';
+
+const money = (value: number) => formatCurrency(value, 0);
+const yields = [3, 3.5, 4];
+const rows = [2000, 3000, 4000, 5000, 7500].map((spending) => [money(spending), ...yields.map((rate) => money(Math.round(spending * 12 / 0.85 / (rate / 100) / 1000) * 1000))]);
+const faqs = [
+  { question: 'How much money do I need to live off dividends?', answer: 'Take a year of spending, subtract other income, add the tax and divide by your yield. For $4,000 a month at 3.5% with 15% tax it is about $1.6 million.' },
+  { question: 'Can I live off dividends with $500,000?', answer: 'At a 4% yield $500,000 pays about $20,000 a year before tax. That covers a paid-off house and simple living for some people, or it can sit on top of Social Security.' },
+  { question: 'Is it safer than the 4% rule?', answer: 'You never sell shares, so a bad market does not force you to sell low. But companies cut dividends in bad times too. It usually takes more money, because yields of 3% to 3.5% are below 4%.' },
+  { question: 'Will the income keep up with inflation?', answer: 'Only if the dividends grow. Funds of dividend-growing companies have done that over long periods. A fund with a high flat payout will not.' },
+  { question: 'Are dividends taxed when I retire?', answer: 'In a regular account, yes, though many retirees fall in the 0% bracket for qualified dividends. Withdrawals from a traditional IRA are taxed as income whatever they came from.' },
+];
+---
+
+<CalculatorPage
+  calculator={calculator}
+  pathname="/live-off-dividends-calculator/"
+  seoTitle="Live Off Dividends Calculator: How Much Do You Need?"
+  h1="Live Off Dividends Calculator"
+  description="Start with your monthly bills. The calculator works out the portfolio whose dividends cover them."
+  metaDescription="Find the portfolio you need to live off dividends. Enter your expenses, other income, tax rate and yield to get your number and timeline."
+  formTitle="Your life in numbers"
+  formNote="15% is the federal rate on qualified dividends for many households. 3.5% is close to what broad dividend funds pay."
+  groups={[
+    { legend: 'Each month', fields: [
+      { name: 'spending', label: 'You spend', prefix: '$' },
+      { name: 'otherIncome', label: 'Other income', prefix: '$', helper: 'Social Security, pension or rent, after tax.' },
+      { name: 'yieldPercent', label: 'Dividend yield', suffix: '%' },
+      { name: 'tax', label: 'Tax on dividends', suffix: '%' },
+    ] },
+    { legend: 'Getting there', fields: [
+      { name: 'portfolio', label: 'Invested now', prefix: '$' },
+      { name: 'monthlyAdd', label: 'Add every month', prefix: '$' },
+      { name: 'totalReturn', label: 'Yearly return, dividends included', suffix: '%' },
+      { name: 'inflation', label: 'Inflation', suffix: '%' },
+    ] },
+  ]}
+  results={[
+    { title: 'Where you stand', items: [{ key: 'time', label: 'Time to get there' }, { key: 'progress', label: 'Done so far' }, { key: 'income-now', label: 'Pays you now, per month' }] },
+    { title: 'How it adds up', layout: 'rows', items: [{ key: 'gap', label: 'Dividends have to cover, per month' }, { key: 'dividends', label: 'Dividends needed per year, before tax' }, { key: 'tax', label: 'Of which tax' }, { key: 'one-lower', strong: true }] },
+  ]}
+  chartNote="Everything is in today's dollars, so inflation is already taken off the return."
+  faqTitle="Living off dividends: questions"
+  faqs={faqs}
+  related={related('/monthly-dividend-income-calculator/', '/safe-withdrawal-rate-calculator/', '/fire-calculator/', '/schd-dividend-calculator/')}
+>
+  <section>
+    <h2>The portfolio you need, by spending and yield</h2>
+    <Table caption="Portfolio needed to live off dividends after 15% tax" head={['You spend a month', ...yields.map((rate) => `${rate}% yield`)]} rows={rows} />
+    <p>These assume no other income and 15% tax. Any Social Security or pension cuts the number hard. Each $1,000 a month of other income takes about $400,000 off the 3.5% column.</p>
+  </section>
+  <section>
+    <h2>An example</h2>
+    <p>You spend $4,000 a month, or $48,000 a year. With 15% tax you need $56,471 in dividends. At a 3.5% yield that takes $1,613,445. With $150,000 saved and $1,500 going in each month, the calculator shows how long the climb is.</p>
+    <p>Do not raise the yield to make the wait shorter. Try spending instead. Cutting $500 a month from the budget lowers the target by about $200,000 and leaves you $500 more to invest.</p>
+  </section>
+  <section>
+    <h2>Dividends only, or sell some shares too?</h2>
+    <p>Living only on dividends feels safe because you never touch the shares. The cost is a bigger target. Someone who spends 4% of the account a year, partly from dividends and partly from sales, needs $1.2 million for the same $48,000 before tax. The <a href="/safe-withdrawal-rate-calculator/">withdrawal rate calculator</a> tests that route.</p>
+    <p>Many people end up in between. Dividends pay the fixed bills and a small sale each year pays for the rest.</p>
+  </section>
+  <section>
+    <h2>What the calculator does</h2>
+    <p>It subtracts other income from spending, adds back tax, and divides by the yield. For the timeline it grows your savings each month at the return minus inflation and adds your deposit. That assumes you raise the deposit a little each year as prices go up. If you do not, it will take longer.</p>
+  </section>
+  <Sources slot="sources" items={[
+    { href: 'https://www.irs.gov/taxtopics/tc409', label: 'IRS Topic 409: 0%, 15% and 20% rates' },
+    { href: 'https://www.irs.gov/taxtopics/tc404', label: 'IRS Topic 404: qualified dividends' },
+  ]} />
+</CalculatorPage>

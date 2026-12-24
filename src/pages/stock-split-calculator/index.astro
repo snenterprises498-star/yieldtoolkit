@@ -1,0 +1,86 @@
+---
+import CalculatorPage from '../../layouts/CalculatorPage.astro';
+import Sources from '../../components/Sources.astro';
+import Table from '../../components/Table.astro';
+import { related } from '../../data/site';
+import { calculator } from '../../lib/calculators/stock-split';
+import { example } from '../../lib/calculators/example';
+
+const row = (shares: string, price: string, cost: string) => ([newShares, oldShares]: [string, string]) => {
+  const result = example(calculator, { shares, price, cost, newShares, oldShares });
+  return [`${newShares}-for-${oldShares}`, result['primary-value'], result.price, result['cost-after']];
+};
+const reverse = ([['1', '5'], ['1', '8'], ['1', '10'], ['1', '20'], ['1', '50']] as [string, string][]).map(row('1000', '0.80', '3000'));
+const forward = ([['2', '1'], ['3', '1'], ['3', '2'], ['4', '1'], ['10', '1']] as [string, string][]).map(row('100', '300', '20000'));
+const faqs = [
+  { question: 'How do I calculate a 1-for-10 reverse split?', answer: 'Divide your shares by 10 and multiply the price by 10. 155 shares at $2 become 15.5 shares at $20. Most companies pay cash for the half share, so you end up with 15 shares and about $10.' },
+  { question: 'Do I lose money in a reverse split?', answer: 'Not from the split. You hold fewer shares at a higher price and the total is the same that day. The danger is what comes after. Companies often do this because the price has collapsed, and many keep falling.' },
+  { question: 'What happens to fractional shares?', answer: 'The company decides, and it is in the announcement. Usually you get cash. Some round up to a whole share. Some brokers keep the fraction. The last box in the calculator covers all three.' },
+  { question: 'Does a split change my cost basis?', answer: 'The total stays the same and the cost per share changes. If you paid $620 for 155 shares, that was $4 each. After a 1-for-10 it is $40 each. The basis of any part share you were paid for goes with that cash.' },
+  { question: 'Is a stock split taxable?', answer: 'In the US a normal split is not. Cash for a part share is treated like selling that part, so you have a small gain or loss to report.' },
+];
+---
+
+<CalculatorPage
+  calculator={calculator}
+  pathname="/stock-split-calculator/"
+  seoTitle="Stock Split Calculator: Reverse & Forward, Cost Basis"
+  h1="Stock Split Calculator"
+  description="Enter the ratio to see your new shares, the new price and your cost per share after a reverse or forward split."
+  metaDescription="Work out your shares, price and cost basis after a reverse or forward stock split, including cash for fractional shares. Try 1-for-10."
+  formTitle="Your split"
+  formNote="Read the ratio as new for old. A 1-for-10 reverse split is 1 new share for 10 old ones."
+  groups={[
+    { legend: 'Split ratio', fields: [
+      { name: 'newShares', label: 'New shares', helper: 'First number in the ratio.' },
+      { name: 'oldShares', label: 'For old shares', helper: 'Second number in the ratio.' },
+    ] },
+    { legend: 'Your shares', fields: [
+      { name: 'shares', label: 'Shares before the split', suffix: 'shares' },
+      { name: 'price', label: 'Price before the split', prefix: '$' },
+      { name: 'cost', label: 'Total you paid', prefix: '$', helper: '0 to skip cost basis.' },
+      { name: 'leftover', label: 'Part shares are', type: 'select', options: [{ value: 'cash', label: 'Paid in cash' }, { value: 'up', label: 'Rounded up' }, { value: 'keep', label: 'Kept as a fraction' }] },
+    ] },
+  ]}
+  presets={{ label: 'Common ratios', options: ([['1', '10'], ['1', '20'], ['1', '50'], ['2', '1'], ['4', '1'], ['10', '1']] as [string, string][]).map(([newShares, oldShares]) => ({ label: `${newShares}-for-${oldShares}`, values: { newShares, oldShares } })) }}
+  results={[
+    { title: 'After the split', layout: 'rows', items: [{ key: 'price', label: 'New share price', strong: true }, { key: 'exact', label: 'Shares before rounding' }, { key: 'cash', label: 'Cash for the part share' }, { key: 'value-before', label: 'Value before' }, { key: 'value-after' }] },
+    { title: 'Cost basis', layout: 'rows', items: [{ key: 'cost-before', label: 'Per share before' }, { key: 'cost-after', label: 'Per share after', strong: true }, { key: 'cost-total', label: 'Total for the shares you keep' }] },
+  ]}
+  faqTitle="Stock split questions"
+  faqs={faqs}
+  related={related('/average-cost-calculator/', '/capital-gains-calculator/', '/yield-on-cost-calculator/', '/portfolio-dividend-yield-calculator/')}
+>
+  <section>
+    <h2>Reverse split: fewer shares, higher price</h2>
+    <p>You own 1,000 shares at $0.80 that cost you $3,000. Here is the same position after five common reverse splits:</p>
+    <Table caption="1,000 shares at $0.80 after a reverse split" head={['Ratio', 'Shares', 'New price', 'Cost per share']} rows={reverse} />
+    <p>Every row is still worth $800. The usual reason for a reverse split is an exchange rule. A stock that trades under $1 for too long can be removed from Nasdaq or the NYSE, and a reverse split lifts the price back over the line.</p>
+    <p>It does not always work. Since January 2025, a Nasdaq company that drops below $1 again within a year of a reverse split gets no extra time to fix it and goes straight to a delisting decision. If a company you own has just done one, watch the $1 mark.</p>
+    <p>Check your count against the ratio before you sell anything. A small holder can end up with no shares at all. With 40 shares and a 1-for-50 split you would own 0.8 of a share, and in most cases that is simply paid out.</p>
+  </section>
+  <section>
+    <h2>Forward split: more shares, lower price</h2>
+    <p>Now 100 shares at $300 that cost $20,000:</p>
+    <Table caption="100 shares at $300 after a forward split" head={['Ratio', 'Shares', 'New price', 'Cost per share']} rows={forward} />
+    <p>Dividends per share are split the same way. After a 4-for-1 split a $2.00 dividend becomes $0.50, on four times as many shares.</p>
+  </section>
+  <section>
+    <h2>The sums</h2>
+    <div class="formula-block">
+      <p><code>New shares = old shares × new ÷ old</code></p>
+      <p><code>New price = old price × old ÷ new</code></p>
+      <p><code>Cost per share after = cost per share before × old ÷ new</code></p>
+    </div>
+    <p>The new price is where the stock should open if nothing else changes. The real opening price moves like on any other day, and the cash you get for a part share may use the average price of several days.</p>
+  </section>
+  <section>
+    <h2>If your broker shows the wrong numbers</h2>
+    <p>For a day or two after a split you may see the new price with the old share count, or a huge loss that is not there. It normally fixes itself. If the cost per share is still wrong after a week, compare it with the result here and ask the broker to correct it. Companies post the official basis change on Form 8937, usually on their investor relations page.</p>
+  </section>
+  <Sources slot="sources" items={[
+    { href: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/reverse-stock-splits', label: 'Investor.gov: reverse stock splits' },
+    { href: 'https://www.lexology.com/library/detail.aspx?g=cbee9145-6f5b-42dc-b764-e089e63f245b', label: 'Lexology: the $1 bid price rules at Nasdaq and NYSE, December 2026' },
+    { href: 'https://www.irs.gov/publications/p550', label: 'IRS Publication 550: stock splits and basis' },
+  ]} />
+</CalculatorPage>

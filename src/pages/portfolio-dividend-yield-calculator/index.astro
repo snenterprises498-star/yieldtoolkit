@@ -1,172 +1,62 @@
 ---
-import ToolLayout from '../../layouts/ToolLayout.astro';
-import ToolForm from '../../components/ToolForm.astro';
-import NumberField from '../../components/NumberField.astro';
-import ResultCard from '../../components/ResultCard.astro';
-import MetricSection from '../../components/MetricSection.astro';
-import ResultBreakdown from '../../components/ResultBreakdown.astro';
-import ToolArticle from '../../components/ToolArticle.astro';
-import {
-  PORTFOLIO_YIELD_DATA_LAST_UPDATED,
-  PORTFOLIO_YIELD_DEFAULT_FORM_STATE,
-  PORTFOLIO_YIELD_DEFAULT_INPUTS,
-  calculatePortfolioYield,
-} from '../../lib/calculators/portfolio-yield';
-import { createPortfolioYieldViewModel } from '../../lib/calculators/portfolio-yield-view';
-
-const view = createPortfolioYieldViewModel(
-  PORTFOLIO_YIELD_DEFAULT_INPUTS,
-  calculatePortfolioYield(PORTFOLIO_YIELD_DEFAULT_INPUTS),
-);
-const v = (key: string) => view.values[key] ?? '';
+import CalculatorPage from '../../layouts/CalculatorPage.astro';
+import Sources from '../../components/Sources.astro';
+import Table from '../../components/Table.astro';
+import { related } from '../../data/site';
+import { calculator } from '../../lib/calculators/portfolio-yield';
 
 const faqs = [
-  {
-    question: 'What is the difference between current yield and yield on cost?',
-    answer: 'Current yield divides annual dividends by today’s portfolio value. Yield on cost divides the same dividends by what you originally paid. Current yield is more relevant when comparing a new use of today’s capital.',
-  },
-  {
-    question: 'Is a yield above 4% automatically better?',
-    answer: 'No. The 3–4% range is only an educational reference. A higher yield can come with greater concentration, slower growth, or payout-cut risk. A lower yield is not automatically safer either; inspect the underlying holdings.',
-  },
-  {
-    question: 'How do I find total annual dividends for several holdings?',
-    answer: 'Add each holding’s trailing 12-month cash distributions, or sum shares × annual DPS across holdings. Use consistent USD amounts and include only dividends, not interest or capital-gains distributions unless you intend them in the total.',
-  },
-  {
-    question: 'Does $100 monthly income mean my portfolio pays $100 every month?',
-    answer: 'Not necessarily. It is annual dividends divided by 12 for budgeting. Actual deposits follow each holding’s schedule, so quarter-end months may be larger while other months are smaller or have no payment.',
-  },
-  {
-    question: 'What does the optional months-held field do?',
-    answer: 'It adds a separate period average and annualized pace if the dividend figure represents fewer or more than 12 months. It does not alter the primary yield, which always treats the main input as annual dividends.',
-  },
+  { question: 'How do I calculate the dividend yield of my portfolio?', answer: 'Add up the yearly dividends of everything you own and divide by the total value today. Do not average the yields. A small holding with a big yield would count too much.' },
+  { question: 'Where do I find yearly dividends for a holding?', answer: 'Most brokers show "estimated annual income" next to each position. If yours does not, multiply your shares by the dividends paid per share over the last year.' },
+  { question: 'Should I include cash and stocks that pay nothing?', answer: 'Yes, with 0 for dividends, if you want the yield of the whole account. Leave them out if you only want the yield of the dividend part.' },
+  { question: 'What is the difference between yield and yield on cost?', answer: 'Yield uses what the shares are worth today. Yield on cost uses what you paid. The first is for decisions, the second shows how an old purchase has worked out.' },
+  { question: 'Does this page save my holdings?', answer: 'No. Nothing is sent or stored, so the rows are gone when you close the page. Use "Copy result" to keep the totals.' },
 ];
 ---
 
-<ToolLayout
-  schemaFaqs={faqs}
-  toolId="portfolio-yield"
-  seoTitle="Portfolio Yield Calculator | YieldToolkit"
-  h1="Portfolio Dividend Yield Calculator"
-  description="Calculate current portfolio yield, monthly dividend income, and yield on cost—with an optional holding-period pace and a plain-English benchmark check."
-  metaDescription="Calculate portfolio dividend yield, monthly income, and yield on cost from your holdings with adjustable assumptions."
-  eyebrow="Dividend income · Calculator 04"
-  toolNumber="04"
-  lastUpdated={PORTFOLIO_YIELD_DATA_LAST_UPDATED}
+<CalculatorPage
+  calculator={calculator}
   pathname="/portfolio-dividend-yield-calculator/"
+  seoTitle="Portfolio Dividend Calculator: Yield & Monthly Income"
+  h1="Portfolio Dividend Calculator"
+  description="Add each stock or fund you own to get one yield and one income figure for all of them."
+  metaDescription="Add your holdings to calculate portfolio dividend yield, average monthly income and yield on cost. Works for any mix of stocks and ETFs."
+  formTitle="Your holdings"
+  formNote="Yearly dividends means dollars, not a percentage. What you paid is optional, but yield on cost needs it for every row."
+  rows={{ legend: 'One row per holding', noun: 'holding', max: 40, fields: [
+    { name: 'value', label: 'Worth today', prefix: '$' },
+    { name: 'dividends', label: 'Yearly dividends', prefix: '$' },
+    { name: 'cost', label: 'You paid', prefix: '$', optional: true },
+  ] }}
+  groups={[]}
+  results={[
+    { title: 'Income', items: [{ key: 'monthly', label: 'Per month, average' }, { key: 'quarterly', label: 'Per quarter' }, { key: 'yearly', label: 'Per year' }] },
+    { title: 'Your portfolio', layout: 'rows', items: [{ key: 'value', label: 'Worth today' }, { key: 'cost', label: 'You paid' }, { key: 'gain' }, { key: 'yield-on-cost', label: 'Yield on cost', strong: true }, { key: 'top', label: 'Biggest payer' }] },
+  ]}
+  faqTitle="Portfolio yield questions"
+  faqs={faqs}
+  related={related('/yield-on-cost-calculator/', '/single-stock-dividend-calculator/', '/monthly-dividend-income-calculator/', '/live-off-dividends-calculator/')}
 >
-  <ToolForm
-    slot="form"
-    title="Measure your portfolio’s payout"
-    lastUpdated={PORTFOLIO_YIELD_DATA_LAST_UPDATED}
-    note="Enter your own trailing annual dividends and current value. The 3–4% reference is educational, not a recommended target."
-  >
-    <fieldset class="form-section">
-      <legend><span>01</span> Dividends & current value</legend>
-      <div class="form-grid">
-        <NumberField id="portfolio-dividends" name="annualDividends" label="Total annual dividends" value={PORTFOLIO_YIELD_DEFAULT_FORM_STATE.annualDividends} prefix="$" suffix="/ year" unitLabel="USD per year" helper="Trailing 12-month dividends across all holdings." />
-        <NumberField id="portfolio-value" name="portfolioValue" label="Portfolio current value" value={PORTFOLIO_YIELD_DEFAULT_FORM_STATE.portfolioValue} prefix="$" suffix="USD" unitLabel="US dollars" helper="Today’s combined market value, not purchase cost." />
-      </div>
-    </fieldset>
-
-    <fieldset class="form-section">
-      <legend><span>02</span> Optional context</legend>
-      <div class="form-grid">
-        <NumberField id="portfolio-cost" name="costBasis" label="Cost basis (optional)" value={PORTFOLIO_YIELD_DEFAULT_FORM_STATE.costBasis} prefix="$" suffix="USD" unitLabel="US dollars" helper="Total amount paid; clear to hide yield on cost." required={false} />
-        <NumberField id="portfolio-months" name="monthsHeld" label="Months held (optional)" value={PORTFOLIO_YIELD_DEFAULT_FORM_STATE.monthsHeld} suffix="months" unitLabel="months" step="1" helper="Only if dividends above cover a specific period." required={false} />
-      </div>
-    </fieldset>
-  </ToolForm>
-
-  <ResultCard
-    slot="results"
-    title="Portfolio yield results"
-    primaryLabel={v('primary-label')}
-    primaryValue={v('primary-value')}
-    primaryNote={v('primary-note')}
-    footerNote="Portfolio estimate · USD · Before taxes"
-  >
-    <MetricSection
-      id="portfolio-income-title"
-      title="Dividend cash flow"
-      note="Annual total with quarterly and monthly budgeting averages"
-      items={[
-        { key: 'annual-income', label: 'Annual', value: v('annual-income') },
-        { key: 'quarterly-income', label: 'Quarterly avg.', value: v('quarterly-income') },
-        { key: 'monthly-income', label: 'Monthly avg.', value: v('monthly-income') },
-      ]}
-    />
-    <ResultBreakdown
-      id="portfolio-detail-title"
-      title="Yield & basis detail"
-      badge="USD · pre-tax"
-      visibility={view.rowVisibility}
-      rows={[
-        { key: 'annual-dividends', label: 'Annual dividends', value: v('annual-dividends') },
-        { key: 'portfolio-value', label: 'Current portfolio value', value: v('portfolio-value') },
-        { key: 'cost-basis', label: 'Original cost basis', value: v('cost-basis') },
-        { key: 'yield-on-cost', label: 'Yield on cost', value: v('yield-on-cost'), emphasis: true },
-        { key: 'holding-months', label: 'Entered payout period', value: v('holding-months') },
-        { key: 'holding-monthly', label: 'Period monthly average', value: v('holding-monthly') },
-        { key: 'holding-annualized-yield', label: 'Annualized period pace', value: v('holding-annualized-yield') },
-      ]}
-    >
-      <p class="result-verdict">
-        <span data-result-value="verdict">{v('verdict')}</span>
-        <small>The 3–4% range is a broad educational reference, not a target or a measure of dividend safety.</small>
-      </p>
-    </ResultBreakdown>
-  </ResultCard>
-
-  <ToolArticle
-    lead="Portfolio yield connects the cash your holdings generate with the capital they represent today. Cost basis adds a second perspective, while the monthly figure turns an uneven payment calendar into a budgeting average."
-    faqTitle="Portfolio dividend yield FAQ"
-    faqId="portfolio-yield-faq-title"
-    faqs={faqs}
-    relatedTools={[
-      { href: '/monthly-dividend-income-calculator/', title: 'Monthly Dividend Income Calculator', description: 'Turn a monthly income goal into required portfolio principal.' },
-      { href: '/single-stock-dividend-calculator/', title: 'Single Stock Dividend Calculator', description: 'Inspect the yield and income from one stock position.' },
-      { href: '/dividend-calculator/', title: 'Dividend Calculator', description: 'Explore how growth and DRIP change modeled income.' },
-    ]}
-  >
-    <section>
-      <h2>How to calculate portfolio yield</h2>
-      <ol class="article-steps">
-        <li><strong>Total a full year of dividends.</strong> Add trailing 12-month distributions from every holding. Summing actual cash received naturally accounts for different payment schedules and position sizes.</li>
-        <li><strong>Use current market value for current yield.</strong> Combine the holdings’ present values. Do not use original cost in the primary field; cost belongs in the optional yield-on-cost calculation.</li>
-        <li><strong>Add cost basis if useful.</strong> Yield on cost shows income relative to your original purchase dollars. Clear the optional field if you do not have a reliable basis.</li>
-        <li><strong>Use months held only for period context.</strong> If the entered dividends cover a shorter period, that optional field shows a separate monthly and annualized pace without silently changing the main formula.</li>
-      </ol>
-    </section>
-
-    <section>
-      <h2>The formulas with default numbers</h2>
-      <div class="formula-block" aria-label="Portfolio yield formulas with default inputs">
-        <p><code>Current yield = $1,200 ÷ $30,000 × 100 = 4.00%</code></p>
-        <p><code>Monthly average = $1,200 ÷ 12 = $100.00</code></p>
-        <p><code>Quarterly average = $1,200 ÷ 4 = $300.00</code></p>
-        <p><code>Yield on cost = $1,200 ÷ $35,000 × 100 = 3.4286%</code></p>
-      </div>
-      <p>The portfolio is worth less than its $35,000 cost basis, so its 4.00% current yield is higher than its 3.43% yield on cost. Neither figure includes the unrealized price loss; yield measures cash payout relative to one chosen denominator, not total return.</p>
-      <p>As a weighted-yield check, imagine $18,000 yielding 3% ($540) and $12,000 yielding 5.5% ($660). Together they produce $1,200 on $30,000—exactly the default 4.00% portfolio yield.</p>
-    </section>
-
-    <section>
-      <h2>Worked example and benchmark reading</h2>
-      <dl class="example-ledger">
-        <div><dt>Current portfolio yield</dt><dd>4.00%</dd></div>
-        <div><dt>Monthly budgeting average</dt><dd>$100.00</dd></div>
-        <div><dt>Yield on $35,000 cost</dt><dd>3.43%</dd></div>
-        <div><dt>Benchmark reading</dt><dd>Top of 3–4%</dd></div>
-      </dl>
-      <p>At the defaults, the verdict places 4.00% at the top of the common 3–4% reference range. Below 3% reads “below,” while above 4% reads “above.” That description is context, not a grade: a sustainable payout and suitable diversification matter more than landing inside a band.</p>
-      <p>If $1,200 instead represented six months of payouts, entering 6 in months held would add a <strong>$200 monthly period average</strong> and an <strong>8.00% annualized pace</strong>. To make 8.00% the primary annual yield, you would enter the $2,400 annualized dividend total.</p>
-    </section>
-
-    <section>
-      <h2>Why yield is only one number</h2>
-      <p>A high yield can reflect a falling share price or an expected dividend cut; a low yield can accompany dividend growth. Results exclude taxes, fees, special distributions, and future payout changes. Review each holding’s payout history and role in the portfolio rather than using yield alone as a buy or sell signal.</p>
-    </section>
-  </ToolArticle>
-</ToolLayout>
+  <section>
+    <h2>Why you cannot just average the yields</h2>
+    <p>Take two holdings. One is worth $9,000 and yields 2%. The other is worth $1,000 and yields 10%.</p>
+    <Table caption="Two holdings and their real combined yield" head={['Holding', 'Worth', 'Yield', 'Yearly dividends']} rows={[['A', '$9,000', '2%', '$180'], ['B', '$1,000', '10%', '$100'], ['Together', '$10,000', '2.8%', '$280']]} />
+    <p>The average of 2% and 10% is 6%, which would be $600 a year. The real income is $280. Adding dollars first and dividing once keeps you honest.</p>
+  </section>
+  <section>
+    <h2>Look at who pays you</h2>
+    <p>The "Biggest payer" line is worth more than the yield. If one holding brings in over half of your dividends, one bad announcement cuts your income in half. In the example that opens this page, the second holding is a third of the value and pays 40% of the income. That is normal. At 70% it is worth a second look.</p>
+  </section>
+  <section>
+    <h2>Yield on cost has one good use</h2>
+    <p>If you paid $35,000 for shares that now pay $1,200, your yield on cost is 3.43%. It tells you how the purchase has turned out. It should not decide what you do next, because the $35,000 is gone. What counts is what the shares are worth today and what else that money could earn. There is a separate <a href="/yield-on-cost-calculator/">yield on cost calculator</a> that shows how it grows over the years.</p>
+  </section>
+  <section>
+    <h2>Keep the numbers fresh</h2>
+    <p>Dividends used here are usually the past year's. After a cut or a special dividend they mislead. Take out one-time special dividends, and if a company has changed its dividend, multiply the new amount by the payments per year.</p>
+  </section>
+  <Sources slot="sources" items={[
+    { href: 'https://www.irs.gov/taxtopics/tc703', label: 'IRS Topic 703: what counts as cost basis' },
+    { href: 'https://www.irs.gov/taxtopics/tc404', label: 'IRS Topic 404: dividends' },
+  ]} />
+</CalculatorPage>

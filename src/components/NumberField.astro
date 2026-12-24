@@ -11,8 +11,7 @@ interface Props {
   step?: string;
   error?: string;
   autocomplete?: string;
-  readOnly?: boolean;
-  derivedKey?: string;
+  inputType?: 'text' | 'date';
   required?: boolean;
 }
 
@@ -28,8 +27,7 @@ const {
   step = 'any',
   error,
   autocomplete = 'off',
-  readOnly = false,
-  derivedKey,
+  inputType = 'text',
   required = true,
 } = Astro.props;
 const hintId = `${id}-hint`;
@@ -54,16 +52,14 @@ const describedBy = [helper ? hintId : null, errorId].filter(Boolean).join(' ');
       class="number-field__input"
       id={id}
       name={name}
-      type="text"
+      type={inputType}
       inputmode="decimal"
       enterkeyhint="done"
       autocomplete={autocomplete}
       autocapitalize="off"
       spellcheck={false}
       value={String(value)}
-      readonly={readOnly}
-      data-field={derivedKey ? undefined : name}
-      data-derived-value={derivedKey}
+      data-field={name}
       data-number-input
       data-step={step}
       aria-describedby={describedBy}
@@ -78,12 +74,6 @@ const describedBy = [helper ? hintId : null, errorId].filter(Boolean).join(' ');
 </div>
 
 <style>
-  .number-field__input[readonly] {
-    background: var(--color-surface-subtle);
-    color: var(--color-text-muted);
-    cursor: default;
-  }
-
   .number-field {
     min-width: 0;
   }

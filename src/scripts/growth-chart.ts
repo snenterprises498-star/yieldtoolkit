@@ -1,4 +1,4 @@
-import { buildGrowthChartGeometry, type GrowthChartInput } from '../lib/chart';
+import { buildGrowthChartGeometry, pointLabel, type GrowthChartInput } from '../lib/chart';
 import { formatCurrency, formatNumber, formatPercent } from '../lib/format';
 
 interface ChartState {
@@ -87,7 +87,7 @@ export function updateGrowthChart(root: HTMLElement, data: GrowthChartInput, upd
     data.years.forEach((year, rowIndex) => {
       if (rowIndex < tableStartIndex) return;
       const row = document.createElement('tr');
-      appendCell(row, 'th', year === 0 ? 'Now' : `Year ${year}`);
+      appendCell(row, 'th', pointLabel(year, data.unit));
       data.series.forEach((series) => {
         appendCell(row, 'td', formatTableValue(series.values[rowIndex] ?? 0, format));
       });

@@ -1,0 +1,14 @@
+---
+interface Props {
+  label: string;
+  options: { label: string; values: Record<string, string> }[];
+}
+const { label, options } = Astro.props;
+---
+
+<div class="presets" role="group" aria-label={label}>
+  <span class="presets__label">{label}</span>
+  <div class="presets__buttons">
+    {options.map((option) => <button type="button" data-preset={JSON.stringify(option.values)}>{option.label}</button>)}
+  </div>
+</div>

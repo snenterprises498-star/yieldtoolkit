@@ -1,59 +1,45 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import AdSlot from '../components/AdSlot.astro';
-import { breadcrumbSchema, faqPageSchema, type SchemaFaq } from '../data/structured-data';
-import { tools } from '../data/site';
+import Icon from '../components/Icon.astro';
+import { breadcrumbSchema, calculatorSchema, faqPageSchema, type SchemaFaq } from '../data/structured-data';
+import { formatDate } from '../data/funds';
+import { SITE_REVIEWED } from '../data/updated';
 import '../styles/tool.css';
 
 interface Props {
   toolId: string;
   seoTitle: string;
   h1: string;
+  /** One or two short sentences; phones show it above the form. */
   description: string;
   metaDescription: string;
-  eyebrow: string;
-  toolNumber: string;
-  lastUpdated: string;
   pathname: string;
+  /** ISO date. */
+  updated?: string;
   schemaFaqs: SchemaFaq[];
-  schemaExtras?: Record<string, unknown>[];
+  /** Starting result for the bar that follows phone users while they edit the form. */
+  barLabel: string;
+  barValue: string;
 }
 
-const {
-  toolId,
-  seoTitle,
-  h1,
-  description,
-  metaDescription,
-  eyebrow,
-  toolNumber,
-  lastUpdated,
-  pathname,
-  schemaFaqs,
-  schemaExtras = [],
-} = Astro.props;
-
-const jsonLd = [faqPageSchema(schemaFaqs), breadcrumbSchema(h1, pathname), ...schemaExtras];
+const { toolId, seoTitle, h1, description, metaDescription, pathname, updated = SITE_REVIEWED, schemaFaqs, barLabel, barValue } = Astro.props;
+const jsonLd = [
+  calculatorSchema({ name: h1, description: metaDescription, pathname, updated }),
+  breadcrumbSchema(h1, pathname),
+  faqPageSchema(schemaFaqs),
+];
 ---
 
 <BaseLayout title={seoTitle} titleIsComplete={true} description={metaDescription} pathname={pathname} jsonLd={jsonLd}>
   <Breadcrumbs items={[{ label: h1 }]} />
-  <header class="tool-hero">
-    <div class="container tool-hero__grid">
-      <div class="tool-hero__copy">
-        <p class="eyebrow">{eyebrow}</p>
-        <h1>{h1}</h1>
-        <p class="tool-hero__description">{description}</p>
-        <AdSlot slotName="tool-top" minHeight={90} />
-      </div>
-      <dl class="tool-hero__facts" aria-label="Calculator facts">
-        <div><dt>Tool</dt><dd>{toolNumber} of {tools.length}</dd></div>
-        <div><dt>Currency</dt><dd>USD</dd></div>
-        <div><dt>Privacy</dt><dd>Runs in your browser</dd></div>
-        <div><dt>Data last updated</dt><dd>{lastUpdated}</dd></div>
-      </dl>
-    </div>
+  <header class="tool-hero container">
+    <h1>{h1}</h1>
+    <p class="tool-hero__description">{description}</p>
+    <p class="tool-hero__meta">
+      <span>Updated <time datetime={updated}>{formatDate(updated)}</time></span>
+      <span>By <a href="/about/">Imran Quraishi</a></span>
+    </p>
   </header>
 
   <div class="tool-shell container" data-calculator={toolId}>
@@ -61,17 +47,23 @@ const jsonLd = [faqPageSchema(schemaFaqs), breadcrumbSchema(h1, pathname), ...sc
       <section class="tool-form-panel" aria-label="Calculator inputs">
         <slot name="form" />
       </section>
-      <aside class="tool-results-column" aria-label="Calculator results">
+      <aside class="tool-results-column" id="result" aria-label="Calculator results" data-results-column>
         <slot name="results" />
       </aside>
     </div>
     <slot name="chart" />
+    <a class="result-bar" href="#result" data-result-bar hidden>
+      <span class="result-bar__text">
+        <span class="result-bar__label" data-bar-label>{barLabel}</span>
+        <strong data-bar-value>{barValue}</strong>
+      </span>
+      <span class="result-bar__more">Details <Icon name="chevron-down" size={16} /></span>
+    </a>
   </div>
 
   <div class="tool-content container">
     <slot />
   </div>
-  <div class="container"><AdSlot slotName="tool-end" minHeight={90} /></div>
 </BaseLayout>
 
 <script>
@@ -81,73 +73,43 @@ const jsonLd = [faqPageSchema(schemaFaqs), breadcrumbSchema(h1, pathname), ...sc
 
 <style>
   .tool-hero {
-    padding-block: clamp(var(--space-8), 5vw, var(--space-12));
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .tool-hero__grid {
-    display: grid;
-    min-width: 0;
-    gap: var(--space-8);
-    align-items: end;
-  }
-
-  .tool-hero__copy {
-    min-width: 0;
+    padding-block: var(--space-4) var(--space-2);
   }
 
   .tool-hero h1 {
-    max-width: 16ch;
-    margin-top: var(--space-4);
     font-family: var(--font-display);
-    font-size: var(--text-4xl);
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
     font-weight: 550;
-    letter-spacing: -0.03em;
-    line-height: 1.02;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
   }
 
   .tool-hero__description {
-    max-width: 62ch;
-    margin-top: var(--space-4);
+    max-width: 68ch;
+    margin-top: var(--space-2);
     color: var(--color-text-muted);
-    font-size: var(--text-lg);
-    line-height: 1.65;
+    font-size: var(--text-base);
+    line-height: 1.55;
   }
 
-  .tool-hero__facts {
-    min-width: 0;
-    padding-left: var(--space-4);
-    border-left: 3px solid var(--color-accent);
-  }
-
-  .tool-hero__facts > div {
+  .tool-hero__meta {
     display: flex;
-    min-height: 32px;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-4);
-    padding-block: var(--space-1);
-    border-bottom: 1px solid var(--color-border);
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--space-4);
+    color: var(--color-text-muted);
     font-size: var(--text-xs);
   }
 
-  .tool-hero__facts > div:last-child {
-    border-bottom: 0;
-  }
-
-  .tool-hero__facts dt {
-    color: var(--color-text-muted);
-  }
-
-  .tool-hero__facts dd {
-    color: var(--color-text);
-    font-weight: 650;
-    text-align: right;
+  .tool-hero__meta a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
   }
 
   .tool-shell {
     min-width: 0;
-    padding-block: clamp(var(--space-6), 5vw, var(--space-12)) var(--space-8);
+    padding-block: 0 var(--space-8);
   }
 
   .tool-workspace {
@@ -159,7 +121,7 @@ const jsonLd = [faqPageSchema(schemaFaqs), breadcrumbSchema(h1, pathname), ...sc
 
   .tool-form-panel {
     min-width: 0;
-    padding: clamp(var(--space-4), 3.5vw, var(--space-8));
+    padding: clamp(var(--space-4), 3vw, var(--space-8));
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     background: var(--color-surface);
@@ -167,6 +129,7 @@ const jsonLd = [faqPageSchema(schemaFaqs), breadcrumbSchema(h1, pathname), ...sc
 
   .tool-results-column {
     min-width: 0;
+    scroll-margin-top: calc(var(--header-height) + var(--space-4));
   }
 
   .tool-content {
@@ -174,15 +137,67 @@ const jsonLd = [faqPageSchema(schemaFaqs), breadcrumbSchema(h1, pathname), ...sc
     padding-bottom: var(--space-16);
   }
 
-  @media (min-width: 64rem) {
-    .tool-hero__grid {
-      grid-template-columns: minmax(0, 1fr) 20rem;
-      gap: var(--space-16);
-    }
+  .result-bar {
+    position: fixed;
+    z-index: 30;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    min-height: 60px;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-2) var(--gutter) calc(var(--space-2) + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--color-border-strong);
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+    box-shadow: 0 -6px 18px rgb(15 21 18 / 0.08);
+  }
 
+  .result-bar[hidden] {
+    display: none;
+  }
+
+  .result-bar__text {
+    min-width: 0;
+  }
+
+  .result-bar__label {
+    display: block;
+    overflow: hidden;
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .result-bar strong {
+    display: block;
+    font-size: var(--text-xl);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .result-bar__more {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-accent-ink);
+    font-size: var(--text-sm);
+    font-weight: 650;
+  }
+
+  @media (min-width: 64rem) {
     .tool-workspace {
       grid-template-columns: minmax(0, 1.08fr) minmax(21rem, 0.92fr);
-      gap: var(--space-6);
+    }
+
+    .result-bar {
+      display: none;
     }
   }
 

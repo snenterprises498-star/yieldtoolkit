@@ -1,207 +1,67 @@
-import { parseSafeNumber } from '../parse';
-import {
-  hasFieldErrors,
-  validateNumericValue,
-  type FieldErrors,
-  type NumberValidationRules,
-} from '../validation';
-import {
-  SCHD_LIMITS,
-  calculateSchdProjection,
-  type SchdProjection,
-} from './schd';
+import { formatCurrency, formatNumber, formatPercent, formatShares } from '../format';
+import { change, money, parseNumbers, percent, positive, wholeYears, type CalculatorDefinition } from './fields';
+import { projectHolding, type HoldingInputs, type HoldingResult } from './holding';
+import { copyLines, yearsText } from './shared';
 
-/** Static educational assumptions; no security quote or distribution API is used. Last updated Dec 2026. */
-export const DRIP_DATA_LAST_UPDATED = 'Dec 2026';
+interface Inputs extends HoldingInputs { startWith: string }
 
-export type DripStartMode = 'shares' | 'investment';
-
-export interface DripInputs {
-  startMode: DripStartMode;
-  initialShares: number;
-  initialInvestment: number;
-  pricePerShare: number;
-  annualDps: number;
-  annualPriceGrowthPercent: number;
-  years: number;
-}
-
-export type DripNumericField = Exclude<keyof DripInputs, 'startMode'>;
-export type DripFieldErrors = FieldErrors<DripNumericField>;
-export type DripFormState = Record<DripNumericField, string> & { useInvestment: boolean };
-
-export interface DripProjection extends SchdProjection {
-  startMode: DripStartMode;
-  initialShares: number;
-  initialInvestment: number;
-  startingYieldPercent: number;
-  /** DRIP portfolio value minus no-DRIP share value and accumulated cash dividends. */
-  extraValueFromDrip: number;
-}
-
-export interface DripParseResult {
-  isValid: boolean;
-  errors: DripFieldErrors;
-  inputs: DripInputs | null;
-}
-
-export const DRIP_DEFAULT_INPUTS: Readonly<DripInputs> = {
-  startMode: 'shares',
-  initialShares: 100,
-  initialInvestment: 2500,
-  pricePerShare: 25,
-  annualDps: 1,
-  annualPriceGrowthPercent: 5,
-  years: 10,
+const RULES = {
+  shares: positive('your number of shares'), amount: positive('the amount you have invested'), price: positive('the share price', 1e7),
+  annualDps: money('the yearly dividend per share', 1e6), monthlyAdd: money('what you add each month', 1e9),
+  priceGrowth: change('a yearly price change'), dividendGrowth: change('a yearly dividend change'), years: wholeYears('the number of years'), tax: percent('a tax rate', 0, 60),
 };
 
-export const DRIP_DEFAULT_FORM_STATE: Readonly<DripFormState> = {
-  initialShares: '100',
-  initialInvestment: '2500',
-  pricePerShare: '25',
-  annualDps: '1.00',
-  annualPriceGrowthPercent: '5',
-  years: '10',
-  useInvestment: false,
-};
-
-const FIELDS: DripNumericField[] = [
-  'initialShares',
-  'initialInvestment',
-  'pricePerShare',
-  'annualDps',
-  'annualPriceGrowthPercent',
-  'years',
-];
-
-const RULES: Record<DripNumericField, NumberValidationRules> = {
-  initialShares: {
-    label: 'your starting share count',
-    exclusiveMin: 0,
-    max: SCHD_LIMITS.maxShares,
-    emptyMessage: 'Enter your starting number of shares.',
-    minMessage: 'Initial shares must be greater than 0.',
-    maxMessage: 'Enter 1 trillion shares or fewer.',
+export const calculator: CalculatorDefinition<Inputs, HoldingResult> = {
+  toolId: 'drip',
+  defaults: { startWith: 'shares', shares: '100', amount: '2500', price: '25', annualDps: '1.00', paymentsPerYear: '4', monthlyAdd: '0', priceGrowth: '5', dividendGrowth: '3', years: '10', tax: '0' },
+  parse(state) {
+    const startWith = state.startWith === 'amount' ? 'amount' : 'shares';
+    const { errors, values: v, isValid } = parseNumbers(state, RULES, [startWith === 'amount' ? 'shares' : 'amount']);
+    return { isValid, errors, inputs: isValid ? {
+      startWith, shares: startWith === 'amount' ? v.amount / v.price : v.shares, price: v.price, annualDps: v.annualDps, paymentsPerYear: Number(state.paymentsPerYear),
+      monthlyAdd: v.monthlyAdd, priceGrowthPercent: v.priceGrowth, dividendGrowthPercent: v.dividendGrowth, years: v.years, taxPercent: v.tax,
+    } : null };
   },
-  initialInvestment: {
-    label: 'your starting investment',
-    exclusiveMin: 0,
-    max: 1e12,
-    emptyMessage: 'Enter your starting investment amount.',
-    minMessage: 'Initial investment must be greater than 0.',
-    maxMessage: 'Enter an investment of $1 trillion or less.',
-  },
-  pricePerShare: {
-    label: 'a share price',
-    exclusiveMin: 0,
-    max: SCHD_LIMITS.maxPrice,
-    emptyMessage: 'Enter the starting share price.',
-    minMessage: 'Share price must be greater than 0.',
-    maxMessage: 'Enter a share price of $10,000,000 or less.',
-  },
-  annualDps: {
-    label: 'an annual dividend per share',
-    min: 0,
-    max: SCHD_LIMITS.maxDps,
-    emptyMessage: 'Enter annual dividends per share (use 0 for none).',
-    minMessage: 'Annual DPS cannot be negative; use 0 for no dividend.',
-    maxMessage: 'Enter an annual DPS of $1,000,000 or less.',
-  },
-  annualPriceGrowthPercent: {
-    label: 'an annual price growth rate',
-    min: 0,
-    max: SCHD_LIMITS.maxGrowthPercent,
-    emptyMessage: 'Enter annual price growth (use 0 for none).',
-    minMessage: 'Enter a price growth rate from 0 to 100%.',
-    maxMessage: 'Enter a price growth rate from 0 to 100%.',
-  },
-  years: {
-    label: 'a projection period',
-    min: 1,
-    max: SCHD_LIMITS.maxYears,
-    integer: true,
-    emptyMessage: 'Enter the number of years to project.',
-    minMessage: 'Enter a whole number of years from 1 to 50.',
-    maxMessage: 'Enter a whole number of years from 1 to 50.',
-    integerMessage: 'Enter a whole number of years from 1 to 50.',
+  calculate: projectHolding,
+  createView(inputs, { years, end }) {
+    const span = yearsText(inputs.years);
+    const cashTotal = end.cash.value + end.cash.dividendsTotal;
+    const extra = end.reinvest.value - cashTotal;
+    return {
+      values: {
+        'primary-label': `Value after ${span} with DRIP on`,
+        'primary-value': formatCurrency(end.reinvest.value),
+        'primary-note': `${formatShares(end.reinvest.shares)} shares at ${formatCurrency(end.price)} each`,
+        'drip-income': formatCurrency(end.reinvest.dividendsThisYear),
+        'extra-shares': formatShares(end.reinvest.shares - end.cash.shares),
+        yield: formatPercent(inputs.annualDps / inputs.price),
+        'cash-value': formatCurrency(end.cash.value),
+        'cash-collected': formatCurrency(end.cash.dividendsTotal),
+        'cash-total': formatCurrency(cashTotal),
+        'cash-income': formatCurrency(end.cash.dividendsThisYear),
+        difference: formatCurrency(extra),
+        invested: formatCurrency(end.invested),
+        reinvested: formatCurrency(end.reinvest.dividendsTotal),
+        ...(extra < 0 ? { message: 'Taking the cash comes out ahead here, because the price does not grow enough to pay back what you reinvest.' } : { message: '' }),
+      },
+      labels: { 'drip-income': `Dividends in year ${inputs.years}, DRIP on`, 'cash-income': `Dividends in year ${inputs.years}, DRIP off` },
+      states: { message: extra < 0 ? 'warning' : '' },
+      fieldVisibility: { shares: inputs.startWith === 'shares', amount: inputs.startWith === 'amount' },
+      chart: {
+        title: `DRIP on or off, ${span}`,
+        description: `With DRIP the holding ends at ${formatCurrency(end.reinvest.value)}. Without it, shares and collected cash add up to ${formatCurrency(cashTotal)}.`,
+        years: years.map((point) => point.year),
+        series: [
+          { key: 'drip', label: 'DRIP on', values: years.map((point) => point.reinvest.value), lineStyle: 'solid', color: 'primary' },
+          { key: 'cash', label: 'DRIP off (shares + cash)', values: years.map((point) => point.cash.value + point.cash.dividendsTotal), lineStyle: 'dashed', color: 'secondary' },
+        ],
+      },
+      copyText: copyLines('DRIP Calculator', '/drip-calculator/', [
+        `Start: ${formatShares(inputs.shares)} shares at ${formatCurrency(inputs.price)}, paying ${formatCurrency(inputs.annualDps)} a share a year`,
+        `Price ${formatNumber(inputs.priceGrowthPercent)}% a year, dividend ${formatNumber(inputs.dividendGrowthPercent)}% a year, ${formatCurrency(inputs.monthlyAdd)} added monthly, ${formatNumber(inputs.taxPercent)}% tax, ${span}`,
+        `DRIP on: ${formatCurrency(end.reinvest.value)}`,
+        `DRIP off: ${formatCurrency(end.cash.value)} in shares + ${formatCurrency(end.cash.dividendsTotal)} cash`,
+      ]),
+    };
   },
 };
-
-function clampFinite(value: number, min: number, max: number): number {
-  if (!Number.isFinite(value)) return min;
-  return Math.min(max, Math.max(min, value));
-}
-
-/** Validates only the active starting-mode field; an inactive hidden field never blocks calculation. */
-export function parseDripForm(state: DripFormState): DripParseResult {
-  const useInvestment = Boolean(state.useInvestment);
-  const activeStartField: DripNumericField = useInvestment ? 'initialInvestment' : 'initialShares';
-  const values = {} as Record<DripNumericField, number | null>;
-  const errors: DripFieldErrors = {};
-
-  for (const field of FIELDS) {
-    values[field] = parseSafeNumber(state[field]);
-    if (field === activeStartField || (field !== 'initialShares' && field !== 'initialInvestment')) {
-      const message = validateNumericValue(values[field], RULES[field]);
-      if (message) errors[field] = message;
-    }
-  }
-
-  if (hasFieldErrors(errors)) return { isValid: false, errors, inputs: null };
-  return {
-    isValid: true,
-    errors,
-    inputs: {
-      startMode: useInvestment ? 'investment' : 'shares',
-      initialShares: values.initialShares ?? 0,
-      initialInvestment: values.initialInvestment ?? 0,
-      pricePerShare: values.pricePerShare!,
-      annualDps: values.annualDps!,
-      annualPriceGrowthPercent: values.annualPriceGrowthPercent!,
-      years: values.years!,
-    },
-  };
-}
-
-/**
- * Generic DRIP projection using the locked Step 2 quarterly engine. Starting shares are either
- * entered directly or calculated as investment ÷ price. Each quarter reinvests current shares'
- * dividend at that quarter's price; no-DRIP payouts accumulate as non-interest-bearing cash.
- */
-export function calculateDripProjection(inputs: DripInputs): DripProjection {
-  const price = clampFinite(inputs.pricePerShare, 0, SCHD_LIMITS.maxPrice);
-  const startMode: DripStartMode = inputs.startMode === 'investment' ? 'investment' : 'shares';
-  const enteredShares = clampFinite(inputs.initialShares, 0, SCHD_LIMITS.maxShares);
-  const enteredInvestment = clampFinite(inputs.initialInvestment, 0, 1e12);
-  const rawShares = startMode === 'investment'
-    ? (price > 0 ? enteredInvestment / price : 0)
-    : enteredShares;
-  const initialShares = clampFinite(rawShares, 0, SCHD_LIMITS.maxShares);
-  const annualDps = clampFinite(inputs.annualDps, 0, SCHD_LIMITS.maxDps);
-  const annualPriceGrowthPercent = clampFinite(
-    inputs.annualPriceGrowthPercent,
-    0,
-    SCHD_LIMITS.maxGrowthPercent,
-  );
-  const years = Math.floor(clampFinite(inputs.years, 0, SCHD_LIMITS.maxYears));
-
-  const projection = calculateSchdProjection({
-    shares: initialShares,
-    pricePerShare: price,
-    annualDps,
-    annualPriceGrowthPercent,
-    annualDividendGrowthPercent: 0,
-    years,
-    drip: true,
-  });
-
-  return {
-    ...projection,
-    startMode,
-    initialShares,
-    initialInvestment: initialShares * price,
-    startingYieldPercent: price > 0 ? (annualDps / price) * 100 : 0,
-    extraValueFromDrip:
-      projection.drip.endingPortfolioValue - projection.nonDrip.totalValueIncludingCash,
-  };
-}

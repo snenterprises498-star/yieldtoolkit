@@ -1,41 +1,46 @@
 ---
 import ContentPage from '../../components/ContentPage.astro';
-import AdSlot from '../../components/AdSlot.astro';
-const adPreferencesUrl = 'https://support.google.com/ads/answer/2662856?hl=en';
 ---
-<ContentPage seoTitle="Privacy Policy | YieldToolkit" description="Learn what YieldToolkit stores today, how browser calculations and theme preference work, and what changes before ads or analytics." eyebrow="Your information" heading="Privacy Policy" intro="This policy explains what happens when you use YieldToolkit today, and what would change if planned third-party services are activated later." pathname="/privacy-policy/" showAdSlots={true}>
-  <p><strong>Last updated: December 2026.</strong> This policy is written to make our current practices understandable. It is not a representation that every future service or jurisdictional requirement is covered; before adding a service, we will update this page and any required notice or consent flow.</p>
+<ContentPage seoTitle="Privacy Policy | YieldToolkit" description="What YieldToolkit and its partners collect: Google Analytics, Google AdSense cookies, your ad choices, and why calculator inputs stay with you." heading="Privacy policy" intro="The short version: what you type into a calculator stays in your browser. Google Analytics counts visits, and Google may use cookies to show ads." pathname="/privacy-policy/">
   <section>
-    <h2>What YieldToolkit collects now</h2>
-    <p>We do not ask you to create an account, and we do not receive the numbers you enter in calculators. Calculator calculations happen in your browser. The tools do not submit your balances, holdings, goals, or projections to a YieldToolkit server or a market-data API.</p>
-    <p>The site stores one preference in your browser's <code>localStorage</code>: your light or dark theme choice. That value stays in the browser on your device; it is not sent to us. If you clear site data, the theme preference is removed. Your browser may also create ordinary technical records when it requests a website, such as temporary network data held by your internet provider or hosting infrastructure. YieldToolkit does not use those records to build a profile of your calculator inputs.</p>
-  </section>
-  <AdSlot slotName="content-mid" minHeight={250} />
-  <section>
-    <h2>Cookies and third-party services</h2>
-    <p>YieldToolkit currently sets no cookies for analytics, advertising, login, or preference storage. Theme preference uses localStorage, not a cookie. The site uses <strong>Google Analytics 4</strong> (measurement ID <code>G-XLTYC442W5</code>) to understand aggregate site use, such as which pages and tools are visited. Google AdSense is not active on this site.</p>
-    <div class="content-callout">
-      <p><strong>Service status:</strong> Google Analytics 4 <em>is active</em> and processes usage information (such as pages viewed, approximate region, device type, and referral) under <a href="https://policies.google.com/technologies" rel="noopener noreferrer">Google's technologies policy</a>. Calculator inputs are never sent to Analytics — calculations stay in your browser. Google AdSense <em>is not active</em>; it may be enabled later for display advertising, in which case we will revise this policy and add any notices or choices required before activation.</p>
-    </div>
-    <p>If Google advertising is later enabled, it will be a third-party advertising partner. You can review Google's information about <a href={adPreferencesUrl} rel="noopener noreferrer">controlling the ads you see and ad personalization</a>. That link is provided for information; it does not mean Google advertising is active here now.</p>
+    <h2>What you type into calculators</h2>
+    <p>All calculations happen on your own device. Your balances, shares, age and results are not sent to YieldToolkit or to anyone else, and they are not saved. There are no accounts on this site.</p>
+    <p>If you switch between light and dark mode, that choice is kept in your browser's local storage. You can remove it by clearing the data for this site.</p>
   </section>
   <section>
-    <h2>No sale of personal information</h2>
-    <p>We do not sell personal information. We do not have YieldToolkit user accounts or a database of calculator values. We do not disclose calculator inputs because they remain in the browser. We do not use information from this site to make decisions about an individual.</p>
-    <p>If future advertising or analytics services process information directly, those providers may act under their own privacy terms. We will describe the services and any applicable controls here before turning them on.</p>
+    <h2>Google Analytics</h2>
+    <p>The site uses Google Analytics 4 to see which pages people visit, roughly where they come from and what kind of device they use. Google Analytics sets cookies, such as <code>_ga</code>, to tell a returning visitor from a new one. The numbers you type are not part of this.</p>
+    <p>To opt out everywhere, install <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google's opt-out add-on</a> or block cookies in your browser.</p>
   </section>
   <section>
-    <h2>Privacy rights and requests</h2>
-    <p>Depending on where you live, laws such as the GDPR or CCPA/CPRA may give you rights concerning personal information, including the right to ask about access, correction, deletion, or certain uses. YieldToolkit currently does not hold calculator entries or account profiles that we could retrieve. Browser theme preference can be deleted by clearing localStorage/site data in your browser.</p>
-    <p>For a question about privacy or a request concerning information that you believe we hold, write to <a href="mailto:hello@yieldtoolkit.com">hello@yieldtoolkit.com</a>. We will review the request and respond, usually within 2 business days. We will not ask you to send financial account details to verify a privacy request.</p>
+    <h2>Google AdSense and advertising cookies</h2>
+    <p>The site loads Google AdSense, which pays for running it when ads are shown.</p>
+    <ul>
+      <li>Third-party vendors, including Google, use cookies to show ads based on your earlier visits to this site or other sites.</li>
+      <li>Google's advertising cookies let Google and its partners show you ads based on your visits to this site and other sites on the internet.</li>
+      <li>You can turn off personalized ads in <a href="https://adssettings.google.com/" rel="noopener">Google Ads Settings</a>. For other vendors, use <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>.</li>
+    </ul>
+    <p>Google explains what it does with this data on <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from sites that use its services</a>.</p>
   </section>
   <section>
-    <h2>Children's privacy</h2>
-    <p>YieldToolkit is a general educational website for adults and is not directed to children under 13. We do not knowingly collect personal information from children under 13. If you believe a child has sent us personal information, contact us and we will review the message and remove information we can identify.</p>
+    <h2>Visitors from Europe, the UK and Switzerland</h2>
+    <p>In these places analytics and advertising cookies are off by default on this site. They are only used if you agree in a consent message, and you can change your mind there later.</p>
   </section>
   <section>
-    <h2>Changes to this policy</h2>
-    <p>We may update this page when site practices change or when wording needs clarification. The “Last updated” date will change when a material revision is published. Please check this page again after a change; continued use of the site does not replace any consent that a law may require.</p>
-    <p>For general details about the site, see <a href="/about/">About YieldToolkit</a>. For questions about terms or the educational nature of calculations, read <a href="/terms-disclaimer/">Terms &amp; Disclaimer</a>.</p>
+    <h2>Hosting and email</h2>
+    <p>The site is hosted by Cloudflare. Like any host, it handles technical data such as your IP address to deliver pages and stop attacks. If you write to us, your message and address are used to answer you and for nothing else.</p>
+  </section>
+  <section>
+    <h2>Your rights</h2>
+    <p>Laws such as the GDPR and the CCPA may let you ask what is held about you, have it corrected or have it deleted. We do not sell personal information for money. Personalized ads can count as "sharing" under California law, and the links above let you opt out.</p>
+    <p>For any request, write to <a href="mailto:hello@yieldtoolkit.com">hello@yieldtoolkit.com</a>. You will normally get an answer within two working days.</p>
+  </section>
+  <section>
+    <h2>Children</h2>
+    <p>This site is for adults. We do not knowingly collect information from children under 13. The Trump Account calculator is for parents and only asks for a birth year, which stays in the browser like everything else.</p>
+  </section>
+  <section>
+    <h2>Changes</h2>
+    <p>If something here changes, this page and the date at the top will change with it.</p>
   </section>
 </ContentPage>

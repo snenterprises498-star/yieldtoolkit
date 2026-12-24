@@ -1,0 +1,133 @@
+---
+import ToolLayout from './ToolLayout.astro';
+import ToolForm from '../components/ToolForm.astro';
+import NumberField from '../components/NumberField.astro';
+import SelectField from '../components/SelectField.astro';
+import ToggleField from '../components/ToggleField.astro';
+import Presets from '../components/Presets.astro';
+import RowList from '../components/RowList.astro';
+import ResultCard from '../components/ResultCard.astro';
+import MetricGrid from '../components/MetricGrid.astro';
+import GrowthChart from '../components/GrowthChart.astro';
+import ToolArticle from '../components/ToolArticle.astro';
+import type { CalculatorDefinition } from '../lib/calculators/fields';
+import type { FundConfig } from '../lib/calculators/fund';
+
+export interface FieldSpec {
+  name: string;
+  label: string;
+  type?: 'number' | 'select' | 'toggle' | 'date';
+  helper?: string;
+  prefix?: string;
+  suffix?: string;
+  /** Spoken unit when the visible suffix is short. */
+  unit?: string;
+  options?: { value: string; label: string }[];
+  optional?: boolean;
+}
+export interface FieldGroup { legend: string; fields: FieldSpec[] }
+export interface RowSpec { legend: string; noun: string; max: number; fields: FieldSpec[] }
+/** `label` is only needed when the calculator does not supply one that changes with the inputs. */
+export interface ResultItem { key: string; label?: string; strong?: boolean }
+export interface ResultGroup { title: string; layout?: 'cards' | 'rows'; items: ResultItem[] }
+
+interface Props {
+  calculator: CalculatorDefinition<any, any>;
+  seoTitle: string;
+  h1: string;
+  description: string;
+  metaDescription: string;
+  pathname: string;
+  updated?: string;
+  formTitle: string;
+  formNote: string;
+  groups: FieldGroup[];
+  rows?: RowSpec;
+  presets?: { label: string; options: { label: string; values: Record<string, string> }[] };
+  resultTitle?: string;
+  results: ResultGroup[];
+  chartNote?: string;
+  faqTitle: string;
+  faqs: { question: string; answer: string }[];
+  related: { href: string; title: string; description: string }[];
+  fundConfig?: FundConfig;
+}
+
+const props = Astro.props;
+const { calculator, groups, rows, presets, results, fundConfig } = props;
+const parsed = calculator.parse({ ...calculator.defaults });
+if (!parsed.isValid || !parsed.inputs) throw new Error(`${calculator.toolId}: the starting values do not pass its own checks: ${JSON.stringify(parsed.errors)}`);
+const view = calculator.createView(parsed.inputs, calculator.calculate(parsed.inputs));
+const value = (key: string) => {
+  if (!(key in view.values)) throw new Error(`${calculator.toolId}: no result called "${key}"`);
+  return view.values[key]!;
+};
+const id = (name: string) => `${calculator.toolId}-${name}`;
+const visible = (key: string) => view.fieldVisibility?.[key] ?? true;
+const shown = (key: string) => view.rowVisibility?.[key] ?? true;
+const start = calculator.defaults;
+---
+
+<ToolLayout
+  toolId={calculator.toolId}
+  seoTitle={props.seoTitle}
+  h1={props.h1}
+  description={props.description}
+  metaDescription={props.metaDescription}
+  pathname={props.pathname}
+  updated={props.updated}
+  schemaFaqs={props.faqs}
+  barLabel={value('primary-label')}
+  barValue={value('primary-value')}
+>
+  <ToolForm slot="form" title={props.formTitle} note={props.formNote}>
+    <Fragment slot="note"><slot name="form-note" /></Fragment>
+    {rows && <RowList toolId={calculator.toolId} spec={rows} defaults={start} />}
+    {groups.map((group) => (
+      <fieldset class="form-section">
+        <legend>{group.legend}</legend>
+        <div class="form-grid">
+          {group.fields.map((field) => (
+            <div data-field-container={field.name} hidden={!visible(field.name)}>
+              {field.type === 'select' && <SelectField id={id(field.name)} name={field.name} label={field.label} value={String(start[field.name])} options={field.options ?? []} helper={field.helper} />}
+              {field.type === 'toggle' && <ToggleField id={id(field.name)} name={field.name} label={field.label} description={field.helper ?? ''} checked={Boolean(start[field.name])} />}
+              {(!field.type || field.type === 'number' || field.type === 'date') && (
+                <NumberField id={id(field.name)} name={field.name} label={field.label} value={String(start[field.name] ?? '')} helper={field.helper} prefix={field.prefix} suffix={field.suffix} unitLabel={field.unit} required={!field.optional} inputType={field.type === 'date' ? 'date' : 'text'} />
+              )}
+            </div>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+    {presets && <Presets label={presets.label} options={presets.options} />}
+  </ToolForm>
+
+  <ResultCard slot="results" title={props.resultTitle} primaryLabel={value('primary-label')} primaryValue={value('primary-value')} primaryNote={value('primary-note')}>
+    {results.map((group, index) => (
+      <section class="result-section" aria-labelledby={id(`result-${index}`)}>
+        <h3 id={id(`result-${index}`)}>{group.title}</h3>
+        {group.layout === 'rows' ? (
+          <dl class="breakdown">
+            {group.items.map((item) => (
+              <div class:list={[{ breakdown__emphasis: item.strong }]} data-result-row={item.key} hidden={!shown(item.key)}>
+                <dt data-result-label={item.key}>{view.labels?.[item.key] ?? item.label}</dt>
+                <dd data-result-value={item.key}>{value(item.key)}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          <MetricGrid items={group.items.map((item) => ({ key: item.key, label: view.labels?.[item.key] ?? item.label ?? '', labelKey: item.key, value: value(item.key) }))} />
+        )}
+      </section>
+    ))}
+    {'message' in view.values && <p class="result-verdict" data-result-value="message" data-result-state="message" data-state={view.states?.message}>{view.values.message}</p>}
+  </ResultCard>
+
+  {view.chart && <GrowthChart slot="chart" id={`${calculator.toolId}-chart`} data={view.chart} footnote={props.chartNote} />}
+
+  {fundConfig && <script type="application/json" data-fund-config set:html={JSON.stringify(fundConfig).replace(/</g, '\\u003c')} />}
+  <ToolArticle faqTitle={props.faqTitle} faqs={props.faqs} relatedTools={props.related}>
+    <slot />
+    <Fragment slot="sources"><slot name="sources" /></Fragment>
+  </ToolArticle>
+</ToolLayout>

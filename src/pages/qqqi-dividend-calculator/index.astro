@@ -1,0 +1,74 @@
+---
+import CalculatorPage from '../../layouts/CalculatorPage.astro';
+import Sources from '../../components/Sources.astro';
+import Table from '../../components/Table.astro';
+import { fundPage } from '../../data/fund-page';
+import { formatDate, formatPayout, payoutRange } from '../../data/funds';
+import { related } from '../../data/site';
+import { formatCurrency, formatNumber } from '../../lib/format';
+import { projectHolding } from '../../lib/calculators/holding';
+
+const page = fundPage({
+  ticker: 'QQQI', pathname: '/qqqi-dividend-calculator/', start: { price: '0', payout: '0' },
+  presets: [{ label: 'Price stays put', values: { price: '0', payout: '0' } }, { label: 'Price and payout fall 3% a year', values: { price: '-3', payout: '-3' } }, { label: 'Fall 8% a year', values: { price: '-8', payout: '-8' } }],
+});
+const { fund, total } = page;
+const { low, high } = payoutRange(fund);
+const thousand = page.forIncome(1000);
+const shares = 10000 / fund.price;
+const falling = [0, -3, -8].map((rate) => {
+  const { end } = projectHolding({ shares, price: fund.price, annualDps: total, priceGrowthPercent: rate, dividendGrowthPercent: rate, years: 10, paymentsPerYear: 12, monthlyAdd: 0, taxPercent: 0 });
+  return [rate === 0 ? 'No change' : `${rate}% a year`, formatCurrency(end.cash.value, 0), formatCurrency(end.cash.dividendsTotal, 0), formatCurrency(end.cash.dividendsThisYear / 12)];
+});
+const faqs = [
+  { question: 'How many shares of QQQI make $1,000 a month?', answer: `About ${formatNumber(thousand.shares)} shares at the average of the last 12 payouts. At ${page.priceText} a share that is ${formatCurrency(thousand.cost, 0)}.` },
+  { question: 'When is the next QQQI dividend?', answer: `NEOS has published every 2027 date. The first ex-date is ${formatDate(fund.schedule[0]!.ex)}, paid on ${formatDate(fund.schedule[0]!.pay)}. The amount is announced close to the ex-date.` },
+  { question: 'Is QQQI’s payout just my own money coming back?', answer: 'Not by itself. For tax purposes most of it has been called return of capital, but that is a tax label. The real test is the share price. If the price holds while you get paid, the money came from the fund’s returns.' },
+  { question: 'Do I pay tax on QQQI payouts?', answer: 'The part labeled return of capital is not taxed when you get it. It lowers your cost basis, so you pay more capital gains tax when you sell. Once your basis reaches zero, further return of capital is taxed as a gain in that year.' },
+  { question: 'Is QQQI the same as JEPQ?', answer: 'Both sell options on the Nasdaq-100. QQQI uses index options directly, which is what makes the return of capital treatment possible. JEPQ gets its option income another way and most of its payout is taxed as ordinary income.' },
+];
+---
+
+<CalculatorPage
+  {...page.props}
+  seoTitle="QQQI Dividend Calculator: Monthly Income & Shares Needed"
+  h1="QQQI Dividend Calculator"
+  description="Your QQQI income per month today, and what is left if the share price slips."
+  metaDescription="Calculate QQQI monthly income and the shares needed for $1,000 a month. Test a falling share price and see the full QQQI dividend history."
+  faqTitle="QQQI questions"
+  faqs={faqs}
+  related={related('/spyi-dividend-calculator/', '/jepq-dividend-calculator/', '/drip-calculator/', '/monthly-dividend-income-calculator/')}
+>
+  <section>
+    <h2>What if the share price keeps slipping?</h2>
+    <p>With a yield near {page.yieldText}, this is the first thing to check. QQQI's payout is set as a share of its price, so when the price falls, the payout tends to fall with it. Here is $10,000 after ten years with every payout spent:</p>
+    <Table caption="$10,000 in QQQI after ten years at three rates of decline" head={['Price and payout', 'Shares worth', 'Cash received', 'Income a month in year 10']} rows={falling} />
+    <p>Even at 8% a year the cash adds up to a lot, but the income at the end is less than half of what it was. QQQI started trading near $50 in January 2024 and stood at {page.priceText} on {page.priceDate}. So far it has held. It is also a young fund that has not been through a long bear market.</p>
+  </section>
+  <section>
+    <h2>QQQI dividend history</h2>
+    <p>The last 12 payouts add up to {page.totalText} a share. They ran from {formatPayout(low.amount)} to {formatPayout(high.amount)}.</p>
+    <Table caption="Last 12 QQQI payouts" head={['Ex-date', 'Paid', 'Per share']} rows={page.payoutRows(12)} />
+    <h3>By year</h3>
+    <Table caption="QQQI payouts per share by year" head={['Year', 'Payouts per share', 'Change']} rows={page.yearRows()} />
+    <p>The fund launched in late January 2024, so that year has 11 payments.</p>
+  </section>
+  <section>
+    <h2>QQQI pay dates for 2027</h2>
+    <Table caption="QQQI ex-dates and pay dates in 2027" head={['Ex-date', 'Paid']} rows={page.dateRows()} />
+    <p>Own the shares before the ex-date to get that month's payment.</p>
+  </section>
+  <section>
+    <h2>Shares needed</h2>
+    <Table caption="QQQI shares and cost for a monthly income" head={['Income a month', 'QQQI shares', `Cost at ${page.priceText}`]} rows={page.incomeRows([100, 250, 500, 1000, 2000, 5000])} />
+  </section>
+  <section>
+    <h2>Return of capital, in plain words</h2>
+    <p>Say you buy one share at $50 and it pays $7 in a year, all of it labeled return of capital. You owe no tax on the $7 that year. Your cost basis drops from $50 to $43. Sell at $50 later and your taxable gain is $7. The tax is delayed, and it may be charged at the lower long-term rate.</p>
+    <p>For January to May 2025 NEOS reported about 99% of QQQI's payout as return of capital. The label can change from year to year, and only the 1099-DIV you get after the year ends is final. In an IRA none of this matters.</p>
+  </section>
+  <Sources slot="sources" note={`Payouts, dates and price were checked on ${formatDate(fund.checked)}.`} items={[
+    { href: fund.source, label: 'NEOS Investments: QQQI payouts, 2027 schedule, price and fee' },
+    { href: 'https://www.irs.gov/taxtopics/tc404', label: 'IRS Topic 404: return of capital and cost basis' },
+  ]} />
+</CalculatorPage>

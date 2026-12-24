@@ -1,44 +1,36 @@
 ---
 import Icon from './Icon.astro';
-import AdSlot from './AdSlot.astro';
-import '../styles/guide-links.css';
-
-export interface ToolFaq {
-  question: string;
-  answer: string;
-}
-
-export interface RelatedTool {
-  href: string;
-  title: string;
-  description: string;
-}
 
 interface Props {
-  lead: string;
   faqTitle: string;
-  faqId: string;
-  faqs: ToolFaq[];
-  relatedTools: RelatedTool[];
-  professionalNotice?: boolean;
+  faqs: { question: string; answer: string }[];
+  relatedTools: { href: string; title: string; description: string }[];
 }
 
-const { lead, faqTitle, faqId, faqs, relatedTools, professionalNotice = false } = Astro.props;
+const { faqTitle, faqs, relatedTools } = Astro.props;
 ---
 
 <article class="tool-article" data-tool-article>
-  <p class="article-lead">{lead}</p>
   <slot />
-  <AdSlot slotName="tool-mid" minHeight={250} />
+
+  <section class="faq-section" aria-labelledby="faq-title">
+    <h2 id="faq-title">{faqTitle}</h2>
+    {faqs.map((faq) => (
+      <details class="faq-item">
+        <summary><span>{faq.question}</span><Icon name="plus" size={19} /></summary>
+        <div class="faq-answer"><p>{faq.answer}</p></div>
+      </details>
+    ))}
+  </section>
+
+  <slot name="sources" />
 
   <nav class="related-tools" aria-label="Related calculators">
-    <p class="eyebrow">Continue your calculation</p>
     <h2>Related calculators</h2>
     <ul>
-      {relatedTools.map((tool, index) => (
+      {relatedTools.map((tool) => (
         <li>
           <a href={tool.href}>
-            <span class="related-tools__number">{String(index + 1).padStart(2, '0')}</span>
             <span><strong>{tool.title}</strong><small>{tool.description}</small></span>
             <Icon name="arrow-up-right" size={18} />
           </a>
@@ -47,31 +39,8 @@ const { lead, faqTitle, faqId, faqs, relatedTools, professionalNotice = false } 
     </ul>
   </nav>
 
-  <nav class="related-guides" aria-label="Further reading">
-    <p class="eyebrow">Learn the assumptions</p>
-    <h2>Guides and definitions</h2>
-    <ul>
-      <li><a href="/guides/dividend-calculators-how-to/"><span class="related-tools__number">01</span><span><strong>How to Use Dividend Calculators</strong><small>Choose inputs and interpret yield, income, and projections.</small></span><Icon name="arrow-up-right" size={18} /></a></li>
-      <li><a href="/guides/schd-dividend-investing-basics/"><span class="related-tools__number">02</span><span><strong>SCHD Dividend Investing Basics</strong><small>Understand an ETF example, distributions, reinvestment, and risks.</small></span><Icon name="arrow-up-right" size={18} /></a></li>
-    </ul>
-  </nav>
-
-  <section class="faq-section" aria-labelledby={faqId}>
-    <h2 id={faqId}>{faqTitle}</h2>
-    {faqs.map((faq, index) => (
-      <details class="faq-item" open={index === 0}>
-        <summary><span>{faq.question}</span><Icon name="plus" size={19} /></summary>
-        <div class="faq-answer"><p>{faq.answer}</p></div>
-      </details>
-    ))}
-  </section>
-
   <p class="article-disclaimer">
     <Icon name="info" size={18} />
-    <span>
-      <strong>Educational only — not investment advice</strong>
-      {professionalNotice && <small>Not financial advice; consult a professional</small>}
-    </span>
+    <span>For education only. This is arithmetic on the numbers you enter, not investment, tax or legal advice. <a href="/terms-disclaimer/">Terms</a></span>
   </p>
-  <a class="text-link" href="/">Back to YieldToolkit home <Icon name="arrow-right" size={17} /></a>
 </article>

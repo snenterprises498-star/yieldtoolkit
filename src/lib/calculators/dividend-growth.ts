@@ -1,13 +1,58 @@
-import {parseSafeNumber} from '../parse';
-import {hasFieldErrors,validateNumericValue,type FieldErrors,type NumberValidationRules} from '../validation';
-export const DIVIDEND_GROWTH_DATA_LAST_UPDATED='Dec 2026';
-export type DividendGrowthField='annualDps'|'growthPercent'|'years'|'shares';
-export type DividendGrowthFormState=Record<DividendGrowthField,string>;
-export interface DividendGrowthInputs {annualDps:number;growthPercent:number;years:number;shares:number}
-export interface DividendGrowthResult {futureDps:number;futureAnnualIncome:number;totalReceived:number;years:number;incomeSeries:number[];dpsSeries:number[]}
-export const DIVIDEND_GROWTH_DEFAULT_INPUTS:Readonly<DividendGrowthInputs>={annualDps:1.12,growthPercent:6,years:10,shares:100};
-export const DIVIDEND_GROWTH_DEFAULT_FORM_STATE:Readonly<DividendGrowthFormState>={annualDps:'1.12',growthPercent:'6',years:'10',shares:'100'};
-const rules:Record<DividendGrowthField,NumberValidationRules>={annualDps:{label:'current annual dividend per share',exclusiveMin:0,max:1e6,emptyMessage:'Enter current annual DPS.',minMessage:'Annual DPS must be greater than 0.'},growthPercent:{label:'annual dividend growth rate',min:-99.99,max:1000,emptyMessage:'Enter an annual growth rate.',minMessage:'Growth rate must be above -100%.'},years:{label:'years',min:0,max:100,integer:true,emptyMessage:'Enter a number of years.',minMessage:'Years cannot be negative.'},shares:{label:'shares owned',min:0,max:1e9,emptyMessage:'Enter shares owned.',minMessage:'Shares cannot be negative.'}};
-export function parseDividendGrowthForm(state:DividendGrowthFormState){const values=Object.fromEntries(Object.entries(state).map(([k,v])=>[k,parseSafeNumber(v)])) as Record<DividendGrowthField,number|null>;const errors:FieldErrors<DividendGrowthField>={};for(const field of Object.keys(rules) as DividendGrowthField[]){const msg=validateNumericValue(values[field],rules[field]);if(msg)errors[field]=msg;}if(hasFieldErrors(errors))return{isValid:false,errors,inputs:null};return{isValid:true,errors,inputs:values as DividendGrowthInputs};}
-/** Year-k dividend is DPS0×(1+g)^(k−1); future DPS after N years is DPS0×(1+g)^N. */
-export function calculateDividendGrowth(input:DividendGrowthInputs):DividendGrowthResult {const years=Math.floor(input.years),g=input.growthPercent/100,factor=1+g;const futureDps=input.annualDps*factor**years;const totalPerShare=g===0?input.annualDps*years:input.annualDps*((factor**years-1)/g);const dpsSeries=Array.from({length:years+1},(_,k)=>input.annualDps*factor**k);const incomeSeries=dpsSeries.map((dps)=>dps*input.shares);return{futureDps,futureAnnualIncome:futureDps*input.shares,totalReceived:totalPerShare*input.shares,years,incomeSeries,dpsSeries};}
+import { formatCurrency, formatNumber, formatPercent, formatPerShare } from '../format';
+import { change, money, parseNumbers, positive, wholeYears, type CalculatorDefinition } from './fields';
+import { copyLines, yearsText } from './shared';
+
+interface Inputs { mode: 'project' | 'rate'; dps: number; growth: number; years: number; shares: number; first: number; last: number; span: number }
+interface Result { rate: number; perShare: number[] }
+
+const RULES = {
+  dps: positive('the dividend per share', 1e6), growth: change('a yearly growth rate'), years: wholeYears('the number of years'), shares: money('your number of shares'),
+  first: positive('the older dividend', 1e6), last: positive('the newer dividend', 1e6), span: wholeYears('the years between them', 1, 60),
+};
+const PROJECT = ['dps', 'growth', 'years', 'shares'] as const;
+const RATE = ['first', 'last', 'span'] as const;
+
+export const calculator: CalculatorDefinition<Inputs, Result> = {
+  toolId: 'dividend-growth',
+  defaults: { mode: 'project', dps: '2.00', growth: '6', years: '10', shares: '100', first: '0.4194', last: '1.0557', span: '10' },
+  parse(state) {
+    const mode = state.mode === 'rate' ? 'rate' : 'project';
+    const { errors, values, isValid } = parseNumbers(state, RULES, mode === 'rate' ? [...PROJECT] : [...RATE]);
+    return { isValid, errors, inputs: isValid ? { mode, ...values } : null };
+  },
+  calculate(inputs) {
+    if (inputs.mode === 'rate') {
+      const rate = (inputs.last / inputs.first) ** (1 / inputs.span) - 1;
+      return { rate, perShare: Array.from({ length: inputs.span + 1 }, (_, year) => inputs.first * (1 + rate) ** year) };
+    }
+    return { rate: inputs.growth / 100, perShare: Array.from({ length: inputs.years }, (_, year) => inputs.dps * (1 + inputs.growth / 100) ** year) };
+  },
+  createView(inputs, { rate, perShare }) {
+    const project = inputs.mode === 'project';
+    const total = perShare.reduce((sum, value) => sum + value, 0) * inputs.shares;
+    const last = perShare[perShare.length - 1]!;
+    const doubling = rate > 0 ? Math.log(2) / Math.log(1 + rate) : null;
+    return {
+      values: {
+        'primary-label': project ? `Dividend income in year ${inputs.years}` : 'Dividend growth per year',
+        'primary-value': project ? formatCurrency(last * inputs.shares) : formatPercent(rate),
+        'primary-note': project ? `${formatPerShare(last)} a share on ${formatNumber(inputs.shares, 4)} shares` : `from ${formatPerShare(inputs.first)} to ${formatPerShare(inputs.last)} a share in ${yearsText(inputs.span)}`,
+        'year-one': formatCurrency(inputs.dps * inputs.shares), total: formatCurrency(total), 'last-dps': formatPerShare(last),
+        'total-change': formatPercent((project ? last / inputs.dps : inputs.last / inputs.first) - 1),
+        doubling: doubling === null ? 'Never at this rate' : yearsText(Math.round(doubling * 10) / 10),
+      },
+      labels: { 'last-dps': project ? `Dividend per share in year ${inputs.years}` : 'Newer dividend per share', total: `All dividends over ${yearsText(inputs.years)}` },
+      rowVisibility: { 'year-one': project, total: project },
+      fieldVisibility: { ...Object.fromEntries(PROJECT.map((field) => [field, project])), ...Object.fromEntries(RATE.map((field) => [field, !project])) },
+      chart: {
+        title: project ? 'Dividend income each year' : 'The same growth spread evenly over the years',
+        description: project ? `Income goes from ${formatCurrency(inputs.dps * inputs.shares)} in year 1 to ${formatCurrency(last * inputs.shares)} in year ${inputs.years}.` : `A steady ${formatPercent(rate)} a year takes ${formatPerShare(inputs.first)} to ${formatPerShare(inputs.last)}. Real dividends move unevenly.`,
+        years: perShare.map((_, index) => (project ? index + 1 : index)),
+        series: [{ key: 'income', label: project ? 'Dividend income' : 'Dividend per share', values: perShare.map((value) => value * (project ? inputs.shares : 1)), lineStyle: 'solid', color: 'primary' }],
+      },
+      copyText: copyLines('Dividend Growth Calculator', '/dividend-growth-calculator/', project
+        ? [`${formatPerShare(inputs.dps)} a share, growing ${formatNumber(inputs.growth)}% a year, ${formatNumber(inputs.shares, 4)} shares`, `Year ${inputs.years}: ${formatCurrency(last * inputs.shares)}`, `Total over ${yearsText(inputs.years)}: ${formatCurrency(total)}`]
+        : [`${formatPerShare(inputs.first)} to ${formatPerShare(inputs.last)} a share in ${yearsText(inputs.span)}`, `Growth: ${formatPercent(rate)} a year`]),
+    };
+  },
+};

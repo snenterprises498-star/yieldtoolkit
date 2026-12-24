@@ -1,75 +1,81 @@
 ---
 import ContentPage from '../../../components/ContentPage.astro';
-import AdSlot from '../../../components/AdSlot.astro';
+import Sources from '../../../components/Sources.astro';
+import Table from '../../../components/Table.astro';
+import '../../../styles/tool.css';
+import { formatPayout, funds, latestPayout, trailingPayout, trailingYield } from '../../../data/funds';
 import { articleSchema, breadcrumbSchema } from '../../../data/structured-data';
-const tools = [
-  ['/schd-dividend-calculator/','SCHD Dividend','Model shares, payout, price growth, dividend growth, and reinvestment for an illustrative SCHD position.'],
-  ['/drip-calculator/','DRIP','Compare dividend reinvestment with taking distributions as cash.'],
-  ['/monthly-dividend-income-calculator/','Monthly Dividend Income','Convert a monthly or annual income goal into a portfolio estimate at an assumed yield.'],
-  ['/portfolio-dividend-yield-calculator/','Portfolio Yield','Combine holdings to estimate a weighted portfolio yield and income.'],
-  ['/single-stock-dividend-calculator/','Single Stock Dividend','Estimate payout income and yield from one position.'],
-  ['/compound-interest-calculator/','Compound Interest','Project a starting amount and recurring deposits under a chosen rate and frequency.'],
-  ['/fire-calculator/','FIRE','Estimate an independence target and a savings timeline from your assumptions.'],
-  ['/safe-withdrawal-rate-calculator/','Safe Withdrawal Rate','Illustrate a withdrawal schedule and balance path across a chosen horizon.'],
-  ['/dca-calculator/','DCA','Model recurring contributions at a selected frequency.'],
-  ['/average-cost-calculator/','Average Cost','Calculate weighted per-share cost basis across purchases.'],
-  ['/dividend-nest-egg-calculator/','Dividend Nest Egg','Translate a target income and yield into a corpus estimate, or estimate income from a corpus.'],
-  ['/401k-calculator/','401(k)','Illustrate employee contributions, employer match, and a retirement balance.'],
-  ['/real-return-calculator/','Real Return','Adjust a nominal return for inflation to compare purchasing power.'],
-  ['/dividend-growth-calculator/','Dividend Growth','Explore how a constant payout-growth assumption changes future DPS and income.'],
-  ['/capital-gains-calculator/','Capital Gains','Calculate price-based gain or loss, total return, and annualized CAGR.'],
-  ['/dividend-calculator/','Dividend','Project annual income, payout growth, and a DRIP scenario at a constant price.'],
-];
-const articleJsonLd = [articleSchema({ headline: 'How to Use Dividend Calculators', description: 'A practical guide to dividend calculator inputs, yield, income, reinvestment, and risks.', pathname: '/guides/dividend-calculators-how-to/' }), breadcrumbSchema('How to Use Dividend Calculators', '/guides/dividend-calculators-how-to/')];
+import { projectHolding } from '../../../lib/calculators/holding';
+import { formatCurrency, formatPercent } from '../../../lib/format';
+
+const pathname = '/guides/dividend-calculators-how-to/';
+const heading = 'How to Use a Dividend Calculator';
+const description = 'Where to find each number a dividend calculator asks for, a full worked example with SCHD, and five mistakes that make results useless.';
+const jsonLd = [articleSchema({ headline: heading, description, pathname }), breadcrumbSchema(heading, pathname)];
+
+const fund = funds.SCHD;
+const dps = trailingPayout(fund);
+const shares = 10000 / fund.price;
+const run = (priceGrowthPercent: number, dividendGrowthPercent: number) => projectHolding({ shares, price: fund.price, annualDps: dps, priceGrowthPercent, dividendGrowthPercent, years: 10, paymentsPerYear: 4, monthlyAdd: 0, taxPercent: 0 }).end;
+const cases = ([['Good years', 7, 8], ['Middle', 5, 5], ['Slow', 2, 1], ['Bad', -2, -3]] as [string, number, number][]).map(([name, price, payout]) => {
+  const end = run(price, payout);
+  return [name, `${price}%`, `${payout}%`, formatCurrency(end.reinvest.dividendsThisYear, 0), formatCurrency(end.reinvest.value, 0)];
+});
 ---
-<ContentPage seoTitle="How to Use Dividend Calculators | YieldToolkit" description="A practical guide to calculator inputs, dividend yield, income, reinvestment, worked examples, and investment risks." eyebrow="Field guide · dividend planning" heading="How to Use Dividend Calculators" intro="A calculator is useful when it turns a question into visible arithmetic. This guide shows how to choose inputs, interpret income and yield, and keep a projection in its proper place." pathname="/guides/dividend-calculators-how-to/" byline="By the YieldToolkit Team" lastUpdated="December 2026" showAdSlots={true} ogType="article" jsonLd={articleJsonLd}>
+<ContentPage seoTitle={`${heading} (Worked Example)`} description={description} heading={heading} intro="The math is the easy part. Most wrong results come from typing the wrong number, so this page is mostly about that." pathname={pathname} byline ogType="article" jsonLd={jsonLd}>
   <section>
-    <h2>Start with a question, not a target number</h2>
-    <p>Dividend calculators help translate shares, prices, distributions, and assumptions into an estimate of income or future value. They do not tell you which investment to buy. Before opening a tool, write down the question you want answered: “What does this position pay at the current distribution?” “How large a portfolio would match a monthly income goal at a hypothetical yield?” or “What changes if I reinvest the payouts instead of spending them?” A clear question keeps the inputs relevant.</p>
-    <p>There are three different quantities that are easy to confuse. <strong>Dividend per share (DPS)</strong> is the cash distribution attributed to one share over a stated period, often a year for planning. <strong>Dividend income</strong> is the payout multiplied by the number of shares. <strong>Yield</strong> compares the payout with a share price or portfolio value. The same dollar income can correspond to different yields when the price or denominator changes.</p>
-  </section>
-  <AdSlot slotName="content-mid" minHeight={250} />
-  <section>
-    <h2>Read yield and income as estimates</h2>
-    <p>A simple current-yield calculation is <code>annual dividend per share ÷ share price × 100</code>. For a portfolio with several positions, use <code>sum of expected annual income ÷ total market value × 100</code>. These are arithmetic descriptions, not promises of a future payout. Funds can change distributions, companies can reduce or suspend dividends, prices move, and a trailing payout may not match the next payment.</p>
-    <p>Check what the tool means by “annual.” A common illustration multiplies the latest quarterly payout by four; another sums the last four actual distributions. Those methods may diverge after a change. If a fund pays quarterly, “monthly income” is often an annualized average divided by twelve, not a claim that the fund deposits cash each month. Payment calendars can be lumpy. Taxes, withholding, commissions, and fund expenses can also make spendable income different from a gross estimate.</p>
-    <p>Yield-on-cost answers a different question: income relative to what you originally paid. It is not the same as the current yield available to someone buying at today’s price, and it does not measure total return. For a deeper single-position view, try the <a href="/single-stock-dividend-calculator/">Single Stock Dividend Calculator</a>; for several holdings, use the <a href="/portfolio-dividend-yield-calculator/">Portfolio Yield Calculator</a>.</p>
-  </section>
-  <section>
-    <h2>A worked walkthrough using the SCHD tool defaults</h2>
-    <p>Open the <a href="/schd-dividend-calculator/">SCHD Dividend Calculator</a>. Its static example starts with 100 shares at $34.50 per share and annual DPS of $1.12. That is a $3,450 starting position and $112 in annualized gross dividends at the assumed payout. The simple yield calculation is $1.12 ÷ $34.50, or about 3.25%. These values are illustrative defaults, not a live quote or a current distribution feed.</p>
-    <p>The example also assumes 5% annual share-price growth, 0% dividend growth, a 10-year horizon, and reinvestment on. Holding those assumptions constant, the projection ends with about 129.3840 shares and a modeled share value of $7,270.98. The result is generated by the calculator’s quarter-by-quarter reinvestment convention: payouts buy fractional shares at the modeled quarterly price, and those shares begin earning dividends in a later quarter. It is a scenario, not a forecast that price or distributions will follow a smooth path.</p>
-    <p>Turn reinvestment off and the comparison separates share value from cash collected. Under the same static inputs, the illustrative no-DRIP case shows $5,619.69 in shares plus $1,120 in accumulated cash distributions. That side-by-side view answers a useful mechanical question—what does reinvestment do inside this model?—but it does not establish which choice is better for a particular investor. Spending needs, taxes, fees, share prices, and actual distribution changes matter.</p>
-    <p>Change one assumption at a time. Set price growth to zero to isolate the reinvestment effect; add a modest dividend-growth scenario to see how a payout assumption affects income; shorten the horizon; or compare a no-DRIP cash path. The separate <a href="/drip-calculator/">DRIP Calculator</a> applies a similar reinvestment model to a generic position, while the <a href="/dividend-growth-calculator/">Dividend Growth Calculator</a> isolates payout growth without assuming that price follows it.</p>
+    <h2>Where to find each number</h2>
+    <Table text caption="Dividend calculator inputs and where to find them" head={['It asks for', 'Where to look', 'Watch out for']} rows={[
+      ['Share price', 'Your broker or any finance site', 'Use a price from today, not what you paid'],
+      ['Yearly dividend per share', 'The fund company’s distribution page. Add up the last four quarters or 12 months', 'One quarterly payment is not a year'],
+      ['Dividend yield', 'Yearly dividend divided by price', 'Sites use different methods, so work it out yourself once'],
+      ['Dividend growth', 'Compare yearly totals over 5 and 10 years', 'Recent years may be much slower than the average'],
+      ['Price growth', 'Nobody knows', 'Run it at 0% as well as at your guess'],
+      ['Tax rate', 'Last year’s tax return', '0 for money inside an IRA'],
+    ]} />
   </section>
   <section>
-    <h2>What DRIP changes—and what it does not</h2>
-    <p>A dividend reinvestment plan (DRIP) uses cash distributions to acquire additional shares. If fractional shares are allowed, a payout can buy part of a share. Future distributions may then be earned on a larger share count. This is one route by which income can compound, but reinvesting does not remove investment risk or turn a variable distribution into a guaranteed one. A falling price can reduce market value even while the share count rises.</p>
-    <p>Taking dividends in cash gives you spendable dollars but leaves fewer shares than a reinvestment scenario would, all else equal. Reinvesting can also create taxable income in a taxable account even when cash is not received, depending on local rules. The calculators do not model account-specific tax treatment. They also simplify execution: a real plan may use payment dates, reinvestment prices, fees, withholding, or fractional-share rules that differ from the model.</p>
+    <h2>A full example with SCHD</h2>
+    <p>You have $10,000 and want to know what SCHD would pay.</p>
+    <ol>
+      <li><strong>Find the yearly dividend.</strong> The last four payments add up to {formatPayout(dps)} a share. The newest one was {formatPayout(latestPayout(fund).amount)}. Multiplying that one by four would give {formatPayout(latestPayout(fund).amount * 4)}, which is too high, because December is often the biggest payment of the year.</li>
+      <li><strong>Get your shares.</strong> $10,000 ÷ {formatCurrency(fund.price)} = {shares.toFixed(1)} shares.</li>
+      <li><strong>Multiply.</strong> {shares.toFixed(1)} × {formatPayout(dps)} = {formatCurrency(shares * dps)} a year. That is a {formatPercent(trailingYield(fund))} yield, or about {formatCurrency(shares * dps / 12)} a month on average.</li>
+      <li><strong>Remember when it comes.</strong> SCHD pays four times a year, so you would see about {formatCurrency(shares * dps / 4, 0)} every three months.</li>
+    </ol>
+    <p>All of that is close to certain, because it uses payments that already happened. From here on you are guessing.</p>
   </section>
   <section>
-    <h2>Choose the tool that matches the decision</h2>
-    <p>Use an income tool for payout arithmetic, a growth tool for contribution or compounding scenarios, and a retirement tool for a long-horizon illustration. The names below describe calculations only; none is a product recommendation.</p>
-    <div class="content-table-wrap"><table class="content-table"><thead><tr><th scope="col">Your question</th><th scope="col">A useful starting tool</th><th scope="col">What it helps calculate</th></tr></thead><tbody>
-      {tools.map(([href, name, description]) => <tr><td>{name}</td><td><a href={href}>{name} Calculator</a></td><td>{description}</td></tr>)}
-    </tbody></table></div>
-    <p>For a monthly target, the <a href="/monthly-dividend-income-calculator/">Monthly Dividend Income Calculator</a> works backward from a yield assumption. The <a href="/dividend-nest-egg-calculator/">Dividend Nest Egg Calculator</a> handles both corpus-to-income and income-to-corpus views. For building a balance, compare <a href="/compound-interest-calculator/">Compound Interest</a> with <a href="/dca-calculator/">DCA</a>, which focuses on recurring deposits. For retirement framing, the <a href="/fire-calculator/">FIRE Calculator</a>, <a href="/safe-withdrawal-rate-calculator/">Safe Withdrawal Rate Calculator</a>, and <a href="/401k-calculator/">401(k) Calculator</a> answer different questions rather than one universal retirement question. Inflation belongs in the <a href="/real-return-calculator/">Real Return Calculator</a>; average purchase cost in <a href="/average-cost-calculator/">Average Cost</a>; and a price-based sale comparison in <a href="/capital-gains-calculator/">Capital Gains</a>.</p>
+    <h2>Run four futures, not one</h2>
+    <p>Here is the same $10,000 after ten years with dividends reinvested, using four different guesses:</p>
+    <Table caption="$10,000 in SCHD after ten years under four assumptions" head={['Case', 'Price a year', 'Dividend a year', 'Income in year 10', 'Value']} rows={cases} />
+    <p>One result tells you very little. The distance between the good and the bad row tells you how much of your plan depends on luck. If the "Slow" row is still enough for you, you have a decent plan. You can try your own rows in the <a href="/schd-dividend-calculator/">SCHD calculator</a>, or in the <a href="/dividend-calculator/">dividend calculator</a> for any other stock or fund.</p>
   </section>
   <section>
-    <h2>Common mistakes to avoid</h2>
+    <h2>Five mistakes that ruin a result</h2>
+    <h3>1. Typing one quarter as a year</h3>
+    <p>A stock that pays $0.50 a quarter pays $2.00 a year. If your yield comes out at 1% and the site you read said 4%, this is why.</p>
+    <h3>2. Trusting a very high yield</h3>
+    <p>Yield goes up when the price falls. A stock at $20 with a $2 dividend yields 10%, maybe because investors expect the $2 to become $1. Check whether the dividend was paid out of earnings and whether it has been cut before.</p>
+    <h3>3. Using the best ten years as the forecast</h3>
+    <p>SCHD raised its dividend by more than 10% a year from 2012 to 2024. In 2026 it rose less than 1%. If you had typed 12% for the next twenty years, the result would look wonderful and mean nothing.</p>
+    <h3>4. Counting reinvested dividends twice</h3>
+    <p>If you use a total return figure such as 10% a year for price growth, dividends are already in it. Use price growth without dividends when the calculator adds the dividends itself.</p>
+    <h3>5. Forgetting inflation</h3>
+    <p>$1,000 a month in 20 years will buy about what $550 buys now if prices rise 3% a year. The <a href="/real-return-calculator/">inflation-adjusted return calculator</a> does this for any amount.</p>
+  </section>
+  <section>
+    <h2>Which calculator for which question</h2>
     <ul>
-      <li><strong>Calling an assumed yield “income.”</strong> A yield is a ratio. First check the payout dollars and how frequently cash may actually arrive.</li>
-      <li><strong>Projecting one strong year indefinitely.</strong> A recent distribution or return can change. Run lower, zero, and adverse scenarios instead of relying on a single line.</li>
-      <li><strong>Ignoring fees and taxes.</strong> Gross estimates are not the same as net spendable amounts. The tools intentionally leave many personal and jurisdiction-specific costs out.</li>
-      <li><strong>Chasing a high yield.</strong> A high ratio can reflect a falling price, a one-time payout, or a distribution that may not continue. Yield alone does not measure business quality, diversification, or risk.</li>
-      <li><strong>Treating DRIP as free growth.</strong> Reinvestment changes the share-count path; it does not guarantee a positive total return or eliminate the cost of a purchase.</li>
-      <li><strong>Comparing unlike periods.</strong> Ensure both inputs are annual or both are quarterly, and compare the same horizon and compounding convention.</li>
+      <li>How much do I need for a certain monthly income? <a href="/monthly-dividend-income-calculator/">Monthly dividend calculator</a></li>
+      <li>How much more do I get if I reinvest? <a href="/drip-calculator/">DRIP calculator</a></li>
+      <li>What do all my holdings pay together? <a href="/portfolio-dividend-yield-calculator/">Portfolio dividend calculator</a></li>
+      <li>Can I live on dividends? <a href="/live-off-dividends-calculator/">Live off dividends calculator</a></li>
+      <li>What does an old purchase earn on the price I paid? <a href="/yield-on-cost-calculator/">Yield on cost calculator</a></li>
     </ul>
-    <p>If a result seems surprising, copy the inputs onto paper and reproduce the arithmetic. The <a href="/about/">About page</a> explains how formulas are documented and tested. If you find a mismatch, use the <a href="/contact/">contact page</a> to report the exact inputs and expected calculation.</p>
   </section>
-  <section>
-    <h2>Turn a result into a next step</h2>
-    <p>Save the assumptions, not just the headline. Note the date, payout convention, growth rate, fees or taxes omitted, and what would make you revisit the scenario. Then compare at least two cases. A planning calculator is most useful as a question generator: “What if income is lower?” “What if contributions pause?” “What happens to purchasing power after inflation?”</p>
-    <p>For a fund-specific primer, continue to <a href="/guides/schd-dividend-investing-basics/">SCHD Dividend Investing Basics</a>. For definitions and privacy details, visit the <a href="/faq/">FAQ</a> and <a href="/privacy-policy/">Privacy Policy</a>. All results are educational illustrations, not investment, financial, or tax advice. Consider a qualified professional for decisions that depend on your full circumstances.</p>
-  </section>
+  <Sources items={[
+    { href: fund.source, label: 'Schwab Asset Management: SCHD distributions' },
+    { href: 'https://www.irs.gov/taxtopics/tc404', label: 'IRS Topic 404: how dividends are taxed' },
+  ]} />
 </ContentPage>

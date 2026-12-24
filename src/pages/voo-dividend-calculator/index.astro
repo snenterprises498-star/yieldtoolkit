@@ -1,0 +1,77 @@
+---
+import CalculatorPage from '../../layouts/CalculatorPage.astro';
+import Sources from '../../components/Sources.astro';
+import Table from '../../components/Table.astro';
+import { fundPage } from '../../data/fund-page';
+import { formatDate, formatPayout, funds, latestPayout, sharesForMonthlyIncome, trailingPayout, trailingYield } from '../../data/funds';
+import { related } from '../../data/site';
+import { formatCurrency, formatPercent } from '../../lib/format';
+
+const page = fundPage({
+  ticker: 'VOO', pathname: '/voo-dividend-calculator/', start: { price: '7', payout: '6' }, growthFirst: true,
+  presets: [{ label: 'Slow: 4%', values: { price: '4', payout: '3' } }, { label: 'Middle: 7%', values: { price: '7', payout: '6' } }, { label: 'Strong: 10%', values: { price: '10', payout: '7' } }],
+});
+const { fund, total } = page;
+const latest = latestPayout(fund);
+const schd = funds.SCHD;
+const income = (amount: number, item: typeof fund) => amount / item.price * trailingPayout(item);
+const growth = (total / fund.yearTotals['2017']!) ** (1 / 9) - 1;
+const thousand = page.forIncome(1000);
+const compare = [
+  ['Yield', page.yieldText, formatPercent(trailingYield(schd))],
+  ['Yearly income from $10,000', formatCurrency(income(10000, fund)), formatCurrency(income(10000, schd))],
+  ['Money for $1,000 a month', formatCurrency(thousand.cost, 0), formatCurrency(sharesForMonthlyIncome(schd, 1000).cost, 0)],
+  ['Yearly fee', `${fund.expenseRatio}%`, `${schd.expenseRatio}%`],
+  ['What it holds', 'About 500 large US companies', 'About 100 US dividend payers'],
+];
+const faqs = [
+  { question: 'How often does VOO pay dividends?', answer: `Four times a year, near the end of March, June, September and December. The last one was ${formatPayout(latest.amount)} a share, paid on ${formatDate(latest.pay)}.` },
+  { question: 'How much does VOO pay on $10,000?', answer: `About ${formatCurrency(income(10000, fund))} a year at the last four dividends, or ${formatCurrency(income(10000, fund) / 4)} each quarter.` },
+  { question: 'Can I live off VOO dividends?', answer: `It takes a lot of money. At a ${page.yieldText} yield, $1,000 a month needs around ${formatCurrency(thousand.cost, 0)} in VOO. Most people who retire on an S&P 500 fund sell a few shares each year as well.` },
+  { question: 'What return should I use for VOO?', answer: 'Nobody knows the next 20 years. The calculator starts with a 7% yearly price rise. Try 4% too, and make your plan work at the lower number.' },
+  { question: 'Does VOO reinvest dividends by itself?', answer: 'No. VOO pays the cash to your brokerage account. Your broker can reinvest it for you if you switch on DRIP, and most of them do that free, down to part of a share.' },
+];
+---
+
+<CalculatorPage
+  {...page.props}
+  results={[page.props.results[1]!, page.props.results[2]!, page.props.results[0]!]}
+  seoTitle="VOO Calculator: Investment Growth & Dividends with DRIP"
+  h1="VOO Calculator"
+  description="See what a lump sum plus a monthly deposit in VOO could grow to, with its dividends counted."
+  metaDescription="See how a lump sum and monthly deposits in VOO could grow, with dividends reinvested or paid out. Includes VOO dividend history and yield."
+  faqTitle="VOO questions"
+  faqs={faqs}
+  related={related('/schd-dividend-calculator/', '/dca-calculator/', '/fire-calculator/', '/dividend-calculator/')}
+>
+  <section>
+    <h2>Growth first, dividends second</h2>
+    <p>VOO tracks the S&P 500. Most of what it has given investors came from the share price, with a small dividend on top. That is why this calculator starts with a $500 monthly deposit and 20 years. Dividends alone would not show you much.</p>
+    <p>Two numbers decide the result: how much you add and the yearly price change. Press Slow, Middle and Strong and watch how far apart they end. A plan that only works on Strong is not much of a plan.</p>
+  </section>
+  <section>
+    <h2>VOO dividend yield today</h2>
+    <p>VOO paid {page.totalText} a share over its last four dividends. At {page.priceText} a share on {page.priceDate}, the yield is {page.yieldText}.</p>
+    <Table caption="Latest VOO dividends" head={['Ex-date', 'Paid', 'Per share']} rows={page.payoutRows(8)} />
+    <p>To get a payment you need to own VOO before the ex-date. Buying on the ex-date is one day too late, and the share price normally drops by about the size of the dividend that morning.</p>
+  </section>
+  <section>
+    <h2>VOO dividend history</h2>
+    <Table caption="VOO dividends per share by year" head={['Year', 'Dividends per share', 'Change']} rows={page.yearRows()} />
+    <p>From 2017 to 2026 the yearly dividend grew about {formatPercent(growth, 1)} a year. It fell once, in 2020, when many companies cut or paused dividends. The yield stays low all the same, because the share price has gone up faster than the dividend.</p>
+  </section>
+  <section>
+    <h2>VOO or SCHD?</h2>
+    <Table text caption="VOO and SCHD side by side" head={['', 'VOO', 'SCHD']} rows={compare} />
+    <p>SCHD pays much more today. VOO holds the big technology companies that pay little and have driven most of the index's growth. If you need the cash now, SCHD gets you there with less money. If the money can sit for 20 years, the dividend matters less than the total. Put the same amount in this page and the <a href="/schd-dividend-calculator/">SCHD calculator</a> and compare what each account is worth at the end, not the yield.</p>
+  </section>
+  <section>
+    <h2>How it is calculated</h2>
+    <p>The share price rises a little each month at the yearly rate you choose. Your deposit buys shares at the end of the month. Every third month a dividend is paid on the shares you hold, and with reinvesting it buys more. The page shows reinvesting and taking the cash side by side, so there is no switch to forget.</p>
+    <p>Results are in future dollars. $1 million in 20 years will not buy what it buys today. The <a href="/real-return-calculator/">inflation-adjusted return calculator</a> turns that figure into today's money.</p>
+  </section>
+  <Sources slot="sources" items={[
+    { href: fund.source, label: 'Vanguard: VOO dividends, price and fee' },
+    { href: 'https://www.irs.gov/taxtopics/tc404', label: 'IRS Topic 404: how dividends are taxed' },
+  ]} />
+</CalculatorPage>

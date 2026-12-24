@@ -1,0 +1,84 @@
+---
+import CalculatorPage from '../../layouts/CalculatorPage.astro';
+import Sources from '../../components/Sources.astro';
+import Table from '../../components/Table.astro';
+import { related } from '../../data/site';
+import { calculator } from '../../lib/calculators/dividend';
+import { projectHolding } from '../../lib/calculators/holding';
+import { formatCurrency } from '../../lib/format';
+
+const base = { shares: 100, price: 100, annualDps: 4, priceGrowthPercent: 3, dividendGrowthPercent: 3, paymentsPerYear: 4, monthlyAdd: 0, taxPercent: 0 };
+const rows = [5, 10, 20, 30].map((years) => {
+  const { end } = projectHolding({ ...base, years });
+  return [`${years} years`, formatCurrency(end.reinvest.dividendsThisYear, 0), formatCurrency(end.cash.dividendsThisYear, 0), formatCurrency(end.reinvest.value, 0), formatCurrency(end.cash.value + end.cash.dividendsTotal, 0)];
+});
+const faqs = [
+  { question: 'How do I work out dividend income?', answer: 'Multiply what you invested by the yield. $10,000 at 4% pays $400 a year. If you know the dividend per share, multiply it by your number of shares instead.' },
+  { question: 'What is a good dividend yield?', answer: 'Broad US funds pay around 1% to 1.5%. Dividend funds such as SCHD pay about 3%. Above 6% or 7%, find out why. Sometimes the price has fallen because a cut is expected.' },
+  { question: 'Should I turn DRIP on?', answer: 'If you do not need the cash yet, reinvesting is the simplest way to grow the income. If you live on it, turn it off and look at the yearly income line.' },
+  { question: 'What is dividend growth?', answer: 'The yearly raise in the dividend per share. Companies such as Coca-Cola have raised it for decades. Others never do, so check a few years of history before you type a number.' },
+  { question: 'Does this include tax?', answer: 'Only if you enter a rate. In the US, qualified dividends are taxed at 0%, 15% or 20% depending on income. Other dividends are taxed like wages.' },
+];
+---
+
+<CalculatorPage
+  calculator={calculator}
+  pathname="/dividend-calculator/"
+  seoTitle="Dividend Calculator with DRIP, Growth & Yield on Cost"
+  h1="Dividend Calculator"
+  description="Enter an amount and a yield to see the dividends each year, with DRIP on or off."
+  metaDescription="Estimate yearly dividend income, total payouts and yield on cost. Add monthly deposits, turn DRIP on or off and set your own growth rate."
+  formTitle="Your investment"
+  formNote="The starting numbers are only an example. Look up the yield and past dividend growth of your own stock or fund."
+  groups={[
+    { legend: 'Your money', fields: [
+      { name: 'amount', label: 'Amount invested', prefix: '$' },
+      { name: 'monthlyAdd', label: 'Add every month', prefix: '$' },
+      { name: 'yieldPercent', label: 'Dividend yield', suffix: '%' },
+      { name: 'years', label: 'Years', suffix: 'years' },
+      { name: 'drip', label: 'Reinvest dividends (DRIP)', type: 'toggle', helper: 'Each dividend buys more shares.' },
+    ] },
+    { legend: 'Growth and tax', fields: [
+      { name: 'dividendGrowth', label: 'Dividend growth per year', suffix: '%' },
+      { name: 'priceGrowth', label: 'Share price growth per year', suffix: '%' },
+      { name: 'paymentsPerYear', label: 'Dividends are paid', type: 'select', options: [{ value: '12', label: 'Monthly' }, { value: '4', label: 'Quarterly' }, { value: '2', label: 'Twice a year' }, { value: '1', label: 'Once a year' }] },
+      { name: 'tax', label: 'Tax on dividends', suffix: '%', helper: '0 for an IRA.' },
+    ] },
+  ]}
+  results={[
+    { title: 'Income', items: [{ key: 'year-one', label: 'Year 1' }, { key: 'all-dividends' }, { key: 'yield-on-cost', label: 'Yield on what you put in' }] },
+    { title: 'Your money', layout: 'rows', items: [{ key: 'invested', label: 'You put in' }, { key: 'end-value' }, { key: 'total', strong: true }, { key: 'gain', label: 'Gain, dividends included' }] },
+  ]}
+  faqTitle="Dividend questions"
+  faqs={faqs}
+  related={related('/drip-calculator/', '/monthly-dividend-income-calculator/', '/portfolio-dividend-yield-calculator/', '/dividend-growth-calculator/')}
+>
+  <section>
+    <h2>Pick the right dividend tool</h2>
+    <p>This page works for any stock or fund when you know the yield. Some questions have a better page:</p>
+    <ul>
+      <li>You own one ETF: <a href="/schd-dividend-calculator/">SCHD</a>, <a href="/voo-dividend-calculator/">VOO</a>, <a href="/jepq-dividend-calculator/">JEPQ</a>, <a href="/jepi-dividend-calculator/">JEPI</a>, <a href="/qqqi-dividend-calculator/">QQQI</a> and <a href="/spyi-dividend-calculator/">SPYI</a> have pages with their real payouts filled in.</li>
+      <li>You have an income in mind: the <a href="/monthly-dividend-income-calculator/">monthly dividend calculator</a> tells you how much to invest.</li>
+      <li>You own several stocks: add them up in the <a href="/portfolio-dividend-yield-calculator/">portfolio dividend calculator</a>.</li>
+      <li>You know the payout and price, not the yield: use the <a href="/single-stock-dividend-calculator/">stock dividend calculator</a>.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>What $10,000 at a 4% yield turns into</h2>
+    <Table caption="$10,000 at a 4% yield with 3% growth" head={['After', 'Income with DRIP', 'Income without', 'Total with DRIP', 'Total without']} rows={rows} />
+    <p>Price and dividend both grow 3% a year here. In the first five years DRIP hardly matters. By year 20 the reinvested account pays about twice as much a year. The gap comes from time more than from yield.</p>
+  </section>
+  <section>
+    <h2>How the sum is done</h2>
+    <p>The first year's dividends are your amount times the yield. After that the dividend grows once a year and the share price grows a little every month. When DRIP is on, each payment buys shares at the price of that day. Your monthly deposit buys shares at the end of each month.</p>
+    <p>"Income in year 10" is the cash paid during the tenth year. "Yield on what you put in" divides that by everything you invested, monthly deposits included.</p>
+  </section>
+  <section>
+    <h2>Before you trust a big number</h2>
+    <p>Leave price growth at 0 once and see what the dividends do alone. Then set dividend growth to a minus number. Companies do cut dividends: in 2020 many large ones did within weeks. If your plan still works with a lower yield and no growth, you have some room for bad luck.</p>
+  </section>
+  <Sources slot="sources" items={[
+    { href: 'https://www.irs.gov/taxtopics/tc404', label: 'IRS Topic 404: ordinary and qualified dividends' },
+    { href: 'https://www.irs.gov/taxtopics/tc409', label: 'IRS Topic 409: the 0%, 15% and 20% rates' },
+  ]} />
+</CalculatorPage>

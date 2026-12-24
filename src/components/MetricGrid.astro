@@ -8,14 +8,13 @@ export interface MetricItem {
 
 interface Props {
   items: MetricItem[];
-  strip?: boolean;
   ariaLabel?: string;
 }
 
-const { items, strip = false, ariaLabel } = Astro.props;
+const { items, ariaLabel } = Astro.props;
 ---
 
-<dl class:list={["metric-grid", { "metric-grid--strip": strip }]} aria-label={ariaLabel}>
+<dl class="metric-grid" aria-label={ariaLabel}>
   {items.map((item) => (
     <div data-result-row={item.key}>
       <dt data-result-label={item.labelKey}>{item.label}</dt>

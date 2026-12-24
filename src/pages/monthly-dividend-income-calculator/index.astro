@@ -1,177 +1,74 @@
 ---
-import ToolLayout from '../../layouts/ToolLayout.astro';
-import ToolForm from '../../components/ToolForm.astro';
-import NumberField from '../../components/NumberField.astro';
-import ToggleField from '../../components/ToggleField.astro';
-import ResultCard from '../../components/ResultCard.astro';
-import MetricSection from '../../components/MetricSection.astro';
-import ResultBreakdown from '../../components/ResultBreakdown.astro';
-import ToolArticle from '../../components/ToolArticle.astro';
-import {
-  MONTHLY_INCOME_DATA_LAST_UPDATED,
-  MONTHLY_INCOME_DEFAULT_FORM_STATE,
-  MONTHLY_INCOME_DEFAULT_INPUTS,
-  calculateMonthlyIncome,
-} from '../../lib/calculators/monthly-income';
-import { createMonthlyIncomeViewModel } from '../../lib/calculators/monthly-income-view';
+import CalculatorPage from '../../layouts/CalculatorPage.astro';
+import Sources from '../../components/Sources.astro';
+import Table from '../../components/Table.astro';
+import { formatDate, funds, sharesForMonthlyIncome, trailingYield, type Ticker } from '../../data/funds';
+import { related } from '../../data/site';
+import { calculator } from '../../lib/calculators/monthly-income';
+import { formatCurrency, formatPercent } from '../../lib/format';
 
-const view = createMonthlyIncomeViewModel(
-  MONTHLY_INCOME_DEFAULT_INPUTS,
-  calculateMonthlyIncome(MONTHLY_INCOME_DEFAULT_INPUTS),
-);
-const v = (key: string) => view.values[key] ?? '';
-const label = (key: string) => view.labels?.[key] ?? '';
-
+const money = (value: number) => formatCurrency(value, 0);
+const yields = [3, 4, 6];
+const paying = [3, 4, 6, 8];
+const need = [100, 500, 1000, 2000, 5000].map((monthly) => [money(monthly), ...yields.map((rate) => money(monthly * 1200 / rate))]);
+const pays = [50000, 100000, 250000, 500000, 1000000].map((amount) => [money(amount), ...paying.map((rate) => money(amount * rate / 1200))]);
+const etfs = (['VOO', 'SCHD', 'JEPI', 'SPYI', 'JEPQ', 'QQQI'] as Ticker[]).map((ticker) => [ticker, formatPercent(trailingYield(funds[ticker])), money(sharesForMonthlyIncome(funds[ticker], 1000).cost), funds[ticker].paymentsPerYear === 12 ? 'Monthly' : 'Quarterly']);
 const faqs = [
-  {
-    question: 'Does this calculator assume dividends arrive every month?',
-    answer: 'No. Monthly income is annual income divided by 12, which is useful for budgeting. A quarterly payer may deposit larger amounts four times a year, so a cash buffer can help smooth spending.',
-  },
-  {
-    question: 'Is a 4% dividend yield guaranteed or recommended?',
-    answer: 'No. The 4% default is a round illustration, not a recommendation. Yields vary across assets and over time, and an unusually high yield can reflect a falling price or an expected payout cut.',
-  },
-  {
-    question: 'Why can’t I calculate with a 0% yield?',
-    answer: 'Finding capital requires dividing by yield, so a 0% yield would require division by zero. Enter a positive yield; if an investment pays no dividends, it cannot fund this income goal through payouts alone.',
-  },
-  {
-    question: 'Is the required investment the amount I need to spend each year?',
-    answer: 'No. It is the principal that could generate your target at the entered yield before taxes. It is not an annual spending allowance, and the calculator does not assume you sell shares to fund income.',
-  },
-  {
-    question: 'How do taxes and inflation change the plan?',
-    answer: 'Results are gross of taxes, fees, and inflation. Your spendable income may be lower after tax, while a fixed dollar goal buys less over time. Consider a separate after-tax and inflation-adjusted margin.',
-  },
+  { question: 'How much do I need to invest to make $1,000 a month in dividends?', answer: 'Divide $12,000 by the yield. At 4% that is $300,000. At 3% it is $400,000 and at 6% it is $200,000, all before tax.' },
+  { question: 'How much dividend income will $500,000 give me?', answer: 'At a 4% yield, $20,000 a year or about $1,667 a month. At 3% it is $1,250 a month.' },
+  { question: 'Can I get paid every month?', answer: 'Yes, in two ways. Buy funds that pay monthly, or own three quarterly payers whose dates fall in different months. Most US stocks pay quarterly, so check the pay dates.' },
+  { question: 'Is a higher yield the easy way to reach the goal?', answer: 'It needs less money on day one, but the payout or the share price is often less stable. Compare the ETF table on this page: the funds at the bottom need the least money and carry the most risk of a smaller payout later.' },
+  { question: 'How is this different from the live off dividends calculator?', answer: 'This one answers a single question about a monthly amount. The other one starts from your bills, takes off other income and tax, and shows how many years it takes to get there.' },
 ];
 ---
 
-<ToolLayout
-  schemaFaqs={faqs}
-  toolId="monthly-income"
-  seoTitle="Monthly Dividend Calculator | YieldToolkit"
-  h1="Monthly Dividend Income Calculator"
-  description="Find the portfolio needed for a monthly dividend goal—or reverse the math to estimate income from an investment amount and yield."
-  metaDescription="Estimate a portfolio target for monthly dividend income or calculate income from an amount and assumed yield."
-  eyebrow="Dividend income · Calculator 03"
-  toolNumber="03"
-  lastUpdated={MONTHLY_INCOME_DATA_LAST_UPDATED}
+<CalculatorPage
+  calculator={calculator}
   pathname="/monthly-dividend-income-calculator/"
+  seoTitle="Monthly Dividend Calculator: How Much to Make $1,000?"
+  h1="Monthly Dividend Calculator"
+  description="Enter the income you want each month to see how much to invest, or enter an amount to see what it pays."
+  metaDescription="See how much you need to invest for $100 to $5,000 a month in dividends at any yield, or turn your portfolio value into monthly income."
+  formTitle="Your goal"
+  formNote="4% is only a starting point. Broad funds pay less and option income funds pay more."
+  groups={[{ legend: 'Numbers', fields: [
+    { name: 'mode', label: 'I want to find', type: 'select', options: [{ value: 'target', label: 'How much to invest' }, { value: 'amount', label: 'What my money pays' }] },
+    { name: 'target', label: 'Income you want per month', prefix: '$' },
+    { name: 'amount', label: 'Amount invested', prefix: '$' },
+    { name: 'yieldPercent', label: 'Dividend yield', suffix: '%' },
+    { name: 'tax', label: 'Tax on dividends', suffix: '%', helper: '0 to ignore tax.' },
+  ] }]}
+  presets={{ label: 'Quick targets', options: [100, 500, 1000, 2000, 5000].map((target) => ({ label: money(target), values: { mode: 'target', target: String(target) } })) }}
+  results={[
+    { title: 'That income is', items: [{ key: 'monthly', label: 'Per month' }, { key: 'quarterly', label: 'Per quarter' }, { key: 'yearly', label: 'Per year' }] },
+    { title: 'Good to know', layout: 'rows', items: [{ key: 'per-hundred', label: 'Every $100 a month takes', strong: true }, { key: 'one-lower' }, { key: 'before-tax', label: 'Dividends before tax' }, { key: 'tax', label: 'Tax per year' }] },
+  ]}
+  faqTitle="Monthly income questions"
+  faqs={faqs}
+  related={related('/live-off-dividends-calculator/', '/schd-dividend-calculator/', '/jepi-dividend-calculator/', '/portfolio-dividend-yield-calculator/')}
 >
-  <ToolForm
-    slot="form"
-    title="Find your dividend income number"
-    lastUpdated={MONTHLY_INCOME_DATA_LAST_UPDATED}
-    note="Use a portfolio yield you can explain from actual holdings. The 4% default is illustrative, not a promised return."
-  >
-    <fieldset class="form-section">
-      <legend><span>01</span> Income plan</legend>
-      <div class="form-grid">
-        <div data-field-container="targetMonthly">
-          <NumberField id="monthly-target" name="targetMonthly" label="Target monthly income" value={MONTHLY_INCOME_DEFAULT_FORM_STATE.targetMonthly} prefix="$" suffix="/ month" unitLabel="USD per month" helper="Your before-tax monthly budgeting goal." />
-        </div>
-        <div data-field-container="investment" hidden>
-          <NumberField id="monthly-investment" name="investment" label="Investment amount" value={MONTHLY_INCOME_DEFAULT_FORM_STATE.investment} prefix="$" suffix="USD" unitLabel="US dollars" helper="The portfolio principal you plan to invest." />
-        </div>
-        <NumberField id="monthly-yield" name="annualYieldPercent" label="Annual dividend yield" value={MONTHLY_INCOME_DEFAULT_FORM_STATE.annualYieldPercent} suffix="%" unitLabel="percent per year" helper="Annual dividends ÷ portfolio value × 100." />
-      </div>
-    </fieldset>
-
-    <ToggleField
-      id="monthly-mode"
-      name="useInvestmentMode"
-      label="Calculate from an investment amount"
-      description="Off: find capital for a monthly goal. On: estimate income from money invested."
-      checked={MONTHLY_INCOME_DEFAULT_FORM_STATE.useInvestmentMode}
-    />
-  </ToolForm>
-
-  <ResultCard
-    slot="results"
-    title="Income planning result"
-    primaryLabel={v('primary-label')}
-    primaryValue={v('primary-value')}
-    primaryNote={v('primary-note')}
-    footerNote="Planning estimate · USD · Before taxes"
-  >
-    <MetricSection
-      id="monthly-schedule-title"
-      title="Income schedule at this yield"
-      badge={v('annual-yield')}
-      badgeKey="annual-yield"
-      note="Monthly and quarterly figures are annual-income averages"
-      items={[
-        { key: 'monthly-income', label: label('monthly-income'), labelKey: 'monthly-income', value: v('monthly-income') },
-        { key: 'annual-income', label: label('annual-income'), labelKey: 'annual-income', value: v('annual-income') },
-        { key: 'quarterly-income', label: label('quarterly-income'), labelKey: 'quarterly-income', value: v('quarterly-income') },
-      ]}
-    />
-    <ResultBreakdown
-      id="monthly-breakdown-title"
-      title="Your number, broken down"
-      badge={v('mode-badge')}
-      badgeKey="mode-badge"
-      rows={[
-        { key: 'investment-amount', label: label('investment-amount'), labelKey: 'investment-amount', value: v('investment-amount'), emphasis: true },
-        { key: 'annual-yield', label: 'Assumed annual yield', value: v('annual-yield') },
-        { key: 'capital-multiple', label: 'Capital ÷ annual income', value: v('capital-multiple') },
-        { key: 'income-per-10000', label: 'Annual income per $10,000', value: v('income-per-10000') },
-      ]}
-    >
-      <p class="result-verdict" data-result-value="verdict">{v('verdict')}</p>
-    </ResultBreakdown>
-  </ResultCard>
-
-  <ToolArticle
-    lead="A monthly income goal becomes more useful when translated into annual dollars, portfolio yield, and required principal. Work in either direction, then stress-test the yield instead of treating it as fixed."
-    faqTitle="Monthly dividend income FAQ"
-    faqId="monthly-income-faq-title"
-    faqs={faqs}
-    relatedTools={[
-      { href: '/portfolio-dividend-yield-calculator/', title: 'Portfolio Dividend Yield Calculator', description: 'Check the yield and yield on cost of your current holdings.' },
-      { href: '/single-stock-dividend-calculator/', title: 'Single Stock Dividend Calculator', description: 'Translate one stock’s price and payout into income per investment.' },
-      { href: '/dividend-nest-egg-calculator/', title: 'Dividend Nest Egg Calculator', description: 'Estimate a corpus from an income goal or income from invested capital.' },
-      { href: '/dividend-calculator/', title: 'Dividend Calculator', description: 'Project payout growth and reinvested income over a chosen period.' },
-    ]}
-  >
-    <section>
-      <h2>How to find your number</h2>
-      <ol class="article-steps">
-        <li><strong>Start with your question.</strong> Leave the switch off to size a portfolio for a monthly goal. Turn it on to estimate income from an investment you already have in mind.</li>
-        <li><strong>Use an annual portfolio yield.</strong> Divide trailing 12-month dividends by current portfolio value, then multiply by 100. A weighted portfolio yield is more useful than one holding’s advertised rate.</li>
-        <li><strong>Read monthly as an average.</strong> Most US dividend stocks and many ETFs pay quarterly. Annual ÷ 12 smooths that rhythm for budgeting; it does not create twelve equal deposits.</li>
-        <li><strong>Test a yield range.</strong> A lower yield requires more capital for the same target. Compare several yields and leave room for taxes, payout cuts, and inflation.</li>
-      </ol>
-    </section>
-
-    <section>
-      <h2>The two formulas, with real math</h2>
-      <div class="formula-block" aria-label="Monthly income formulas using the default values">
-        <p><code>Needed = $500 × 12 ÷ (4 ÷ 100) = $150,000</code></p>
-        <p><code>Reverse annual = $150,000 × 0.04 = $6,000</code></p>
-        <p><code>Monthly average = $6,000 ÷ 12 = $500</code></p>
-        <p><code>Quarterly average = $6,000 ÷ 4 = $1,500</code></p>
-      </div>
-      <p>At 4%, each $1 of annual income requires <strong>$25</strong> of principal, because <code>1 ÷ 0.04 = 25</code>. A $6,000 annual goal therefore needs 25 × $6,000 = $150,000. The same ratio works for any positive yield.</p>
-      <p>For a second check, <code>$1,000 × 12 ÷ 0.06 = $200,000</code>. Doubling the monthly target from $500 to $1,000 while moving from 4% to 6% does not halve the capital requirement; both changes affect the answer.</p>
-    </section>
-
-    <section>
-      <h2>Worked example and yield sensitivity</h2>
-      <p>The default plan targets <strong>$500 per month</strong>, or <strong>$6,000 per year</strong>, before taxes. Holding that goal constant shows how sensitive the required portfolio is to yield:</p>
-      <dl class="example-ledger">
-        <div><dt>At a 3.00% yield</dt><dd>$200,000</dd></div>
-        <div><dt>At the default 4.00% yield</dt><dd>$150,000</dd></div>
-        <div><dt>At a 5.00% yield</dt><dd>$120,000</dd></div>
-        <div><dt>At a 6.00% yield</dt><dd>$100,000</dd></div>
-      </dl>
-      <p>Switching to investment mode with the default <strong>$150,000</strong> reverses the example: $500 monthly, $1,500 quarterly on average, and $6,000 annually. At this yield, every $10,000 of principal represents $400 of annual dividends.</p>
-      <p>Do not chase a smaller capital requirement by assuming the highest available yield. Price declines, dividend cuts, concentration, and taxes can matter more than the starting percentage.</p>
-    </section>
-
-    <section>
-      <h2>What this planning number leaves out</h2>
-      <p>The calculation holds principal and yield steady and ignores taxes, fees, dividend growth, and inflation. It does not project portfolio market value or promise that income will continue. Treat the result as a transparent planning baseline, then pair it with diversification and a cash-flow buffer.</p>
-    </section>
-  </ToolArticle>
-</ToolLayout>
+  <section>
+    <h2>How much to invest for $1,000 a month in dividends</h2>
+    <p>Take the yearly income, $12,000, and divide by the yield. The answer changes a lot with the yield, so find your row and column:</p>
+    <Table caption="Money needed for a monthly dividend income at different yields" head={['Income a month', ...yields.map((rate) => `${rate}% yield`)]} rows={need} />
+    <p>A quick rule: at 4%, every $100 a month takes $30,000. If that feels far away, aim for $100 first. It is real money and you will learn how the payments arrive.</p>
+  </section>
+  <section>
+    <h2>What your money pays each month</h2>
+    <Table caption="Monthly dividends from an amount at different yields" head={['Invested', ...paying.map((rate) => `${rate}%`)]} rows={pays} />
+  </section>
+  <section>
+    <h2>The same goal in real ETFs</h2>
+    <Table caption="Money needed in six ETFs for $1,000 a month" head={['ETF', 'Yield', 'For $1,000 a month', 'Pays']} rows={etfs} />
+    <p>Yields use the payouts of the last year and prices from {formatDate(funds.SCHD.priceDate)}. The gap between VOO and QQQI looks like a bargain, but they are different things. VOO keeps nearly all of its growth. QQQI sells part of it for income, and its payout can shrink. The <a href="/qqqi-dividend-calculator/">QQQI page</a> shows what a slow decline does.</p>
+  </section>
+  <section>
+    <h2>Monthly income does not mean monthly payments</h2>
+    <p>$1,000 a month from <a href="/schd-dividend-calculator/">SCHD</a> really arrives as four payments of about $3,000. If bills are paid from dividends, keep two or three months of spending in cash and let the dividends refill it.</p>
+    <p>Also leave room for tax. Enter 15% above and the $300,000 becomes about $353,000. Dividends inside a Roth IRA can come out tax free after 59½, so where you hold the money changes the target.</p>
+  </section>
+  <Sources slot="sources" items={[
+    { href: 'https://www.irs.gov/taxtopics/tc404', label: 'IRS Topic 404: how dividends are taxed' },
+    { href: 'https://www.irs.gov/taxtopics/tc557', label: 'IRS Topic 557: early withdrawals from IRAs' },
+  ]} />
+</CalculatorPage>

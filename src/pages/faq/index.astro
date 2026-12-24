@@ -1,31 +1,22 @@
 ---
 import ContentPage from '../../components/ContentPage.astro';
-import AdSlot from '../../components/AdSlot.astro';
 import { faqPageSchema } from '../../data/structured-data';
 const faqs = [
-  { q: 'Are YieldToolkit calculators free?', a: 'Yes. The calculators and guides are free to use, with no signup or subscription. If display ads are introduced later, they will be separate from tool outputs and will not change a formula or result.', href:'/about/', link:'How the site is supported' },
-  { q: 'Do you store my inputs or portfolio data?', a: 'No. Calculations run in your browser, and we do not receive the values you enter. The only preference stored locally is your light or dark theme.', href:'/privacy-policy/', link:'Read the current Privacy Policy' },
-  { q: 'How are the formulas calculated and tested?', a: 'Each calculator uses a documented formula with explicit assumptions and input validation. Every formula is documented in code, unit-tested against hand-computed cases, and reviewed before publish. Browser tests also check interactions such as validation, reset, and copying.', href:'/about/', link:'See the editorial process and its limits' },
-  { q: 'Can I trust the numbers?', a: 'Use them as transparent arithmetic, not as a promise. Results depend on the values you enter and simplified assumptions; market prices, distributions, taxes, fees, and rules can change. Compare the formula, check the notes, and verify important decisions with current official sources or a qualified professional.' },
-  { q: 'Which browsers work?', a: 'Current versions of Chrome, Firefox, Safari, and Edge are supported. The site uses standard browser features and self-hosted fonts. An older browser may display the page differently or lack a newer control.' },
-  { q: 'Do the calculators work on a phone?', a: 'Yes. The layouts adapt to mobile screens and inputs use touch-friendly controls. You can use the same calculator on desktop, tablet, or phone; your numbers are not synced between devices.' },
-  { q: 'Why does a result differ from my broker or statement?', a: 'A broker may use live prices, exact settlement dates, fund distributions, tax lots, fees, withholding, or plan-specific rules that a simplified calculator omits. Check each tool’s assumptions and compare like with like.', href:'/guides/dividend-calculators-how-to/', link:'See how to read calculator inputs' },
-  { q: 'Is this financial or tax advice?', a: 'No. The site is educational only and is not investment, financial, tax, or legal advice. A projected value is not a guaranteed return.', href:'/terms-disclaimer/', link:'Read Terms & Disclaimer' },
-  { q: 'How does YieldToolkit make money?', a: 'The planned revenue source is display advertising only; ads are not active at this stage. Advertising will not affect calculator rankings, formulas, or outputs. We do not sell personal information or use paid product placements. The Privacy Policy will be updated before any third-party ad or analytics service is enabled.', href:'/privacy-policy/', link:'Current privacy and service status' },
-  { q: 'How do I report a bug or formula correction?', a: 'Please include the route, inputs, expected value, and steps to reproduce the issue. Formula corrections are actively welcome. Do not send passwords, brokerage statements, or sensitive account details.', href:'/contact/', link:'Contact the team' },
-  { q: 'Why is there an SCHD calculator?', a: 'SCHD is a recognizable example of a dividend-focused ETF, so its calculator gives readers a concrete way to explore share count, distributions, and reinvestment assumptions. The tool is descriptive and educational, not an endorsement or a buy recommendation.', href:'/guides/schd-dividend-investing-basics/', link:'Read SCHD Dividend Investing Basics' },
-  { q: 'What does the Dividend Calculator show?', a: 'It estimates annual and cumulative payouts, a final-year yield on cost, and the effect of reinvesting dividends under a constant-price assumption. It is a scenario tool, not a forecast.', href:'/dividend-calculator/', link:'Try the Dividend Calculator' },
-  { q: 'Who are these tools for?', a: 'They are for curious savers and retail investors who want to inspect simple scenarios—income targets, recurring contributions, inflation adjustments, or retirement balances. They are not designed to choose securities, prepare tax returns, or replace individualized advice.' },
+  { q: 'Is it really free?', a: 'Yes. There is no account, no trial and no paid version. The site is meant to pay for itself with ads.' },
+  { q: 'Do you see what I type?', a: 'No. The calculators run inside your browser and the numbers are not sent anywhere. If you close the page they are gone.', href: '/privacy-policy/', link: 'What the site does collect' },
+  { q: 'Are the prices live?', a: 'No. ETF pages come with the latest payouts and a recent price, and the date of that price is shown. Type today’s price over it if you want an exact result. All other calculators only use what you enter.' },
+  { q: 'Why does my broker show a different yield?', a: 'Brokers and finance sites use different methods. Some take the last payout and multiply it, some add up the last year, and some show the SEC yield, which is based on 30 days of earnings after costs. The ETF pages here add up the payouts of the last 12 months.' },
+  { q: 'Do the results include tax?', a: 'Only where there is a tax box and you fill it in. Everything else is before tax. Your own rate depends on your income, your state and the type of account.' },
+  { q: 'What does "in today’s dollars" mean?', a: 'The amount after taking out inflation. $1,000,000 in 30 years will buy much less than it does now. Results marked this way tell you what the money would feel like today.' },
+  { q: 'How far can I trust a 30-year forecast?', a: 'It shows what happens if your guesses come true every single year, and they will not. Use it to compare choices, such as saving $200 more or retiring two years later. Run a bad case too.' },
+  { q: 'Can I use the calculators outside the US?', a: 'The math works in any currency, though the sign will say dollars. Tax rules, 401(k) limits and Social Security are American.' },
+  { q: 'I found a mistake. What now?', a: 'Please send the page, what you typed and what you expected. It helps everyone who comes after you.', href: '/contact/', link: 'Contact' },
+  { q: 'Is this financial advice?', a: 'No. The site does the arithmetic. It does not know your debts, your family or how you sleep when markets fall.', href: '/terms-disclaimer/', link: 'Terms and disclaimer' },
 ];
-const faqJsonLd = [faqPageSchema(faqs.map((item) => ({ question: item.q, answer: item.a + (item.link ? ` ${item.link}` : '') })))];
+const faqJsonLd = [faqPageSchema(faqs.map((item) => ({ question: item.q, answer: item.a })))];
 ---
-<ContentPage seoTitle="YieldToolkit FAQ" description="Answers about free browser-based calculators, formulas, privacy, mobile support, assumptions, and reporting a correction." eyebrow="Frequently asked questions" heading="YieldToolkit FAQ" intro="Straight answers about the calculators, the assumptions behind them, and how the site handles your visit." pathname="/faq/" showAdSlots={true} jsonLd={faqJsonLd}>
+<ContentPage seoTitle="YieldToolkit FAQ: Prices, Privacy, Tax and Accuracy" description="Are prices live, does the site save what you type, why does your broker show another yield, and how far can you trust a forecast?" heading="Questions people ask" intro="About the site itself. Questions about dividends or retirement are answered on each calculator page." pathname="/faq/" jsonLd={faqJsonLd}>
   <section aria-label="Questions and answers">
     {faqs.map((item, index) => <details class="faq-item" open={index === 0}><summary><span>{item.q}</span><span aria-hidden="true">+</span></summary><div class="faq-answer"><p>{item.a}</p>{item.href && <p><a href={item.href}>{item.link}</a></p>}</div></details>)}
-  </section>
-  <AdSlot slotName="content-mid" minHeight={250} />
-  <section>
-    <h2>Still have a question?</h2>
-    <p>Read <a href="/about/">About YieldToolkit</a>, browse the <a href="/guides/dividend-calculators-how-to/">step-by-step guide</a>, or <a href="/contact/">send us a question or correction</a>.</p>
   </section>
 </ContentPage>

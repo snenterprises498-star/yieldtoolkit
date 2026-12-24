@@ -1,0 +1,102 @@
+---
+import CalculatorPage from '../../layouts/CalculatorPage.astro';
+import Sources from '../../components/Sources.astro';
+import Table from '../../components/Table.astro';
+import { related } from '../../data/site';
+import { calculator } from '../../lib/calculators/coast-fire';
+import { example } from '../../lib/calculators/example';
+
+const alone = { income: '0' };
+const base = example(calculator);
+const noPension = example(calculator, alone);
+const ages = ['20', '25', '30', '35', '40', '45', '50', '55'].map((age) => [age, ...['40000', '60000', '80000'].map((spending) => example(calculator, { age, spending, ...alone })['primary-value'])]);
+const couple = example(calculator, { planFor: 'couple', partnerIncome: '18000', spending: '80000' });
+const at60 = example(calculator, { retireAge: '60' });
+const faqs = [
+  { question: 'What does Coast FIRE mean?', answer: 'You have saved enough that growth alone will take it to your retirement number. You still work to pay today’s bills, but you no longer have to save for retirement.' },
+  { question: 'How is it different from regular FIRE?', answer: 'With FIRE you can stop working now. With Coast FIRE you can stop saving now and retire at a normal age. The Coast number is much smaller because the money has decades to grow.' },
+  { question: 'What return should I use?', answer: '7% before inflation is a common choice for a portfolio that is mostly stocks. The result is very sensitive to it, so run 5% and 6% too. If you only reach the number at 8%, you are not there yet.' },
+  { question: 'Can I really stop my 401(k) contributions?', answer: 'Keep putting in enough to get the full employer match. That is extra pay. Beyond that, Coast FIRE gives you the choice.' },
+  { question: 'What if the market falls right after I stop saving?', answer: 'You drop below the line for a while, which can happen to anyone at any age. Check once a year. If you are more than a little below, save again for a year or two.' },
+  { question: 'Does my house count?', answer: 'Not as savings, unless you will sell it. But if the mortgage will be gone by then, type a lower yearly spending.' },
+];
+---
+
+<CalculatorPage
+  calculator={calculator}
+  pathname="/coast-fire-calculator/"
+  seoTitle="Coast FIRE Calculator with Social Security & Couples"
+  h1="Coast FIRE Calculator"
+  description="Find out how much you need invested today so you can stop saving and still retire on time."
+  metaDescription="Find your Coast FIRE number at any age. Count Social Security, a pension or a partner's savings, and see when you can stop saving."
+  formTitle="Your plan"
+  formNote="All amounts are in today's dollars. You can see your own Social Security estimate at ssa.gov."
+  groups={[
+    { legend: 'You', fields: [
+      { name: 'age', label: 'Age now' },
+      { name: 'retireAge', label: 'Age you want to retire' },
+      { name: 'savings', label: 'Invested for retirement', prefix: '$' },
+      { name: 'monthlyAdd', label: 'Save every month', prefix: '$' },
+      { name: 'spending', label: 'Spending per year in retirement', prefix: '$' },
+    ] },
+    { legend: 'Social Security or pension', fields: [
+      { name: 'income', label: 'Amount per year', prefix: '$', helper: '0 to leave it out.' },
+      { name: 'incomeAge', label: 'Starts at age' },
+      { name: 'planFor', label: 'Plan for', type: 'select', options: [{ value: 'one', label: 'One person' }, { value: 'couple', label: 'A couple' }] },
+      { name: 'partnerAge', label: "Partner's age now" },
+      { name: 'partnerSavings', label: "Partner's savings", prefix: '$' },
+      { name: 'partnerIncome', label: "Partner's amount per year", prefix: '$' },
+      { name: 'partnerIncomeAge', label: 'Starts at age' },
+    ] },
+    { legend: 'Assumptions', fields: [
+      { name: 'annualReturn', label: 'Yearly return', suffix: '%', helper: 'Before inflation.' },
+      { name: 'inflation', label: 'Inflation', suffix: '%' },
+      { name: 'withdrawalRate', label: 'Withdrawal rate', suffix: '%' },
+    ] },
+  ]}
+  results={[
+    { title: 'When you can stop saving', items: [{ key: 'coast-age', label: 'Your age then' }, { key: 'time', label: 'Time left' }, { key: 'progress', label: 'Done so far' }] },
+    { title: 'At retirement', layout: 'rows', items: [{ key: 'target', strong: true }, { key: 'if-stop' }, { key: 'real', label: 'Return after inflation' }] },
+  ]}
+  faqTitle="Coast FIRE questions"
+  faqs={faqs}
+  related={related('/barista-fire-calculator/', '/fire-calculator/', '/fat-fire-calculator/', '/401k-calculator/')}
+>
+  <section>
+    <h2>Coast FIRE number by age</h2>
+    <p>This is what you need invested at each age to retire at 65 without adding another dollar. It assumes a 7% return, 3% inflation, a 4% withdrawal rate and no Social Security.</p>
+    <Table caption="Coast FIRE number by age and yearly spending, retiring at 65" head={['Age', '$40,000 a year', '$60,000 a year', '$80,000 a year']} rows={ages} />
+    <p>A 25-year-old needs less than half of what a 45-year-old needs for the same life. That gap is just twenty years of growth.</p>
+  </section>
+  <section>
+    <h2>How to calculate your Coast FIRE number</h2>
+    <p>You can do it by hand in three steps. Take someone who is 35, wants to retire at 65 and will spend $60,000 a year.</p>
+    <ol>
+      <li>Find the full number: $60,000 ÷ 0.04 = $1,500,000.</li>
+      <li>Take inflation off the return: 1.07 ÷ 1.03 = 1.0388, so 3.88% a year.</li>
+      <li>Bring it back 30 years: $1,500,000 ÷ 1.0388<sup>30</sup> = {noPension['primary-value']}.</li>
+    </ol>
+    <p>Some calculators use the full 7% in step three. That gives about $197,000, which looks wonderful and is wrong, because $1,500,000 in 30 years will not buy what it buys now.</p>
+  </section>
+  <section>
+    <h2>Coast FIRE with Social Security</h2>
+    <p>Most people will get something, and leaving it out can cost you years of extra saving. Add $24,000 a year from age 67 to the same person and the number drops from {noPension['primary-value']} to {base['primary-value']}.</p>
+    <p>There is a catch that simple tools miss. If you retire at 65 and Social Security starts at 67, your savings must cover the full $60,000 for two years. Retire at 60 and it is seven years, so the number goes up to {at60['primary-value']}. The calculator adds those years for you.</p>
+    <p>You can claim from 62 for a smaller amount or wait until 70 for a larger one. Your own figures are in your account at ssa.gov. If you are young and worried about cuts, type 75% of the estimate.</p>
+  </section>
+  <section>
+    <h2>Coast FIRE for couples</h2>
+    <p>Choose "A couple" and you get a second age, second savings and a second Social Security amount. Use what the household spends, not one person's share. Two people do not spend twice as much as one, but health insurance does roughly double.</p>
+    <p>Say you are both 35 and will spend $80,000 a year. One has $150,000 saved and expects $24,000 from Social Security. The other has $50,000 and expects $18,000. Together you need {couple['primary-value']} today, and with $1,500 a month going in you would reach the line at {couple['coast-age']}. After one of you dies the smaller Social Security payment stops, so leave some room.</p>
+  </section>
+  <section>
+    <h2>What to do once you are there</h2>
+    <p>Most people do not stop working. They take a job they like better for less pay, go down to four days, or use the money that went to savings for childcare or a mortgage. If you want to work part time and also start drawing on your savings, that is <a href="/barista-fire-calculator/">Barista FIRE</a> and the number is different.</p>
+    <p>If you plan to retire before 59½, keep some of the money outside your 401(k) and IRA. Taking it out of those early usually costs an extra 10%.</p>
+  </section>
+  <Sources slot="sources" items={[
+    { href: 'https://www.ssa.gov/myaccount/', label: 'Social Security: see your own estimate' },
+    { href: 'https://www.ssa.gov/benefits/retirement/planner/agereduction.html', label: 'Social Security: what claiming early costs' },
+    { href: 'https://www.irs.gov/taxtopics/tc558', label: 'IRS Topic 558: early withdrawals from 401(k) plans' },
+  ]} />
+</CalculatorPage>

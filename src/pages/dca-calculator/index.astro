@@ -1,167 +1,69 @@
 ---
-import ToolLayout from '../../layouts/ToolLayout.astro';
-import ToolForm from '../../components/ToolForm.astro';
-import NumberField from '../../components/NumberField.astro';
-import SelectField from '../../components/SelectField.astro';
-import ResultCard from '../../components/ResultCard.astro';
-import MetricSection from '../../components/MetricSection.astro';
-import ResultBreakdown from '../../components/ResultBreakdown.astro';
-import GrowthChart from '../../components/GrowthChart.astro';
-import ToolArticle from '../../components/ToolArticle.astro';
-import { DCA_DATA_LAST_UPDATED, DCA_DEFAULT_FORM_STATE, DCA_DEFAULT_INPUTS, calculateDca } from '../../lib/calculators/dca';
-import { createDcaViewModel } from '../../lib/calculators/dca-view';
+import CalculatorPage from '../../layouts/CalculatorPage.astro';
+import Sources from '../../components/Sources.astro';
+import Table from '../../components/Table.astro';
+import { related } from '../../data/site';
+import { calculator } from '../../lib/calculators/dca';
+import { example } from '../../lib/calculators/example';
+import { formatCurrency, formatNumber } from '../../lib/format';
 
-const view = createDcaViewModel(DCA_DEFAULT_INPUTS, calculateDca(DCA_DEFAULT_INPUTS));
-const v = (key: string) => view.values[key] ?? '';
-const label = (key: string) => view.labels?.[key] ?? '';
-
+const amounts = ['50', '100', '250', '500', '1000'].map((amount) => [`$${formatNumber(Number(amount))} a month`, ...['10', '20', '30'].map((years) => example(calculator, { amount, years })['primary-value'])]);
+const prices = [['January', 50], ['February', 40], ['March', 50], ['April', 60]] as const;
+const bought = prices.map(([, price]) => 500 / price);
+const shares = bought.reduce((sum, value) => sum + value, 0);
+const plain = prices.reduce((sum, [, price]) => sum + price, 0) / prices.length;
+const everyTwoWeeks = example(calculator, { perYear: '26', amount: '250' });
+const monthly = example(calculator);
 const faqs = [
-  {
-    question: 'Does dollar cost averaging guarantee a profit?',
-    answer: 'No. DCA spreads purchase timing, but the investment can still fall in value or end below your total contributions. The calculator uses a smooth illustrative return to show mechanics, not to predict an actual security.',
-  },
-  {
-    question: 'How many contributions are in weekly and biweekly modes?',
-    answer: 'Weekly mode schedules 52 period-end contributions per year. Biweekly mode schedules 26, meaning one contribution every two weeks—not two per month. Monthly mode schedules 12.',
-  },
-  {
-    question: 'Are deposits invested at the start or end of each period?',
-    answer: 'At the end. The first recurring deposit begins earning the assumed return in the second period. An optional starting amount is invested at Year 0 and compounds for the full timeline.',
-  },
-  {
-    question: 'Why use annual return divided by the contribution frequency?',
-    answer: 'The model applies a constant nominal periodic rate: annual return ÷ 12, 26, or 52. That matches the ordinary-annuity formula and makes the schedule transparent, though real market returns are neither constant nor evenly compounded.',
-  },
-  {
-    question: 'Is DCA better than investing a lump sum immediately?',
-    answer: 'Not always. When markets rise, earlier lump-sum exposure can outperform because more money spends more time invested. DCA can still help manage cash flow and timing regret; the choice depends on available capital and risk tolerance.',
-  },
+  { question: 'What is dollar cost averaging?', answer: 'Investing the same amount on a fixed schedule, whatever the price is that day. When the price is low your money buys more shares, and when it is high it buys fewer.' },
+  { question: 'Is weekly better than monthly?', answer: 'Hardly. With the same yearly total, weekly buying puts your money to work a couple of weeks earlier and the difference after 20 years is tiny. Match it to your payday and stop thinking about it.' },
+  { question: 'What return should I enter?', answer: 'US stocks have returned roughly 10% a year over very long periods before inflation, with terrible stretches in between. Many people plan with 6% to 8%. Run a lower number too.' },
+  { question: 'Can I use this for Bitcoin or other crypto?', answer: 'The sums are the same, but a steady yearly return is a poor picture of something that can halve in a few months. Try 0% and a minus number as well as a hopeful one.' },
+  { question: 'Does it look up real prices for my stock?', answer: 'No. It projects forward with the return you type. To work out the average of purchases you have already made, use the average down calculator.' },
 ];
 ---
 
-<ToolLayout
-  schemaFaqs={faqs}
-  toolId="dca"
-  seoTitle="DCA Calculator | YieldToolkit"
-  h1="DCA Calculator"
-  description="Estimate future value from weekly, biweekly, or monthly investing. Compare total contributions with projected growth and inspect every year along the way."
-  metaDescription="Project recurring weekly, biweekly, or monthly investments. Compare deposits with illustrative future value."
-  eyebrow="Build & compound · Calculator 09"
-  toolNumber="09"
-  lastUpdated={DCA_DATA_LAST_UPDATED}
+<CalculatorPage
+  calculator={calculator}
   pathname="/dca-calculator/"
+  seoTitle="DCA Calculator: Weekly, Biweekly or Monthly Investing"
+  h1="DCA Calculator (Dollar Cost Averaging)"
+  description="See what a fixed amount every week, two weeks or month could grow to."
+  metaDescription="See what weekly, biweekly or monthly investing could grow to. Compare what you put in with the projected value for stocks, ETFs or crypto."
+  formTitle="Your plan"
+  formNote="7% is an example. No investment gives the same return each year."
+  groups={[{ legend: 'Numbers', fields: [
+    { name: 'amount', label: 'Invest each time', prefix: '$' },
+    { name: 'perYear', label: 'How often', type: 'select', options: [{ value: '52', label: 'Every week' }, { value: '26', label: 'Every two weeks' }, { value: '12', label: 'Every month' }] },
+    { name: 'start', label: 'Already invested', prefix: '$' },
+    { name: 'annualReturn', label: 'Yearly return', suffix: '%' },
+    { name: 'years', label: 'Years', suffix: 'years' },
+  ] }]}
+  results={[{ title: 'Where it comes from', layout: 'rows', items: [{ key: 'invested', label: 'You put in' }, { key: 'gain', strong: true }, { key: 'multiple', label: 'Value compared with what you put in' }, { key: 'per-year', label: 'You invest per year' }, { key: 'buys', label: 'Number of purchases' }] }]}
+  faqTitle="DCA questions"
+  faqs={faqs}
+  related={related('/average-cost-calculator/', '/voo-dividend-calculator/', '/compound-interest-calculator/', '/real-return-calculator/')}
 >
-  <ToolForm
-    slot="form"
-    title="Plan a recurring investment schedule"
-    lastUpdated={DCA_DATA_LAST_UPDATED}
-    note="Returns are smooth illustrations, not historical simulations. Each recurring contribution is invested at its period end."
-  >
-    <fieldset class="form-section">
-      <legend><span>01</span> Contribution schedule</legend>
-      <div class="form-grid">
-        <NumberField id="dca-amount" name="periodicAmount" label="Investment per period" value={DCA_DEFAULT_FORM_STATE.periodicAmount} prefix="$" suffix="/ period" unitLabel="USD per contribution" helper="Amount invested on each scheduled date." />
-        <SelectField id="dca-frequency" name="frequency" label="Contribution frequency" value={DCA_DEFAULT_FORM_STATE.frequency} helper="52 weekly, 26 biweekly, or 12 monthly deposits per year." options={[{ value: 'weekly', label: 'Weekly (52× / year)' }, { value: 'biweekly', label: 'Biweekly (26× / year)' }, { value: 'monthly', label: 'Monthly (12× / year)' }]} />
-        <NumberField id="dca-start" name="startingAmount" label="Starting amount (optional)" value={DCA_DEFAULT_FORM_STATE.startingAmount} prefix="$" suffix="USD" unitLabel="US dollars" helper="Lump sum invested at Year 0; blank means $0." required={false} />
-      </div>
-    </fieldset>
-    <fieldset class="form-section">
-      <legend><span>02</span> Horizon & return</legend>
-      <div class="form-grid">
-        <NumberField id="dca-years" name="years" label="Investment period" value={DCA_DEFAULT_FORM_STATE.years} suffix="years" unitLabel="years" step="1" helper="Whole years, from 0 to 50." />
-        <NumberField id="dca-return" name="annualReturnPercent" label="Expected annual return" value={DCA_DEFAULT_FORM_STATE.annualReturnPercent} suffix="%" unitLabel="percent per year" helper="Constant illustration; use 0 to isolate contributions." />
-      </div>
-    </fieldset>
-  </ToolForm>
-
-  <ResultCard
-    slot="results"
-    title="DCA projection"
-    primaryLabel={v('primary-label')}
-    primaryValue={v('primary-value')}
-    primaryNote={v('primary-note')}
-    footerNote="Nominal illustration · USD · Before taxes and fees"
-  >
-    <MetricSection
-      id="dca-growth-title"
-      title="Invested capital vs. growth"
-      badge={v('frequency-badge')}
-      badgeKey="frequency-badge"
-      note="Total invested includes starting amount + scheduled deposits"
-      items={[
-        { key: 'total-invested', label: 'Total invested', value: v('total-invested') },
-        { key: 'gains', label: 'Projected gains', value: v('gains') },
-        { key: 'gain-on-invested', label: 'Gain on capital', value: v('gain-on-invested') },
-      ]}
-    />
-    <ResultBreakdown
-      id="dca-detail-title"
-      title="Contribution breakdown"
-      rows={[
-        { key: 'starting-amount', label: 'Starting amount', value: v('starting-amount') },
-        { key: 'periodic-contributions', label: 'Recurring contributions', value: v('periodic-contributions') },
-        { key: 'periodic-amount', label: label('periodic-amount'), labelKey: 'periodic-amount', value: v('periodic-amount') },
-        { key: 'contribution-count', label: 'Scheduled contributions', value: v('contribution-count') },
-        { key: 'annual-return', label: 'Return assumption', value: v('annual-return') },
-      ]}
-    />
-  </ResultCard>
-
-  <GrowthChart
-    slot="chart"
-    id="dca-growth-chart"
-    data={view.chart!}
-    eyebrow="Discipline over time"
-    subtitle="The dashed line tracks dollars supplied; the solid line adds compounded growth on the starting amount and every prior deposit."
-    footnote="Ordinary-annuity convention: each recurring deposit arrives at period end. Actual prices and returns will vary."
-  />
-
-  <ToolArticle
-    lead="Dollar cost averaging turns investing into a repeatable schedule. The central comparison is simple: how much cash did you put in, and how much additional value did time and compounding add?"
-    faqTitle="Dollar cost averaging FAQ"
-    faqId="dca-faq-title"
-    faqs={faqs}
-    relatedTools={[{ href: '/compound-interest-calculator/', title: 'Compound Interest Calculator', description: 'Compare compounding frequencies and convert monthly deposits to each compounding period.' }, { href: '/real-return-calculator/', title: 'Real Return Calculator', description: 'Adjust a nominal compounding scenario for inflation and purchasing power.' }]}
-  >
-    <section>
-      <h2>How to use the DCA calculator</h2>
-      <ol class="article-steps">
-        <li><strong>Enter the amount and schedule.</strong> Use the amount you can realistically repeat. Weekly means 52 annual deposits, biweekly means 26, and monthly means 12; changing frequency also changes how much you invest each year.</li>
-        <li><strong>Add starting capital if you already have some.</strong> This optional lump sum compounds from Year 0. It is included in total invested, so gains remain future value minus every dollar you supplied.</li>
-        <li><strong>Choose a horizon and return.</strong> A long timeline shows more compounding, but the rate is only a smooth assumption. Test a lower figure and a 0% figure to separate saving discipline from market growth.</li>
-        <li><strong>Compare the two chart lines.</strong> The gap between portfolio value and total invested is projected gain. Early on the lines are close; over decades, growth on earlier deposits can widen that gap.</li>
-      </ol>
-    </section>
-
-    <section>
-      <h2>The annuity formula with real math</h2>
-      <div class="formula-block" aria-label="DCA formula and default calculation">
-        <p><code>Periodic rate i = annual return ÷ contributions per year</code></p>
-        <p><code>FV = Start × (1 + i)^(ft) + A × [((1 + i)^(ft) − 1) ÷ i]</code></p>
-        <p><code>i = 0.07 ÷ 12 = 0.005833333…; ft = 12 × 20 = 240</code></p>
-        <p><code>$500 × [((1.005833333…)^240 − 1) ÷ 0.005833333…] = $260,463.33</code></p>
-      </div>
-      <p>A is the recurring contribution and f is 52, 26, or 12. With zero starting capital, the first term disappears. At 0% return, the engine uses A × number of periods instead of dividing by zero, so future value equals total invested <strong>exactly</strong>. Setting years to 0 leaves only the optional starting amount because no recurring period has completed.</p>
-      <p>For a second independent check, $100 per month for 10 years creates 120 deposits of $100. The annuity factor is <strong>173.084807</strong>, so projected value is <strong>$17,308.48</strong> on $12,000 invested. That smaller example uses exactly the same end-of-month timing as the default.</p>
-    </section>
-
-    <section>
-      <h2>Worked example: $500 per month for 20 years</h2>
-      <dl class="example-ledger">
-        <div><dt>Scheduled monthly deposits</dt><dd>240</dd></div>
-        <div><dt>Total invested</dt><dd>$120,000.00</dd></div>
-        <div><dt>Projected future value</dt><dd>$260,463.33</dd></div>
-        <div><dt>Projected gains</dt><dd>$140,463.33</dd></div>
-        <div><dt>Year-10 value / invested</dt><dd>$86,542.40 / $60,000</dd></div>
-      </dl>
-      <p>At the halfway point, 120 deposits total $60,000 and the illustrated balance is $86,542.40, meaning $26,542.40 of gains. In the second decade, the existing Year-10 balance continues compounding while another $60,000 is added. Consequently, total gains reach $140,463.33 rather than merely doubling the first decade’s gain.</p>
-      <p>If you switch to weekly or biweekly mode while leaving $500 in the amount field, you are modeling $500 <em>every week</em> or <em>every two weeks</em>, not splitting $500 monthly into smaller pieces. To keep annual savings comparable, adjust the periodic amount at the same time as the selector.</p>
-    </section>
-
-    <section>
-      <h2>Why the chart is not a price history</h2>
-      <p>Actual DCA purchases happen at different market prices, so each lot acquires a different number of shares. Real returns arrive out of order, with rallies, drawdowns, dividends, fees, and taxes. A smooth 7% curve cannot show sequence risk or the emotional difficulty of continuing contributions through a decline.</p>
-      <p>Use this projection to test affordability and understand compounding mechanics, not to rank securities. For purchase-level math after you invest, an average-cost calculator can combine actual share lots. Before then, keep the return assumption conservative and remember that recurring investing does not prevent loss.</p>
-    </section>
-  </ToolArticle>
-</ToolLayout>
+  <section>
+    <h2>What small monthly amounts become at 7%</h2>
+    <Table caption="Monthly investing at 7% a year" head={['You invest', '10 years', '20 years', '30 years']} rows={amounts} />
+    <p>Look at the last column next to the middle one. The third decade adds more than the first two together. If you can only start small, start anyway. You can raise the amount later, but you cannot get the early years back.</p>
+  </section>
+  <section>
+    <h2>How buying at different prices evens out</h2>
+    <p>Suppose you put $500 into the same ETF four months in a row and the price jumps around:</p>
+    <Table caption="$500 a month at four different prices" head={['Month', 'Price', 'Shares bought']} rows={prices.map(([month, price], index) => [month, formatCurrency(price), formatNumber(bought[index]!, 2)])} />
+    <p>You own {formatNumber(shares, 2)} shares for $2,000, so your average cost is {formatCurrency(2000 / shares)}. The average of the four prices is {formatCurrency(plain)}. You paid a little less because the cheap month got you more shares. The effect is real but small. The main benefit is that you keep buying when the news is bad.</p>
+    <p>The calculator above uses one steady return, so it does not show this. It answers the other question: how much the habit adds up to.</p>
+  </section>
+  <section>
+    <h2>Every two weeks quietly adds a month</h2>
+    <p>$250 every two weeks sounds like $500 a month. It is 26 payments, so $6,500 a year instead of $6,000. Over 20 years at 7% that ends at {everyTwoWeeks['primary-value']} against {monthly['primary-value']}. If you are paid biweekly, this is an easy way to save more without feeling it.</p>
+  </section>
+  <section>
+    <h2>What if I already have a lump sum?</h2>
+    <p>Markets go up more often than down, so investing it all on day one has usually ended higher than spreading it out. Spreading is for your nerves. If a 20% drop the week after would make you sell, split the money over six or twelve months and accept that it may cost you some growth.</p>
+    <p>Put the lump sum in "Already invested" and set "Invest each time" to 0 to see it alone.</p>
+  </section>
+  <Sources slot="sources" items={[{ href: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/dollar-cost-averaging', label: 'Investor.gov: dollar cost averaging' }]} />
+</CalculatorPage>

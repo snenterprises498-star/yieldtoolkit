@@ -1,0 +1,89 @@
+---
+import CalculatorPage from '../../layouts/CalculatorPage.astro';
+import Sources from '../../components/Sources.astro';
+import Table from '../../components/Table.astro';
+import { related } from '../../data/site';
+import { calculator } from '../../lib/calculators/trump-account';
+import { example } from '../../lib/calculators/example';
+
+const rows = (['0', '50', '100', '250', '416'] as const).map((monthly) => {
+  const result = example(calculator, { monthly });
+  return [monthly === '0' ? 'Nothing' : `$${monthly} a month`, result.family, result['primary-value'], result.later];
+});
+const seed = example(calculator, { monthly: '0' });
+const older = example(calculator, { birthYear: '2020', seed: false });
+const base = example(calculator);
+const faqs = [
+  { question: 'Who gets the $1,000?', answer: 'US citizens born from January 1, 2025 through December 31, 2028 who have a Social Security number. A parent has to ask for it on Form 4547. It is not added on its own, even if the account was opened for you.' },
+  { question: 'Can I open one for a child born before 2025?', answer: 'Yes, a child can have an account until the year they turn 18. There is just no $1,000 from the federal government. Some states, charities and employers may add money.' },
+  { question: 'How much can we put in each year?', answer: 'Up to $5,000 a year per child from family, friends and employers together. An employer can give up to $2,500 of that. The government’s $1,000 does not count toward the limit. After 2027 the limit goes up with inflation.' },
+  { question: 'When can my child take the money out?', answer: 'Not before January 1 of the year they turn 18. After that it follows the rules of a traditional IRA, so most withdrawals before 59½ are taxed and cost an extra 10%. College and a first home are among the exceptions to the 10%.' },
+  { question: 'Is it better than a 529 plan?', answer: 'For college, a 529 is often better because the growth is tax free when it pays for school. A Trump Account wins on the free $1,000. Many families claim the $1,000 and put their own money in a 529.' },
+  { question: 'What is it invested in?', answer: 'Low-cost funds that follow an index of US stocks, with fees of 0.1% a year at most. So the value will go up and down with the stock market.' },
+];
+---
+
+<CalculatorPage
+  calculator={calculator}
+  pathname="/trump-account-calculator/"
+  seoTitle="Trump Account Calculator: Balance at 18 and Later"
+  h1="Trump Account Calculator"
+  description="See what the $1,000 and your own deposits could be worth when your child turns 18."
+  metaDescription="Estimate a Trump Account at 18 with the $1,000 government deposit, family and employer money. See the limits, tax rules and how to claim it."
+  formTitle="Your child"
+  formNote="Counting starts in January 2027, or in the birth year if that is later. The return is your guess, not a promise."
+  groups={[
+    { legend: 'The account', fields: [
+      { name: 'birthYear', label: 'Birth year' },
+      { name: 'seed', label: 'Add the $1,000 from the government', type: 'toggle', helper: 'Born 2025 to 2028.' },
+      { name: 'balance', label: 'Already in the account', prefix: '$', helper: 'Without the $1,000.' },
+      { name: 'monthly', label: 'Family adds every month', prefix: '$' },
+      { name: 'employer', label: 'Employer adds per year', prefix: '$', helper: 'Up to $2,500.' },
+    ] },
+    { legend: 'Assumptions', fields: [
+      { name: 'annualReturn', label: 'Yearly return', suffix: '%' },
+      { name: 'inflation', label: 'Inflation', suffix: '%' },
+      { name: 'laterAge', label: 'Show the balance at a later age too' },
+    ] },
+  ]}
+  results={[
+    { title: 'Where it comes from', layout: 'rows', items: [{ key: 'seed', label: 'Government deposit' }, { key: 'start', label: 'Already in the account' }, { key: 'family', label: 'Family puts in' }, { key: 'employer', label: 'Employer puts in' }, { key: 'growth', label: 'Growth', strong: true }, { key: 'seed-only', label: 'The $1,000 alone becomes' }] },
+    { title: 'Left alone after 18', layout: 'rows', items: [{ key: 'later', strong: true }, { key: 'later-real' }] },
+  ]}
+  chartNote="A steady return. Stock funds have fallen by a third or more in some years."
+  faqTitle="Trump Account questions"
+  faqs={faqs}
+  related={related('/compound-interest-calculator/', '/dca-calculator/', '/coast-fire-calculator/', '/401k-calculator/')}
+>
+  <section>
+    <h2>What a child born in 2026 could have</h2>
+    <p>With the $1,000 and a 7% return, starting in January 2027:</p>
+    <Table caption="Trump Account balance by monthly deposit" head={['Family adds', 'Paid in by 18', 'Balance at 18', 'Left alone until 60']} rows={rows} />
+    <p>$416 a month is about the $5,000 yearly limit. The first row is worth a look too. The free $1,000 becomes {seed['primary-value']} at 18 without a cent from you, and that is a guess based on 7%. The amounts at 60 are in future dollars, which buy much less. For $100 a month, {base.later} is like {base['later-real']} today.</p>
+    <p>For a child born in 2020 there is no $1,000 and only 11 years left. $100 a month would come to about {older['primary-value']}.</p>
+  </section>
+  <section>
+    <h2>How to get the $1,000</h2>
+    <p>Since October 2026 the Treasury opens accounts for eligible children by itself. Two things are still up to you. A parent has to claim the account, which is done in the Trump Accounts app. And someone has to ask for the $1,000 by sending Form 4547 with that box ticked. You can fill in the form inside the app, at trumpaccounts.gov or in your IRS online account.</p>
+    <p>Your child needs a Social Security number first. Beware of anyone who asks for a fee or a gift card to "release" the money. Claiming is free.</p>
+  </section>
+  <section>
+    <h2>Tax when the money comes out</h2>
+    <p>This surprises people. The account is not tax free like a Roth. Your own deposits come out without tax, because you paid tax on that money before. The growth, the government's $1,000 and money from an employer are taxed as income.</p>
+    <p>Each withdrawal is a mix of the two. If family deposits are $20,000 of a $40,000 balance, half of every withdrawal is taxed. Before 59½ there is usually a 10% extra tax on the taxed half as well. Exceptions include higher education, up to $10,000 for a first home and up to $5,000 when a child is born.</p>
+  </section>
+  <section>
+    <h2>Should you add your own money?</h2>
+    <p>Claim the $1,000 first. There is no reason to skip it. For your own savings, compare what the money is for:</p>
+    <ul>
+      <li>For college, a 529 plan pays no tax on growth used for school.</li>
+      <li>For a teenager with a job, a Roth IRA has tax-free growth and lets them take their own deposits back.</li>
+      <li>For a head start on retirement, a Trump Account makes sense, because a small child cannot have an IRA without earned income.</li>
+    </ul>
+    <p>Whichever you choose, the money belongs to the child, who takes control at 18. The rules are new and still get updates, so check the IRS page before you act.</p>
+  </section>
+  <Sources slot="sources" items={[
+    { href: 'https://www.irs.gov/trumpaccounts', label: 'IRS: Trump Accounts' },
+    { href: 'https://www.irs.gov/instructions/i4547', label: 'IRS: instructions for Form 4547' },
+  ]} />
+</CalculatorPage>

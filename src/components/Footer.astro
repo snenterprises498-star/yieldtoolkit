@@ -1,70 +1,32 @@
 ---
 import Logo from './Logo.astro';
-import Icon from './Icon.astro';
-import {
-  dividendFooterTools,
-  faqLink,
-  guides,
-  pageLinks,
-  wealthFooterTools,
-} from '../data/site';
+import { guides, pageLinks, toolCategories, toolsByCategory } from '../data/site';
+
+const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="container">
     <div class="footer__grid">
-      <div class="footer__brand">
-        <a class="footer__home" href="/" aria-label="YieldToolkit home">
-          <Logo />
-        </a>
-        <p>Clear, independent calculators for dividend income and long-term investing.</p>
-        <div class="footer__badges">
-          <span class="badge">USD default</span>
-          <span class="badge"><Icon name="shield" size={13} /> Browser-based</span>
-        </div>
-      </div>
+      {toolCategories.map((category, index) => (
+        <nav class="footer__column" aria-labelledby={`footer-tools-${index}`}>
+          <h2 id={`footer-tools-${index}`}>{category.name}</h2>
+          <ul>{toolsByCategory(category.name).map((tool) => <li><a href={tool.href}>{tool.shortTitle}</a></li>)}</ul>
+        </nav>
+      ))}
 
-      <nav class="footer__column" aria-labelledby="footer-dividend-tools">
-        <h2 id="footer-dividend-tools">Dividend tools</h2>
+      <nav class="footer__column" aria-labelledby="footer-site">
+        <h2 id="footer-site">YieldToolkit</h2>
         <ul>
-          {dividendFooterTools.map((tool) => (
-            <li><a href={tool.href}>{tool.title}</a></li>
-          ))}
-        </ul>
-      </nav>
-
-      <nav class="footer__column" aria-labelledby="footer-wealth-tools">
-        <h2 id="footer-wealth-tools">Investing & retirement</h2>
-        <ul>
-          {wealthFooterTools.map((tool) => (
-            <li><a href={tool.href}>{tool.title}</a></li>
-          ))}
-        </ul>
-      </nav>
-
-      <nav class="footer__column" aria-labelledby="footer-learn">
-        <h2 id="footer-learn">Learn</h2>
-        <ul>
-          {guides.map((guide) => (
-            <li><a href={guide.href}>{guide.title}</a></li>
-          ))}
-          <li><a href={faqLink.href}>{faqLink.title}</a></li>
-        </ul>
-      </nav>
-
-      <nav class="footer__column" aria-labelledby="footer-company">
-        <h2 id="footer-company">Company</h2>
-        <ul>
-          {pageLinks.map((page) => (
-            <li><a href={page.href}>{page.title}</a></li>
-          ))}
+          {guides.map((guide) => <li><a href={guide.href}>{guide.title}</a></li>)}
+          {pageLinks.map((page) => <li><a href={page.href}>{page.title}</a></li>)}
         </ul>
       </nav>
     </div>
 
     <div class="footer__bottom">
-      <p>Not financial advice · Educational only · © 2026 YieldToolkit</p>
-      <p class="footer__local-note"><span aria-hidden="true"></span> Your calculations stay on your device.</p>
+      <a class="footer__home" href="/" aria-label="YieldToolkit home"><Logo /></a>
+      <p>These calculators give estimates for learning and planning. They are not financial advice. © {year} YieldToolkit</p>
     </div>
   </div>
 </footer>
@@ -78,39 +40,18 @@ import {
   .footer__grid {
     display: grid;
     min-width: 0;
-    gap: var(--space-10);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8) var(--space-5);
     padding-block: var(--space-12) var(--space-10);
-  }
-
-  .footer__brand {
-    min-width: 0;
-    max-width: 20rem;
   }
 
   .footer__home {
     display: inline-flex;
     min-height: 44px;
     align-items: center;
-    margin-bottom: var(--space-3);
+    flex: none;
     border-radius: var(--radius-sm);
     text-decoration: none;
-  }
-
-  .footer__brand > p {
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
-    line-height: 1.65;
-  }
-
-  .footer__badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin-top: var(--space-5);
-  }
-
-  .footer__badges :global(.badge) {
-    background: var(--color-surface);
   }
 
   .footer__column {
@@ -159,28 +100,9 @@ import {
     line-height: 1.5;
   }
 
-  .footer__local-note {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-  }
-
-  .footer__local-note span {
-    width: 7px;
-    height: 7px;
-    flex: none;
-    border-radius: var(--radius-pill);
-    background: var(--color-success);
-  }
-
-  @media (min-width: 36rem) {
+  @media (min-width: 48rem) {
     .footer__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: var(--space-8);
-    }
-
-    .footer__brand {
-      grid-column: 1 / -1;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .footer__bottom {
@@ -193,19 +115,9 @@ import {
 
   @media (min-width: 64rem) {
     .footer__grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      padding-block: var(--space-16) var(--space-12);
-    }
-
-    .footer__brand {
-      grid-column: auto;
-    }
-  }
-
-  @media (min-width: 75rem) {
-    .footer__grid {
-      grid-template-columns: minmax(13rem, 1.65fr) repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: var(--space-8);
+      padding-block: var(--space-16) var(--space-12);
     }
   }
 </style>

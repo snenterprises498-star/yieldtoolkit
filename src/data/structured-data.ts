@@ -1,4 +1,5 @@
 import { SITE } from './site';
+import { SITE_REVIEWED } from './updated';
 
 const siteRoot = `${SITE.url}/`;
 
@@ -16,6 +17,24 @@ export function breadcrumbSchema(label: string, pathname: string) {
       { '@type': 'ListItem', position: 1, name: 'Home', item: siteRoot },
       { '@type': 'ListItem', position: 2, name: label, item: itemUrl },
     ],
+  };
+}
+
+/** No rating or review fields: the site has no real reviews, and invented ones break Google's rules. */
+export function calculatorSchema({ name, description, pathname, updated }: { name: string; description: string; pathname: string; updated: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name,
+    description,
+    url: new URL(pathname, SITE.url).toString(),
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    dateModified: updated,
+    author: { '@type': 'Person', name: AUTHOR.name, url: new URL('/about/', SITE.url).toString() },
   };
 }
 
@@ -54,7 +73,7 @@ export function articleSchema({ headline, description, pathname }: { headline: s
     description,
     author: AUTHOR,
     datePublished: '2026-12-12',
-    dateModified: '2026-12-12',
+    dateModified: SITE_REVIEWED,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     url,
   };

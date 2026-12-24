@@ -66,3 +66,8 @@ export function formatNumber(value: number, maximumFractionDigits = 2, minimumFr
 export function formatShares(value: number): string {
   return formatNumber(value, 4);
 }
+
+/** Dividend per share: at least two decimals, four when the amount needs them ($2.00, $0.2798). */
+export function formatPerShare(value: number): string {
+  return Math.abs(value * 100 - Math.round(value * 100)) < 1e-6 ? formatCurrency(value) : formatCurrency(value, 4);
+}

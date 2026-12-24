@@ -1,0 +1,39 @@
+---
+import NumberField from './NumberField.astro';
+import Icon from './Icon.astro';
+import type { RowSpec } from '../layouts/CalculatorPage.astro';
+
+interface Props {
+  toolId: string;
+  spec: RowSpec;
+  defaults: Readonly<Record<string, string | boolean>>;
+}
+
+const { toolId, spec, defaults } = Astro.props;
+const first = spec.fields[0]!.name;
+const count = Object.keys(defaults).filter((key) => new RegExp(`^${first}\\d+$`).test(key)).length;
+const rows = [...Array.from({ length: count }, (_, index) => String(index)), '__INDEX__'];
+---
+
+<fieldset class="form-section row-list" data-row-list data-row-max={spec.max} data-row-noun={spec.noun}>
+  <legend>{spec.legend}</legend>
+  <div data-rows>
+    {rows.slice(0, -1).map((index) => (
+      <div class="row-list__row" data-row>
+        <div class="row-list__fields">
+          {spec.fields.map((field) => <NumberField id={`${toolId}-${field.name}${index}`} name={`${field.name}${index}`} label={field.label} value={String(defaults[`${field.name}${index}`] ?? '')} prefix={field.prefix} suffix={field.suffix} unitLabel={field.unit} required={!field.optional} />)}
+        </div>
+        <button class="row-list__remove" type="button" data-row-remove aria-label={`Remove ${spec.noun} ${Number(index) + 1}`}><Icon name="close" size={18} /></button>
+      </div>
+    ))}
+  </div>
+  <template data-row-template>
+    <div class="row-list__row" data-row>
+      <div class="row-list__fields">
+        {spec.fields.map((field) => <NumberField id={`${toolId}-${field.name}__INDEX__`} name={`${field.name}__INDEX__`} label={field.label} value="" prefix={field.prefix} suffix={field.suffix} unitLabel={field.unit} required={!field.optional} />)}
+      </div>
+      <button class="row-list__remove" type="button" data-row-remove aria-label={`Remove ${spec.noun}`}><Icon name="close" size={18} /></button>
+    </div>
+  </template>
+  <button class="row-list__add" type="button" data-row-add><Icon name="plus" size={18} /> Add another {spec.noun}</button>
+</fieldset>

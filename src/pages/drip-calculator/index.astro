@@ -1,201 +1,84 @@
 ---
-import ToolLayout from '../../layouts/ToolLayout.astro';
-import ToolForm from '../../components/ToolForm.astro';
-import NumberField from '../../components/NumberField.astro';
-import ToggleField from '../../components/ToggleField.astro';
-import ResultCard from '../../components/ResultCard.astro';
-import MetricSection from '../../components/MetricSection.astro';
-import MetricGrid from '../../components/MetricGrid.astro';
-import ResultBreakdown from '../../components/ResultBreakdown.astro';
-import GrowthChart from '../../components/GrowthChart.astro';
-import ToolArticle from '../../components/ToolArticle.astro';
-import {
-  DRIP_DATA_LAST_UPDATED,
-  DRIP_DEFAULT_FORM_STATE,
-  DRIP_DEFAULT_INPUTS,
-  calculateDripProjection,
-} from '../../lib/calculators/drip';
-import { createDripViewModel } from '../../lib/calculators/drip-view';
+import CalculatorPage from '../../layouts/CalculatorPage.astro';
+import Sources from '../../components/Sources.astro';
+import Table from '../../components/Table.astro';
+import { related } from '../../data/site';
+import { calculator } from '../../lib/calculators/drip';
+import { projectHolding } from '../../lib/calculators/holding';
+import { formatCurrency, formatNumber } from '../../lib/format';
 
-const view = createDripViewModel(DRIP_DEFAULT_INPUTS, calculateDripProjection(DRIP_DEFAULT_INPUTS));
-const v = (key: string) => view.values[key] ?? '';
-const label = (key: string) => view.labels?.[key] ?? '';
-
+const snowball = projectHolding({ shares: 100, price: 50, annualDps: 2, priceGrowthPercent: 5, dividendGrowthPercent: 5, years: 25, paymentsPerYear: 4, monthlyAdd: 200, taxPercent: 0 }).years;
+const rows = [1, 5, 10, 15, 20, 25].map((year) => {
+  const point = snowball[year]!;
+  return [`Year ${year}`, formatNumber(point.reinvest.shares, 0), formatCurrency(point.reinvest.dividendsThisYear, 0), formatCurrency(point.reinvest.dividendsThisYear / 12, 0), formatCurrency(point.reinvest.value, 0)];
+});
+const passes = snowball.find((point) => point.reinvest.dividendsThisYear > 2400)!.year;
 const faqs = [
-  {
-    question: 'Can I use this DRIP calculator for any stock or ETF?',
-    answer: 'Yes. Enter the security’s share price and annual dividends per share. The math is security-agnostic; it does not fetch a ticker or assume SCHD’s holdings, fees, or distribution schedule.',
-  },
-  {
-    question: 'Why does DRIP show more total dividends than taking cash?',
-    answer: 'Reinvested dividends buy fractional shares. Those added shares earn dividends from the following quarter, so later payouts are calculated on a growing share count rather than only your original position.',
-  },
-  {
-    question: 'What changes when I start with an investment amount?',
-    answer: 'The calculator divides your dollar investment by the starting share price to find initial shares. At the defaults, $2,500 ÷ $25 equals 100 shares, so either starting mode produces the same projection.',
-  },
-  {
-    question: 'Why does the no-DRIP chart include cash here?',
-    answer: 'This page compares total ending economic value. The dashed curve adds non-interest-bearing cash dividends to share value, making the extra value gained by DRIP a like-for-like comparison.',
-  },
-  {
-    question: 'Does reinvesting avoid taxes or guarantee a better return?',
-    answer: 'Neither. In a taxable account, reinvested dividends can still be taxable. Future prices and payouts can fall, and this nonnegative illustration does not promise that DRIP will beat every alternative use of cash.',
-  },
+  { question: 'What does DRIP mean?', answer: 'Dividend reinvestment plan. When a dividend is paid, your broker uses the cash to buy more of the same stock or fund, usually down to a fraction of a share and with no commission.' },
+  { question: 'Do I pay tax on reinvested dividends?', answer: 'In a regular account, yes. The IRS treats the dividend as paid to you even though it bought shares. The amount is added to your cost basis, which lowers the tax when you sell. In an IRA there is no yearly tax.' },
+  { question: 'Is DRIP always better than cash?', answer: 'For growing an account, usually. Not when you need the money, or when the price keeps falling faster than the dividend can make up. The calculator tells you when cash comes out ahead.' },
+  { question: 'How do I turn DRIP on?', answer: 'Look in your broker’s account or dividend settings. You can normally choose it for the whole account or one holding at a time.' },
+  { question: 'Can I use this for a monthly payer?', answer: 'Yes. Set "Dividends are paid" to monthly and enter the total for one year as the yearly dividend. More frequent payments help a little, less than most people expect.' },
 ];
 ---
 
-<ToolLayout
-  schemaFaqs={faqs}
-  toolId="drip"
-  seoTitle="DRIP Calculator | YieldToolkit"
-  h1="DRIP Calculator"
-  description="Compare quarterly dividend reinvestment with taking cash. Start with shares or dollars, then inspect ending shares, total value, and the extra growth from DRIP."
-  metaDescription="Compare dividend reinvestment with cash payouts. Estimate shares, income, and projected value with adjustable assumptions."
-  eyebrow="Build & compound · Calculator 02"
-  toolNumber="02"
-  lastUpdated={DRIP_DATA_LAST_UPDATED}
+<CalculatorPage
+  calculator={calculator}
   pathname="/drip-calculator/"
+  seoTitle="DRIP Calculator: Dividend Reinvestment for Stocks & ETFs"
+  h1="DRIP Calculator (Dividend Reinvestment)"
+  description="See what your shares are worth if every dividend buys more of them, next to taking the cash."
+  metaDescription="See how reinvested dividends grow your shares, income and value. Add monthly contributions and tax, and compare DRIP with taking the cash."
+  formTitle="Your shares"
+  formNote="Any stock or fund works. The yearly dividend is the total for four quarters or twelve months, not one payment."
+  groups={[
+    { legend: 'What you own', fields: [
+      { name: 'startWith', label: 'Start with', type: 'select', options: [{ value: 'shares', label: 'Shares you own' }, { value: 'amount', label: 'Dollars invested' }] },
+      { name: 'shares', label: 'Shares', suffix: 'shares' },
+      { name: 'amount', label: 'Amount invested', prefix: '$' },
+      { name: 'price', label: 'Share price', prefix: '$' },
+      { name: 'annualDps', label: 'Yearly dividend per share', prefix: '$' },
+      { name: 'paymentsPerYear', label: 'Dividends are paid', type: 'select', options: [{ value: '12', label: 'Monthly' }, { value: '4', label: 'Quarterly' }, { value: '2', label: 'Twice a year' }, { value: '1', label: 'Once a year' }] },
+    ] },
+    { legend: 'From here on', fields: [
+      { name: 'monthlyAdd', label: 'Add every month', prefix: '$' },
+      { name: 'years', label: 'Years', suffix: 'years' },
+      { name: 'priceGrowth', label: 'Price change per year', suffix: '%', helper: 'Use a minus sign for a fall.' },
+      { name: 'dividendGrowth', label: 'Dividend change per year', suffix: '%' },
+      { name: 'tax', label: 'Tax on dividends', suffix: '%', helper: '0 for an IRA.' },
+    ] },
+  ]}
+  results={[
+    { title: 'With DRIP on', items: [{ key: 'drip-income' }, { key: 'extra-shares', label: 'Extra shares from DRIP' }, { key: 'yield', label: 'Yield today' }] },
+    { title: 'With DRIP off', layout: 'rows', items: [{ key: 'cash-value', label: 'Your shares' }, { key: 'cash-collected', label: 'Cash collected' }, { key: 'cash-total', label: 'Both together', strong: true }, { key: 'cash-income' }] },
+    { title: 'The difference', layout: 'rows', items: [{ key: 'difference', label: 'DRIP ahead by', strong: true }, { key: 'invested', label: 'You put in' }, { key: 'reinvested', label: 'Dividends reinvested' }] },
+  ]}
+  faqTitle="DRIP questions"
+  faqs={faqs}
+  related={related('/dividend-calculator/', '/schd-dividend-calculator/', '/compound-interest-calculator/', '/dca-calculator/')}
 >
-  <ToolForm
-    slot="form"
-    title="Compare DRIP with cash payouts"
-    lastUpdated={DRIP_DATA_LAST_UPDATED}
-    note="Use your own share price and annual DPS. Defaults are round-number examples, not a security forecast."
-  >
-    <fieldset class="form-section">
-      <legend><span>01</span> Starting position & payout</legend>
-      <div class="form-grid">
-        <div data-field-container="initialShares">
-          <NumberField id="drip-shares" name="initialShares" label="Initial shares" value={DRIP_DEFAULT_FORM_STATE.initialShares} suffix="shares" unitLabel="shares" helper="Whole or fractional shares owned today." />
-        </div>
-        <div data-field-container="initialInvestment" hidden>
-          <NumberField id="drip-investment" name="initialInvestment" label="Initial investment" value={DRIP_DEFAULT_FORM_STATE.initialInvestment} prefix="$" suffix="USD" unitLabel="US dollars" helper="Starting shares = investment ÷ price." />
-        </div>
-        <NumberField id="drip-price" name="pricePerShare" label="Share price" value={DRIP_DEFAULT_FORM_STATE.pricePerShare} prefix="$" suffix="/ share" unitLabel="USD per share" helper="Your assumed starting market price." />
-        <NumberField id="drip-dps" name="annualDps" label="Annual dividend per share" value={DRIP_DEFAULT_FORM_STATE.annualDps} prefix="$" suffix="/ share / yr" unitLabel="USD per share per year" helper="Sum of four quarterly payouts; use 0 for none." />
-      </div>
-    </fieldset>
-
-    <ToggleField
-      id="drip-start-mode"
-      name="useInvestment"
-      label="Start with an investment amount"
-      description="Off: enter shares directly. On: enter dollars and let the tool calculate shares."
-      checked={DRIP_DEFAULT_FORM_STATE.useInvestment}
-    />
-
-    <fieldset class="form-section">
-      <legend><span>02</span> Growth & timeline</legend>
-      <div class="form-grid">
-        <NumberField id="drip-price-growth" name="annualPriceGrowthPercent" label="Annual price growth" value={DRIP_DEFAULT_FORM_STATE.annualPriceGrowthPercent} suffix="%" unitLabel="percent per year" helper="Illustrative annual change; use 0% for a flat price." />
-        <NumberField id="drip-years" name="years" label="Projection period" value={DRIP_DEFAULT_FORM_STATE.years} suffix="years" unitLabel="years" step="1" helper="Whole years, from 1 to 50." />
-      </div>
-    </fieldset>
-  </ToolForm>
-
-  <ResultCard
-    slot="results"
-    title="Reinvestment results"
-    primaryLabel={v('primary-label')}
-    primaryValue={v('primary-value')}
-    primaryNote={v('primary-note')}
-  >
-    <MetricSection
-      id="drip-income-title"
-      title="Cash income on starting shares"
-      badge={v('yield-badge')}
-      badgeKey="yield-badge"
-      note="Before reinvestment · monthly is a budgeting average"
-      items={[
-        { key: 'annual-income', label: 'Annual', value: v('annual-income') },
-        { key: 'quarterly-income', label: 'Quarterly', value: v('quarterly-income') },
-        { key: 'monthly-income', label: 'Monthly avg.', value: v('monthly-income') },
-      ]}
-    />
-    <ResultBreakdown
-      id="drip-comparison-title"
-      title="DRIP vs. no DRIP"
-      rows={[
-        { key: 'drip-value', label: label('drip-value'), labelKey: 'drip-value', value: v('drip-value'), emphasis: true },
-        { key: 'non-drip-total', label: label('non-drip-total'), labelKey: 'non-drip-total', value: v('non-drip-total') },
-        { key: 'extra-drip-value', label: 'Extra $ gained by DRIP', value: v('extra-drip-value'), emphasis: true },
-        { key: 'drip-dividends', label: 'DRIP dividends reinvested', value: v('drip-dividends') },
-        { key: 'non-drip-dividends', label: 'No-DRIP cash received', value: v('non-drip-dividends') },
-        { key: 'non-drip-stock', label: label('non-drip-stock'), labelKey: 'non-drip-stock', value: v('non-drip-stock') },
-      ]}
-    />
-    <MetricGrid
-      strip
-      ariaLabel="Ending DRIP position"
-      items={[
-        { key: 'ending-shares', label: 'Ending shares', value: v('ending-shares') },
-        { key: 'ending-price', label: 'Ending price', value: v('ending-price') },
-        { key: 'final-annual-income', label: label('final-annual-income'), labelKey: 'final-annual-income', value: v('final-annual-income') },
-      ]}
-    />
-  </ResultCard>
-
-  <GrowthChart
-    slot="chart"
-    id="drip-growth-chart"
-    data={view.chart!}
-    eyebrow="Compounding over time"
-    subtitle="Total value at each year-end. The no-DRIP curve includes both shares and accumulated cash."
-    footnote="DRIP reinvests at each quarter’s illustrative price. No-DRIP cash earns 0% interest; taxes, fees, and uneven payouts are excluded."
-  />
-
-  <ToolArticle
-    lead="A dividend reinvestment plan turns cash payouts into more shares, which can then generate payouts of their own. This calculator makes that quarter-by-quarter chain visible for any dividend-paying stock or ETF."
-    faqTitle="DRIP calculator FAQ"
-    faqId="drip-faq-title"
-    faqs={faqs}
-    relatedTools={[
-      { href: '/schd-dividend-calculator/', title: 'SCHD Dividend Calculator', description: 'Add dividend growth and inspect an SCHD-specific worked projection.' },
-      { href: '/dividend-growth-calculator/', title: 'Dividend Growth Calculator', description: 'Isolate how an assumed growing payout changes future income.' },
-      { href: '/dividend-calculator/', title: 'Dividend Calculator', description: 'Run a constant-price comparison of cash payouts and reinvestment.' },
-    ]}
-  >
-    <section>
-      <h2>How to use the DRIP calculator</h2>
-      <ol class="article-steps">
-        <li><strong>Choose your starting point.</strong> Enter shares you already own, or switch to an investment amount. The tool converts dollars to fractional shares using the starting price.</li>
-        <li><strong>Enter price and annual DPS.</strong> Add the latest four declared dividends per share rather than assuming every quarter pays the same amount. Use $0 to isolate price growth.</li>
-        <li><strong>Set price growth and years.</strong> The default 5% is an illustration. Compare 0%, a moderate assumption, and your horizon rather than treating one path as a forecast.</li>
-        <li><strong>Compare like for like.</strong> DRIP ends as share value. The no-DRIP total adds cash dividends to share value, and “Extra $ gained by DRIP” subtracts that combined total from the DRIP result.</li>
-      </ol>
-    </section>
-
-    <section>
-      <h2>The quarterly reinvestment formula</h2>
-      <p>Annual DPS is divided into four equal modeling payments. Each payment uses the shares held at the start of that quarter:</p>
-      <div class="formula-block" aria-label="DRIP formulas with default inputs">
-        <p><code>Starting shares = $2,500 ÷ $25.00 = 100</code></p>
-        <p><code>Quarter dividend = current shares × ($1.00 ÷ 4)</code></p>
-        <p><code>New shares = quarter dividend ÷ quarter price</code></p>
-        <p><code>Quarter price = $25.00 × 1.05<sup>(q/4)</sup></code></p>
-      </div>
-      <p>In the first default quarter, 100 shares generate <code>$25.00</code>, buying one added share at $25. The next quarter therefore pays on 101 shares. New fractional shares begin earning in the following quarter—the same standard convention used by the SCHD tool.</p>
-      <p>Without DRIP, ending price is <code>$25 × 1.05<sup>10</sup> = $40.7224</code>. Share value is $4,072.24 and ten years of $100 payouts add $1,000 cash, for <strong>$5,072.24</strong> total.</p>
-    </section>
-
-    <section>
-      <h2>Worked example: 100 shares for 10 years</h2>
-      <p>The defaults start with <strong>$2,500</strong>, a 4.00% yield on price, $100 of first-year income, and 40 quarterly reinvestments.</p>
-      <dl class="example-ledger">
-        <div><dt>DRIP ending shares</dt><dd>137.3246</dd></div>
-        <div><dt>DRIP dividends reinvested</dt><dd>$1,187.21</dd></div>
-        <div><dt>DRIP ending portfolio</dt><dd>$5,592.18</dd></div>
-        <div><dt>No-DRIP shares + cash</dt><dd>$5,072.24</dd></div>
-        <div><dt>Extra value from DRIP</dt><dd>$519.94</dd></div>
-        <div><dt>Year-10 DRIP income run-rate</dt><dd>$137.32 / yr</dd></div>
-      </dl>
-      <p>Reinvestment adds 37.3246 shares and raises the annual income run-rate from $100 to $137.32. Because DPS stays at $1 while price rises, yield on market price falls to 2.46%; later dividends buy fewer shares than early ones.</p>
-    </section>
-
-    <section>
-      <h2>Assumptions worth checking</h2>
-      <p>Real distributions can change or stop, and prices do not compound smoothly. The model assumes fractional shares, no taxes or transaction costs, equal quarterly DPS, and zero interest on cash. It does not model negative price returns, so use it to understand mechanics—not to rank securities or predict a guaranteed balance.</p>
-    </section>
-  </ToolArticle>
-</ToolLayout>
+  <section>
+    <h2>One dividend at a time</h2>
+    <p>Say you own 100 shares at $25 and the stock pays $1 a year, 25 cents each quarter. The first dividend is $25. If the price that day is $25.31, it buys 0.988 of a share. Next quarter you get paid on 100.988 shares. That is the whole trick, repeated forty times in ten years.</p>
+    <p>New shares never earn the dividend that bought them. They start with the next one. The calculator follows the same order: price moves, dividend is paid, dividend buys shares.</p>
+  </section>
+  <section>
+    <h2>The dividend snowball, year by year</h2>
+    <p>Here is $5,000 in a stock that yields 4%, plus $200 a month. Price and dividend both rise 5% a year.</p>
+    <Table caption="Dividend snowball from $5,000 and $200 a month" head={['', 'Shares', 'Dividends that year', 'Per month', 'Value']} rows={rows} />
+    <p>In year {passes} the dividends pass $2,400, which is more than the $200 a month you put in. From then on the account adds more to itself than you do. To see your own turning point, fill in "Add every month" above and open the year-by-year table under the chart.</p>
+  </section>
+  <section>
+    <h2>When DRIP does not help</h2>
+    <p>Set price change and dividend change to -6%. Now cash wins, because every reinvested dividend bought something that lost value. This is the case people forget with very high yields. A fund that pays 12% and loses 12% of its price each year is going nowhere, and reinvesting puts more money into it.</p>
+    <p>DRIP also piles up one holding. If that stock is already a big part of your account, it can make sense to take the cash and buy something else with it.</p>
+  </section>
+  <section>
+    <h2>Tax and records</h2>
+    <p>Each reinvested dividend is a small purchase with its own price and date. Brokers track this for you, but save the yearly statements if you ever move accounts. Forgetting reinvested dividends when you sell means paying tax on the same money twice.</p>
+  </section>
+  <Sources slot="sources" items={[
+    { href: 'https://www.irs.gov/publications/p550', label: 'IRS Publication 550: dividends used to buy more stock' },
+    { href: 'https://www.irs.gov/taxtopics/tc703', label: 'IRS Topic 703: cost basis' },
+  ]} />
+</CalculatorPage>

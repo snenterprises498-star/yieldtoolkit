@@ -1,0 +1,67 @@
+---
+import CalculatorPage from '../../layouts/CalculatorPage.astro';
+import Sources from '../../components/Sources.astro';
+import Table from '../../components/Table.astro';
+import { fundPage } from '../../data/fund-page';
+import { formatDate, formatPayout, latestPayout, payoutRange } from '../../data/funds';
+import { related } from '../../data/site';
+import { formatCurrency, formatNumber } from '../../lib/format';
+
+const page = fundPage({
+  ticker: 'JEPQ', pathname: '/jepq-dividend-calculator/', start: { price: '0', payout: '0' },
+  presets: [{ label: 'Nothing changes', values: { price: '0', payout: '0' } }, { label: 'Payouts drop 5% a year', values: { price: '0', payout: '-5' } }, { label: 'Both drop 3% a year', values: { price: '-3', payout: '-3' } }],
+});
+const { fund, total } = page;
+const { low, high } = payoutRange(fund);
+const latest = latestPayout(fund);
+const thousand = page.forIncome(1000);
+const tenK = 10000 / fund.price;
+const faqs = [
+  { question: 'How many shares of JEPQ do I need for $1,000 a month?', answer: `About ${formatNumber(thousand.shares)} shares, or ${formatCurrency(thousand.cost, 0)} at ${page.priceText}. That is an average. In the lowest month of the past year the same shares would have paid ${formatCurrency(thousand.shares * low.amount, 0)}.` },
+  { question: 'How much does $10,000 in JEPQ pay a month?', answer: `Around ${formatCurrency(tenK * total / 12)} on average over the last 12 payouts. Single months ranged from ${formatCurrency(tenK * low.amount)} to ${formatCurrency(tenK * high.amount)}.` },
+  { question: 'When does JEPQ pay?', answer: `Every month. The ex-date is usually the first business day of the month and the cash arrives a few days later. When that day is New Year’s Day, the ex-date moves back to December 31 and the cash comes in early January.` },
+  { question: 'Is JEPQ better in an IRA?', answer: 'Often, yes. Most of what JEPQ pays is taxed like wages, not at the lower dividend rate. Inside an IRA you do not pay that tax each year.' },
+  { question: 'Why does JEPQ pay so much?', answer: 'The stocks it owns pay very little. Most of the payout comes from selling call options on the Nasdaq-100, and buyers pay more for those when the market is nervous.' },
+];
+---
+
+<CalculatorPage
+  {...page.props}
+  seoTitle="JEPQ Dividend Calculator: Monthly Income & Shares Needed"
+  h1="JEPQ Dividend Calculator"
+  description="See what your JEPQ shares pay each month, and how many you need for the income you want."
+  metaDescription="Calculate JEPQ monthly dividend income from your shares or dollars, and the shares needed for $500 or $1,000 a month. Last 12 payouts listed."
+  faqTitle="JEPQ questions"
+  faqs={faqs}
+  related={related('/jepi-dividend-calculator/', '/qqqi-dividend-calculator/', '/schd-dividend-calculator/', '/monthly-dividend-income-calculator/')}
+>
+  <section>
+    <h2>JEPQ dividend history: the last 12 payouts</h2>
+    <Table caption="Last 12 JEPQ payouts" head={['Ex-date', 'Paid', 'Per share']} rows={page.payoutRows(12)} />
+    <p>Together they come to {page.totalText} a share, a {page.yieldText} yield at {page.priceText}. The best month paid {formatPayout(high.amount)} and the worst {formatPayout(low.amount)}. Rent does not move around like that, so look at the low month before you count on this income.</p>
+  </section>
+  <section>
+    <h2>Shares needed for a monthly income</h2>
+    <Table caption="JEPQ shares and cost for a monthly income" head={['Income a month', 'JEPQ shares', `Cost at ${page.priceText}`]} rows={page.incomeRows([100, 250, 500, 1000, 2000, 5000])} />
+    <p>Tax is not taken out here. If JEPQ sits in a regular account and you pay 22% on it, $1,000 before tax leaves $780.</p>
+  </section>
+  <section>
+    <h2>Where the money comes from</h2>
+    <p>JEPQ owns a basket of Nasdaq stocks and sells call options linked to the Nasdaq-100. The option buyer pays JEPQ up front, and JEPQ hands most of that to you. In return the fund gives up part of any big rise.</p>
+    <p>So the payout is highest after a scare and lower in a calm market. In {formatDate(low.ex).replace(/ \d+,/, '')} it was {formatPayout(low.amount)}. By {formatDate(latest.ex).replace(/ \d+,/, '')} it was {formatPayout(latest.amount)}. Nothing was wrong in the low month. That is how the fund works.</p>
+  </section>
+  <section>
+    <h2>Will the share price hold?</h2>
+    <p>A share cost about $51 when JEPQ began trading in May 2022. On {page.priceDate} it cost {page.priceText}. The price has gone almost nowhere while the Nasdaq-100 rose a long way, and the payouts were the reason to own it.</p>
+    <p>The twelve months to December 11, 2026 were rougher. The price fell about 9%, and part of that came back in the two weeks after. That is why the calculator has a "Both drop 3% a year" button. If your plan breaks there, you are leaning on JEPQ too much. One more thing to try: set the years to 10 and compare "reinvest" with "take the cash". With a flat price, reinvesting is the only way your income grows.</p>
+  </section>
+  <section>
+    <h2>How JEPQ payouts are taxed</h2>
+    <p>Only a small part of JEPQ's 2025 payout, about 5%, counted as qualified dividends. The rest was ordinary income. Use your own federal and state rate in the tax box, or 0 if the shares are in an IRA. A payout with a December ex-date that lands in January still belongs to the earlier tax year.</p>
+  </section>
+  <Sources slot="sources" note={`Payouts and price were checked on ${formatDate(fund.checked)}.`} items={[
+    { href: fund.source, label: 'J.P. Morgan Asset Management: JEPQ payouts, price and fee' },
+    { href: 'https://dividend-wealth.com/nav-erosion/JEPQ', label: 'Dividend Wealth: JEPQ share price since launch' },
+    { href: 'https://www.irs.gov/forms-pubs/about-form-1099-div', label: 'IRS: Form 1099-DIV, where the tax split is reported' },
+  ]} />
+</CalculatorPage>

@@ -1,21 +1,17 @@
 ---
 import Icon from './Icon.astro';
-import { buildGrowthChartGeometry, type GrowthChartInput } from '../lib/chart';
+import { buildGrowthChartGeometry, pointLabel, type GrowthChartInput } from '../lib/chart';
 import { formatCurrency, formatNumber, formatPercent } from '../lib/format';
 
 interface Props {
   id: string;
   data: GrowthChartInput;
-  eyebrow?: string;
-  subtitle?: string;
   footnote?: string;
 }
 
 const {
   id,
   data,
-  eyebrow = 'Projection chart',
-  subtitle,
   footnote,
 } = Astro.props;
 const geometry = buildGrowthChartGeometry(data, 640, 280);
@@ -39,9 +35,7 @@ const serializedData = JSON.stringify(data).replace(/</g, '\\u003c');
 <section class="growth-chart" data-growth-chart aria-labelledby={`${id}-title`}>
   <div class="growth-chart__header">
     <div>
-      <p class="eyebrow">{eyebrow}</p>
       <h2 id={`${id}-title`} data-chart-heading>{data.title}</h2>
-      {subtitle && <p class="growth-chart__subtitle">{subtitle}</p>}
     </div>
     <ul class="growth-chart__legend" aria-label="Chart legend">
       {data.series.map((series) => (
@@ -139,14 +133,14 @@ const serializedData = JSON.stringify(data).replace(/</g, '\\u003c');
         <caption class="visually-hidden">{data.title}</caption>
         <thead>
           <tr>
-            <th scope="col">Year</th>
+            <th scope="col">{data.unit ?? 'Year'}</th>
             {data.series.map((series) => <th scope="col" data-chart-column={series.key}>{series.label}</th>)}
           </tr>
         </thead>
         <tbody data-chart-table-body>
           {data.years.map((year, rowIndex) => rowIndex >= tableStartIndex && (
             <tr>
-              <th scope="row">{year === 0 ? 'Now' : `Year ${year}`}</th>
+              <th scope="row">{pointLabel(year, data.unit)}</th>
               {data.series.map((series) => (
                 <td>{formatTableValue(series.values[rowIndex] ?? 0)}</td>
               ))}

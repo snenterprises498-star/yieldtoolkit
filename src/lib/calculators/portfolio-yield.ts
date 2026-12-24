@@ -1,170 +1,64 @@
 import { parseSafeNumber } from '../parse';
-import {
-  hasFieldErrors,
-  validateNumericValue,
-  type FieldErrors,
-  type NumberValidationRules,
-} from '../validation';
+import { formatCurrency, formatNumber, formatPercent } from '../format';
+import { hasFieldErrors, validateNumericValue, type FieldErrors } from '../validation';
+import { money, positive, type CalculatorDefinition } from './fields';
+import { copyLines } from './shared';
 
-/** Static illustration and educational 3–4% reference range. Last updated Dec 2026; no market feed. */
-export const PORTFOLIO_YIELD_DATA_LAST_UPDATED = 'Dec 2026';
-export const COMMON_YIELD_BENCHMARK = { min: 3, max: 4 } as const;
+interface Holding { value: number; dividends: number; cost: number | null }
+interface Result { value: number; dividends: number; cost: number | null; top: Holding & { position: number } }
 
-export type PortfolioYieldField = 'annualDividends' | 'portfolioValue' | 'costBasis' | 'monthsHeld';
-export type PortfolioYieldFormState = Record<PortfolioYieldField, string>;
-export type PortfolioYieldFieldErrors = FieldErrors<PortfolioYieldField>;
-export type YieldBenchmarkPosition = 'below' | 'within' | 'above';
+const VALUE = positive('what this holding is worth today');
+const DIVIDENDS = money('its yearly dividends');
+const COST = { ...positive('what you paid'), emptyMessage: 'Enter what you paid, or leave it empty.' };
 
-export interface PortfolioYieldInputs {
-  annualDividends: number;
-  portfolioValue: number;
-  costBasis: number | null;
-  monthsHeld: number | null;
-}
+/** Row numbers used by fields such as value0, value1… */
+export const rowNumbers = (state: Record<string, unknown>, field: string): number[] =>
+  Object.keys(state).filter((key) => key.startsWith(field) && /^\d+$/.test(key.slice(field.length))).map((key) => Number(key.slice(field.length))).sort((a, b) => a - b);
 
-export interface PortfolioYieldResult {
-  annualIncome: number;
-  monthlyIncome: number;
-  quarterlyIncome: number;
-  currentYieldPercent: number;
-  yieldOnCostPercent: number | null;
-  benchmarkPosition: YieldBenchmarkPosition;
-  /** Optional context when the entered dividends represent a specific holding period. */
-  holdingPeriod: {
-    months: number;
-    monthlyAverage: number;
-    annualizedYieldPercent: number;
-  } | null;
-}
-
-export interface PortfolioYieldParseResult {
-  isValid: boolean;
-  errors: PortfolioYieldFieldErrors;
-  inputs: PortfolioYieldInputs | null;
-}
-
-export const PORTFOLIO_YIELD_DEFAULT_INPUTS: Readonly<PortfolioYieldInputs> = {
-  annualDividends: 1200,
-  portfolioValue: 30000,
-  costBasis: 35000,
-  monthsHeld: null,
-};
-
-export const PORTFOLIO_YIELD_DEFAULT_FORM_STATE: Readonly<PortfolioYieldFormState> = {
-  annualDividends: '1200',
-  portfolioValue: '30000',
-  costBasis: '35000',
-  monthsHeld: '',
-};
-
-const RULES: Record<PortfolioYieldField, NumberValidationRules> = {
-  annualDividends: {
-    label: 'your annual dividends',
-    min: 0,
-    max: 1e12,
-    emptyMessage: 'Enter total annual dividends (use 0 for none).',
-    minMessage: 'Annual dividends cannot be negative.',
-    maxMessage: 'Enter annual dividends of $1 trillion or less.',
+export const calculator: CalculatorDefinition<Holding[], Result> = {
+  toolId: 'portfolio-yield',
+  defaults: { value0: '12000', dividends0: '420', cost0: '11000', value1: '10000', dividends1: '480', cost1: '14000', value2: '8000', dividends2: '300', cost2: '10000' },
+  parse(state) {
+    const errors: FieldErrors<string> = {};
+    const holdings = rowNumbers(state, 'value').map((row): Holding => {
+      const read = (field: string, rules: typeof VALUE, optional = false) => {
+        const raw = String(state[`${field}${row}`] ?? '');
+        if (optional && !raw.trim()) return null;
+        const value = parseSafeNumber(raw);
+        const message = validateNumericValue(value, rules);
+        if (message) errors[`${field}${row}`] = message;
+        return value;
+      };
+      return { value: read('value', VALUE) ?? 0, dividends: read('dividends', DIVIDENDS) ?? 0, cost: read('cost', COST, true) };
+    });
+    const isValid = holdings.length > 0 && !hasFieldErrors(errors);
+    return { isValid, errors, inputs: isValid ? holdings : null };
   },
-  portfolioValue: {
-    label: 'your current portfolio value',
-    exclusiveMin: 0,
-    max: 1e15,
-    emptyMessage: 'Enter the current portfolio value.',
-    minMessage: 'Portfolio value must be greater than 0.',
-    maxMessage: 'Enter a portfolio value of $1 quadrillion or less.',
+  calculate(holdings) {
+    const add = (pick: (holding: Holding) => number) => holdings.reduce((total, holding) => total + pick(holding), 0);
+    const position = holdings.reduce((best, holding, index) => (holding.dividends > holdings[best]!.dividends ? index : best), 0);
+    return { value: add((h) => h.value), dividends: add((h) => h.dividends), cost: holdings.every((h) => h.cost !== null) ? add((h) => h.cost!) : null, top: { ...holdings[position]!, position: position + 1 } };
   },
-  costBasis: {
-    label: 'your portfolio cost basis',
-    exclusiveMin: 0,
-    max: 1e15,
-    emptyMessage: 'Enter a cost basis, or leave the field blank.',
-    minMessage: 'Cost basis must be greater than 0.',
-    maxMessage: 'Enter a cost basis of $1 quadrillion or less.',
-  },
-  monthsHeld: {
-    label: 'the months held',
-    min: 1,
-    max: 600,
-    integer: true,
-    emptyMessage: 'Enter months held, or leave the field blank.',
-    minMessage: 'Enter whole months from 1 to 600, or leave it blank.',
-    maxMessage: 'Enter whole months from 1 to 600, or leave it blank.',
-    integerMessage: 'Enter whole months from 1 to 600, or leave it blank.',
+  createView(holdings, result) {
+    const share = result.dividends > 0 ? result.top.dividends / result.dividends : 0;
+    return {
+      values: {
+        'primary-label': 'Portfolio dividend yield',
+        'primary-value': formatPercent(result.dividends / result.value),
+        'primary-note': `${formatCurrency(result.dividends)} a year from ${formatCurrency(result.value)} in ${holdings.length} ${holdings.length === 1 ? 'holding' : 'holdings'}`,
+        monthly: formatCurrency(result.dividends / 12), quarterly: formatCurrency(result.dividends / 4), yearly: formatCurrency(result.dividends), value: formatCurrency(result.value),
+        cost: result.cost === null ? '' : formatCurrency(result.cost),
+        'yield-on-cost': result.cost === null ? 'Add every cost' : formatPercent(result.dividends / result.cost),
+        gain: result.cost === null ? '' : formatCurrency(result.value - result.cost),
+        top: `Holding ${result.top.position}, ${formatNumber(share * 100, 1)}%`,
+        message: holdings.length > 2 && share > 0.5 ? `Holding ${result.top.position} pays more than half of your dividends. A cut there would hurt more than a cut anywhere else.` : '',
+      },
+      labels: { gain: result.cost !== null && result.value < result.cost ? 'Loss on price so far' : 'Gain on price so far' },
+      states: { message: 'warning' },
+      rowVisibility: { cost: result.cost !== null, gain: result.cost !== null },
+      copyText: copyLines('Portfolio Dividend Calculator', '/portfolio-dividend-yield-calculator/', [
+        `${holdings.length} holdings worth ${formatCurrency(result.value)}`, `Dividends: ${formatCurrency(result.dividends)} a year, ${formatCurrency(result.dividends / 12)} a month on average`, `Yield: ${formatPercent(result.dividends / result.value)}`,
+      ]),
+    };
   },
 };
-
-function optionalNumber(raw: string, rules: NumberValidationRules, errors: PortfolioYieldFieldErrors, field: PortfolioYieldField): number | null {
-  if (!raw.trim()) return null;
-  const value = parseSafeNumber(raw);
-  const message = validateNumericValue(value, rules);
-  if (message) errors[field] = message;
-  return value;
-}
-
-export function parsePortfolioYieldForm(state: PortfolioYieldFormState): PortfolioYieldParseResult {
-  const errors: PortfolioYieldFieldErrors = {};
-  const annualDividends = parseSafeNumber(state.annualDividends);
-  const portfolioValue = parseSafeNumber(state.portfolioValue);
-  const dividendError = validateNumericValue(annualDividends, RULES.annualDividends);
-  const valueError = validateNumericValue(portfolioValue, RULES.portfolioValue);
-  if (dividendError) errors.annualDividends = dividendError;
-  if (valueError) errors.portfolioValue = valueError;
-  const costBasis = optionalNumber(state.costBasis, RULES.costBasis, errors, 'costBasis');
-  const monthsHeld = optionalNumber(state.monthsHeld, RULES.monthsHeld, errors, 'monthsHeld');
-
-  if (hasFieldErrors(errors)) return { isValid: false, errors, inputs: null };
-  return {
-    isValid: true,
-    errors,
-    inputs: {
-      annualDividends: annualDividends!,
-      portfolioValue: portfolioValue!,
-      costBasis,
-      monthsHeld,
-    },
-  };
-}
-
-export function getYieldBenchmarkPosition(yieldPercent: number): YieldBenchmarkPosition {
-  if (!Number.isFinite(yieldPercent) || yieldPercent < COMMON_YIELD_BENCHMARK.min) return 'below';
-  if (yieldPercent > COMMON_YIELD_BENCHMARK.max) return 'above';
-  return 'within';
-}
-
-/**
- * Formula: current yield % = annual dividends ÷ current value × 100; yield on cost substitutes
- * cost basis for current value. Optional months held annualizes a shorter payout period separately
- * without changing the primary trailing-annual yield calculation.
- */
-export function calculatePortfolioYield(inputs: PortfolioYieldInputs): PortfolioYieldResult {
-  const annualIncome = Number.isFinite(inputs.annualDividends)
-    ? Math.min(1e12, Math.max(0, inputs.annualDividends))
-    : 0;
-  const value = Number.isFinite(inputs.portfolioValue) && inputs.portfolioValue > 0
-    ? Math.min(1e15, inputs.portfolioValue)
-    : 0;
-  const cost = inputs.costBasis !== null && Number.isFinite(inputs.costBasis) && inputs.costBasis > 0
-    ? Math.min(1e15, inputs.costBasis)
-    : 0;
-  const currentYieldPercent = value > 0 ? (annualIncome / value) * 100 : 0;
-  const months = inputs.monthsHeld !== null && Number.isFinite(inputs.monthsHeld)
-    ? Math.floor(inputs.monthsHeld)
-    : 0;
-
-  return {
-    annualIncome,
-    monthlyIncome: annualIncome / 12,
-    quarterlyIncome: annualIncome / 4,
-    currentYieldPercent,
-    yieldOnCostPercent: cost > 0 ? (annualIncome / cost) * 100 : null,
-    benchmarkPosition: getYieldBenchmarkPosition(currentYieldPercent),
-    holdingPeriod: months >= 1 && months <= 600 && value > 0
-      ? {
-          months,
-          monthlyAverage: annualIncome / months,
-          annualizedYieldPercent: ((annualIncome / months) * 12 / value) * 100,
-        }
-      : null,
-  };
-}

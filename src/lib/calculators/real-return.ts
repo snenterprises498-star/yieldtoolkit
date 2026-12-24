@@ -1,13 +1,39 @@
-import {parseSafeNumber} from '../parse';
-import {hasFieldErrors,validateNumericValue,type FieldErrors,type NumberValidationRules} from '../validation';
-export const REAL_RETURN_DATA_LAST_UPDATED='Dec 2026';
-export type RealReturnField='nominalPercent'|'inflationPercent'|'amount'|'years';
-export type RealReturnFormState=Record<RealReturnField,string>;
-export interface RealReturnInputs {nominalPercent:number;inflationPercent:number;amount:number;years:number}
-export interface RealReturnResult {realPercent:number;realValue:number;nominalValue:number;powerChangePercent:number;years:number}
-export const REAL_RETURN_DEFAULT_INPUTS:Readonly<RealReturnInputs>={nominalPercent:8,inflationPercent:3,amount:100000,years:10};
-export const REAL_RETURN_DEFAULT_FORM_STATE:Readonly<RealReturnFormState>={nominalPercent:'8',inflationPercent:'3',amount:'100000',years:'10'};
-const rules:Record<RealReturnField,NumberValidationRules>={nominalPercent:{label:'nominal annual return',min:-100,max:1000,emptyMessage:'Enter a nominal return.',minMessage:'Nominal return cannot be below -100%.'},inflationPercent:{label:'annual inflation',min:-99.99,max:1000,emptyMessage:'Enter inflation.',minMessage:'Inflation must be greater than -100%.'},amount:{label:'starting amount',min:0,max:1e12,emptyMessage:'Enter an amount.',minMessage:'Amount cannot be negative.'},years:{label:'years',min:0,max:100,integer:true,emptyMessage:'Enter a number of years.',minMessage:'Years cannot be negative.'}};
-export function parseRealReturnForm(state:RealReturnFormState){const values=Object.fromEntries(Object.entries(state).map(([k,v])=>[k,parseSafeNumber(v)])) as Record<RealReturnField,number|null>;const errors:FieldErrors<RealReturnField>={};for(const field of Object.keys(rules) as RealReturnField[]){const msg=validateNumericValue(values[field],rules[field]);if(msg)errors[field]=msg;}if(hasFieldErrors(errors))return{isValid:false,errors,inputs:null};return{isValid:true,errors,inputs:values as RealReturnInputs};}
-/** Fisher equation: real = ((1 + nominal) / (1 + inflation)) − 1. */
-export function calculateRealReturn(input:RealReturnInputs):RealReturnResult {const n=input.nominalPercent/100,i=input.inflationPercent/100;const real=(1+n)/(1+i)-1;const realValue=input.amount*(1+real)**input.years;const nominalValue=input.amount*(1+n)**input.years;return{realPercent:real*100,realValue,nominalValue,powerChangePercent:input.amount===0?0:(realValue/input.amount-1)*100,years:input.years};}
+import { formatNumber, formatPercent } from '../format';
+import { change, money, parseNumbers, percent, wholeYears, type CalculatorDefinition } from './fields';
+import { copyLines, dollars, realReturn, yearsText } from './shared';
+
+interface Inputs { nominal: number; inflation: number; amount: number; years: number }
+interface Result { real: number; nominalValue: number; realValue: number }
+
+const RULES = { nominal: change('your yearly return'), inflation: percent('inflation', -10, 50), amount: money('an amount'), years: wholeYears('the number of years', 1, 60) };
+
+export const calculator: CalculatorDefinition<Inputs, Result> = {
+  toolId: 'real-return',
+  defaults: { nominal: '8', inflation: '3', amount: '100000', years: '10' },
+  parse(state) {
+    const { errors, values, isValid } = parseNumbers(state, RULES);
+    return { isValid, errors, inputs: isValid ? values : null };
+  },
+  calculate({ nominal, inflation, amount, years }) {
+    const real = realReturn(nominal, inflation);
+    return { real, nominalValue: amount * (1 + nominal / 100) ** years, realValue: amount * (1 + real / 100) ** years };
+  },
+  createView(inputs, { real, nominalValue, realValue }) {
+    const years = Array.from({ length: inputs.years + 1 }, (_, year) => year);
+    const span = yearsText(inputs.years);
+    return {
+      values: {
+        'primary-label': 'Return after inflation', 'primary-value': formatPercent(real / 100), 'primary-note': `a year, from ${formatNumber(inputs.nominal)}% before ${formatNumber(inputs.inflation)}% inflation`,
+        'real-value': dollars(realValue), 'nominal-value': dollars(nominalValue), 'lost': dollars(nominalValue - realValue), rough: `${formatNumber(inputs.nominal - inputs.inflation)}%`, 'break-even': `${formatNumber(inputs.inflation)}%`,
+        message: real < 0 ? 'Your money grows more slowly than prices do, so it buys less each year.' : '',
+      },
+      labels: { 'real-value': `Worth in ${span}, today's dollars`, 'nominal-value': `Account balance in ${span}` },
+      states: { message: 'warning' },
+      chart: {
+        title: 'Account balance and what it can buy', description: `After ${span} the balance reads ${dollars(nominalValue)} and buys what ${dollars(realValue)} buys today.`, years,
+        series: [{ key: 'real', label: "In today's dollars", values: years.map((year) => inputs.amount * (1 + real / 100) ** year), lineStyle: 'solid', color: 'primary' }, { key: 'nominal', label: 'Account balance', values: years.map((year) => inputs.amount * (1 + inputs.nominal / 100) ** year), lineStyle: 'dashed', color: 'secondary' }],
+      },
+      copyText: copyLines('Inflation-Adjusted Return Calculator', '/real-return-calculator/', [`${formatNumber(inputs.nominal)}% return, ${formatNumber(inputs.inflation)}% inflation`, `Return after inflation: ${formatPercent(real / 100)} a year`, `${dollars(inputs.amount)} after ${span}: ${dollars(nominalValue)} on paper, ${dollars(realValue)} in today's dollars`]),
+    };
+  },
+};

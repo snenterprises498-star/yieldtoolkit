@@ -1,170 +1,68 @@
 ---
-import ToolLayout from '../../layouts/ToolLayout.astro';
-import ToolForm from '../../components/ToolForm.astro';
-import NumberField from '../../components/NumberField.astro';
-import ResultCard from '../../components/ResultCard.astro';
-import MetricSection from '../../components/MetricSection.astro';
-import ResultBreakdown from '../../components/ResultBreakdown.astro';
-import ToolArticle from '../../components/ToolArticle.astro';
-import {
-  SINGLE_STOCK_DATA_LAST_UPDATED,
-  SINGLE_STOCK_DEFAULT_FORM_STATE,
-  SINGLE_STOCK_DEFAULT_INPUTS,
-  calculateSingleStockDividend,
-} from '../../lib/calculators/single-stock';
-import { createSingleStockViewModel } from '../../lib/calculators/single-stock-view';
-
-const view = createSingleStockViewModel(
-  SINGLE_STOCK_DEFAULT_INPUTS,
-  calculateSingleStockDividend(SINGLE_STOCK_DEFAULT_INPUTS),
-);
-const v = (key: string) => view.values[key] ?? '';
+import CalculatorPage from '../../layouts/CalculatorPage.astro';
+import Sources from '../../components/Sources.astro';
+import Table from '../../components/Table.astro';
+import { related } from '../../data/site';
+import { calculator } from '../../lib/calculators/stock-dividend';
 
 const faqs = [
-  {
-    question: 'How is quarterly DPS calculated?',
-    answer: 'The read-only quarterly field divides annual DPS by four. It is a modeling average; companies can change quarterly payments, pay special dividends, or use a different schedule.',
-  },
-  {
-    question: 'What if my broker does not offer fractional shares?',
-    answer: 'Round the calculated shares down to a whole number and leave the unused cash aside. At the defaults $10,000 divides evenly into 200 shares, but a different price or investment may not.',
-  },
-  {
-    question: 'Why does a 4% yield mean $40 per $1,000?',
-    answer: 'At $50 per share, $1,000 buys 20 shares. Twenty shares × $2 annual DPS = $40 per year, which is 4% of $1,000. The full $10,000 buys 200 shares and earns $400.',
-  },
-  {
-    question: 'Is dividend yield the same as yield on cost?',
-    answer: 'This tool calculates yield at the entered purchase price: annual DPS ÷ price. If you already own the stock, that entered price can be your cost basis; using today’s market price instead gives current yield.',
-  },
-  {
-    question: 'Does the calculator include reinvested dividends?',
-    answer: 'No. It shows cash income from the initial purchase only, with no DRIP, dividend growth, taxes, or later contributions. Use the DRIP or SCHD calculator to model reinvestment over time.',
-  },
+  { question: 'How do I calculate dividend yield?', answer: 'Divide the yearly dividend per share by the share price. $2.00 a year on a $50 stock is 4%.' },
+  { question: 'My stock pays every quarter. What do I enter?', answer: 'Enter one quarterly payment and choose "Quarterly". The calculator multiplies it by four.' },
+  { question: 'How many shares do I need for $100 a month?', answer: 'Divide $1,200 by the yearly dividend per share. For a stock that pays $2.00 a year it is 600 shares. The result box shows this for your stock.' },
+  { question: 'Why did the yield go up when nothing changed?', answer: 'The share price fell. Yield moves the opposite way to price, so a yield that jumps is a reason to read the news about the company, not a bargain by itself.' },
+  { question: 'Can I look up a stock by its ticker?', answer: 'No. This page does not pull live prices. Type the price and dividend from your broker. That way you also know how fresh the numbers are.' },
 ];
 ---
 
-<ToolLayout
-  schemaFaqs={faqs}
-  toolId="single-stock"
-  seoTitle="Single-Stock Dividend Calculator | YieldToolkit"
-  h1="Single Stock Dividend Calculator"
-  description="See how many fractional shares an investment buys, then calculate dividend yield and annual, quarterly, and monthly income from one stock’s payout."
-  metaDescription="Estimate dividend yield and annual, quarterly, or monthly income from one stock position using editable assumptions."
-  eyebrow="Dividend income · Calculator 05"
-  toolNumber="05"
-  lastUpdated={SINGLE_STOCK_DATA_LAST_UPDATED}
+<CalculatorPage
+  calculator={calculator}
   pathname="/single-stock-dividend-calculator/"
+  seoTitle="Stock Dividend Calculator: Yield, Shares & Income"
+  h1="Stock Dividend Calculator"
+  description="Type a share price and one dividend payment to get the yield and what your shares pay."
+  metaDescription="Enter a stock price, dividend per share and investment amount to see dividend yield and annual, quarterly and monthly income."
+  formTitle="The stock"
+  formNote="Use the regular dividend only. Leave out one-time special dividends."
+  groups={[
+    { legend: 'Price and dividend', fields: [
+      { name: 'price', label: 'Share price', prefix: '$' },
+      { name: 'payout', label: 'One dividend payment per share', prefix: '$' },
+      { name: 'perYear', label: 'Paid', type: 'select', options: [{ value: '12', label: 'Monthly' }, { value: '4', label: 'Quarterly' }, { value: '2', label: 'Twice a year' }, { value: '1', label: 'Once a year' }] },
+    ] },
+    { legend: 'Your side', fields: [
+      { name: 'startWith', label: 'Start with', type: 'select', options: [{ value: 'amount', label: 'Dollars to invest' }, { value: 'shares', label: 'Shares you own' }] },
+      { name: 'amount', label: 'Amount to invest', prefix: '$' },
+      { name: 'shares', label: 'Shares you own', suffix: 'shares' },
+    ] },
+  ]}
+  results={[
+    { title: 'Yield and payments', items: [{ key: 'yield', label: 'Dividend yield' }, { key: 'payment' }, { key: 'monthly', label: 'Per month, average' }] },
+    { title: 'Behind it', layout: 'rows', items: [{ key: 'annual-dps', label: 'Dividend per share, one year' }, { key: 'shares', label: 'Shares' }, { key: 'value', label: 'Worth' }, { key: 'for-hundred', label: 'For $100 a month you need', strong: true }] },
+  ]}
+  faqTitle="Stock dividend questions"
+  faqs={faqs}
+  related={related('/portfolio-dividend-yield-calculator/', '/dividend-growth-calculator/', '/yield-on-cost-calculator/', '/drip-calculator/')}
 >
-  <ToolForm
-    slot="form"
-    title="Size a single-stock income position"
-    lastUpdated={SINGLE_STOCK_DATA_LAST_UPDATED}
-    note="Replace the round-number example with a current price and annual DPS. No ticker quote or payout feed is connected."
-  >
-    <fieldset class="form-section">
-      <legend><span>01</span> Price & payout</legend>
-      <div class="form-grid">
-        <NumberField id="stock-price" name="pricePerShare" label="Share price" value={SINGLE_STOCK_DEFAULT_FORM_STATE.pricePerShare} prefix="$" suffix="/ share" unitLabel="USD per share" helper="Your assumed purchase price per share." />
-        <NumberField id="stock-dps" name="annualDps" label="Annual dividend per share" value={SINGLE_STOCK_DEFAULT_FORM_STATE.annualDps} prefix="$" suffix="/ share / yr" unitLabel="USD per share per year" helper="Sum of the latest four regular payouts." />
-        <NumberField id="stock-quarterly-dps" name="quarterlyDps" label="Quarterly DPS (auto)" value="0.50" prefix="$" suffix="/ share / qtr" unitLabel="USD per share per quarter" helper="Calculated automatically as annual DPS ÷ 4." readOnly derivedKey="quarterly-dps-input" required={false} />
-      </div>
-    </fieldset>
-
-    <fieldset class="form-section">
-      <legend><span>02</span> Investment</legend>
-      <div class="form-grid">
-        <NumberField id="stock-investment" name="investment" label="Investment amount" value={SINGLE_STOCK_DEFAULT_FORM_STATE.investment} prefix="$" suffix="USD" unitLabel="US dollars" helper="Fractional shares are allowed to four decimals." />
-      </div>
-    </fieldset>
-  </ToolForm>
-
-  <ResultCard
-    slot="results"
-    title="Stock income results"
-    primaryLabel={v('primary-label')}
-    primaryValue={v('primary-value')}
-    primaryNote={v('primary-note')}
-    footerNote="Cash-income estimate · USD · Before taxes"
-  >
-    <MetricSection
-      id="stock-income-title"
-      title="Expected cash income"
-      badge={v('yield-badge')}
-      badgeKey="yield-badge"
-      note="Initial shares only · monthly is annual income ÷ 12"
-      items={[
-        { key: 'annual-income', label: 'Annual', value: v('annual-income') },
-        { key: 'quarterly-income', label: 'Quarterly', value: v('quarterly-income') },
-        { key: 'monthly-income', label: 'Monthly avg.', value: v('monthly-income') },
-      ]}
-    />
-    <ResultBreakdown
-      id="stock-detail-title"
-      title="Position breakdown"
-      rows={[
-        { key: 'dividend-yield', label: 'Dividend yield at entry', value: v('dividend-yield'), emphasis: true },
-        { key: 'shares-bought', label: 'Shares bought', value: v('shares-bought') },
-        { key: 'income-per-1000', label: 'Income per $1,000 invested', value: v('income-per-1000'), emphasis: true },
-        { key: 'quarterly-dps', label: 'Quarterly DPS average', value: v('quarterly-dps') },
-        { key: 'investment', label: 'Investment amount', value: v('investment') },
-      ]}
-    >
-      <p class="result-verdict" data-result-value="verdict">{v('verdict')}</p>
-    </ResultBreakdown>
-  </ResultCard>
-
-  <ToolArticle
-    lead="Before buying a dividend stock, translate its per-share payout into income on the dollars you actually plan to invest. Price, share count, and yield are three views of the same arithmetic."
-    faqTitle="Single stock dividend FAQ"
-    faqId="single-stock-faq-title"
-    faqs={faqs}
-    relatedTools={[
-      { href: '/monthly-dividend-income-calculator/', title: 'Monthly Dividend Income Calculator', description: 'Work out the total portfolio needed for a monthly goal.' },
-      { href: '/portfolio-dividend-yield-calculator/', title: 'Portfolio Dividend Yield Calculator', description: 'Combine holdings into current yield and yield on cost.' },
-      { href: '/average-cost-calculator/', title: 'Average Cost Calculator', description: 'Combine purchase lots into weighted cost basis per share.' },
-      { href: '/capital-gains-calculator/', title: 'Capital Gains Calculator', description: 'Estimate price-based gains, losses, and annualized returns.' },
-      { href: '/dividend-calculator/', title: 'Dividend Calculator', description: 'Project annual income and reinvestment from a yield assumption.' },
-    ]}
-  >
-    <section>
-      <h2>How to use the single-stock calculator</h2>
-      <ol class="article-steps">
-        <li><strong>Enter an entry price.</strong> Use the price at which you expect to buy, or your actual cost for an existing position. A different price changes both share count and yield.</li>
-        <li><strong>Add annual DPS.</strong> Sum the four latest regular dividends per share. Quarterly DPS updates automatically as annual ÷ 4; adjust for a declared increase or cut rather than assuming the old rate continues.</li>
-        <li><strong>Enter your investment.</strong> The tool allows fractional shares to four decimals. If your broker requires whole shares, round down and account for leftover cash.</li>
-        <li><strong>Compare income per $1,000.</strong> This normalizes positions of different sizes at their own entry prices. It remains a pre-tax cash-yield measure, not a forecast of total return.</li>
-      </ol>
-    </section>
-
-    <section>
-      <h2>The formulas with real math</h2>
-      <div class="formula-block" aria-label="Single stock formulas using default inputs">
-        <p><code>Shares = $10,000 ÷ $50.00 = 200.0000</code></p>
-        <p><code>Yield = $2.00 ÷ $50.00 × 100 = 4.00%</code></p>
-        <p><code>Annual income = 200 × $2.00 = $400.00</code></p>
-        <p><code>Quarterly = $400 ÷ 4 = $100; monthly avg. = $33.33</code></p>
-        <p><code>Per $1,000 = ($1,000 ÷ $50) × $2.00 = $40.00</code></p>
-      </div>
-      <p>The $1,000 check follows directly from the 4.00% yield: <code>$1,000 × 0.04 = $40</code>. Equivalently, $1,000 buys 20 shares at $50, and each of those shares pays $2 annually.</p>
-      <p>Quarterly DPS is <code>$2.00 ÷ 4 = $0.50</code> per share, so 200 shares receive <code>200 × $0.50 = $100</code> in an average quarter. Monthly income is a budgeting average even though the modeled company pays quarterly.</p>
-    </section>
-
-    <section>
-      <h2>Worked example and price sensitivity</h2>
-      <dl class="example-ledger">
-        <div><dt>Investment at $50 per share</dt><dd>200.0000 shares</dd></div>
-        <div><dt>Entry dividend yield</dt><dd>4.00%</dd></div>
-        <div><dt>Annual / quarterly income</dt><dd>$400 / $100</dd></div>
-        <div><dt>Income per $1,000</dt><dd>$40.00 / yr</dd></div>
-      </dl>
-      <p>Holding annual DPS at $2 illustrates why entry price matters. At a $40 price, $10,000 buys 250 shares, yield is 5.00%, and annual income is $500. At a $60 price, it buys 166.6667 shares, yield is 3.33%, and annual income is $333.33.</p>
-      <p>That inverse price–yield relationship does not mean a falling price is good news by itself. A lower quote can reflect weaker business expectations or an anticipated dividend reduction.</p>
-    </section>
-
-    <section>
-      <h2>What the estimate leaves out</h2>
-      <p>The result assumes the entered DPS continues, fractional shares are available, and no dividends are reinvested. It excludes taxes, commissions, foreign withholding, special payouts, dividend growth, and price changes after purchase. Single-stock income can be concentrated, so consider how one position fits your wider portfolio.</p>
-    </section>
-  </ToolArticle>
-</ToolLayout>
+  <section>
+    <h2>From one payment to a yearly income</h2>
+    <p>A company announces "a quarterly dividend of $0.50 per share". Four of those make $2.00 a year. At a $50 share price the yield is 4%. Put in $10,000 and you own 200 shares, which pay $400 a year in four payments of $100.</p>
+    <p>The figure on finance sites can differ from yours. Some use the last year's payments and some use the newest payment times four. After a raise or a cut those two are not the same.</p>
+  </section>
+  <section>
+    <h2>Working out dividend per share yourself</h2>
+    <p>If a report only gives the total, divide the dividends paid to common shareholders by the number of shares. A company that paid $300 million on 150 million shares paid $2.00 a share. If the share count moved a lot during the year, use the average count.</p>
+  </section>
+  <section>
+    <h2>How safe is the dividend?</h2>
+    <p>Compare the dividend with earnings per share. This is the payout ratio.</p>
+    <Table caption="Payout ratio at three earnings levels" head={['Earnings per share', 'Dividend', 'Payout ratio']} rows={[['$5.00', '$2.00', '40%'], ['$2.50', '$2.00', '80%'], ['$1.60', '$2.00', '125%']]} />
+    <p>At 40% the company has room for a bad year. At 125% it is paying out more than it earns, and that cannot go on. Property trusts and pipeline companies are an exception. They are normally judged on cash flow, not earnings.</p>
+  </section>
+  <section>
+    <h2>Ex-dividend date</h2>
+    <p>To receive a payment you must own the shares before the ex-dividend date. Buy on that day or later and the seller keeps the dividend. The share price usually opens lower by about the same amount, so buying the day before just to catch it gains you nothing, and you may owe tax on it.</p>
+  </section>
+  <Sources slot="sources" items={[
+    { href: 'https://www.irs.gov/taxtopics/tc404', label: 'IRS Topic 404: dividends and how they are taxed' },
+  ]} />
+</CalculatorPage>

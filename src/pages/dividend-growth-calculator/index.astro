@@ -1,15 +1,69 @@
 ---
-import ToolLayout from '../../layouts/ToolLayout.astro';import ToolForm from '../../components/ToolForm.astro';import NumberField from '../../components/NumberField.astro';import ResultCard from '../../components/ResultCard.astro';import MetricSection from '../../components/MetricSection.astro';import ResultBreakdown from '../../components/ResultBreakdown.astro';import ToolArticle from '../../components/ToolArticle.astro';import GrowthChart from '../../components/GrowthChart.astro';import {DIVIDEND_GROWTH_DATA_LAST_UPDATED as UPDATED,DIVIDEND_GROWTH_DEFAULT_FORM_STATE as FORM,DIVIDEND_GROWTH_DEFAULT_INPUTS as DEFAULT,calculateDividendGrowth} from '../../lib/calculators/dividend-growth';import {createDividendGrowthViewModel} from '../../lib/calculators/dividend-growth-view';
-const view=createDividendGrowthViewModel(DEFAULT,calculateDividendGrowth(DEFAULT));const v=(k:string)=>view.values[k]??'';const l=(k:string)=>view.labels?.[k]??'';
-const faqs=[{question:'Does the yearly dividend formula assume reinvestment?',answer:'No. It models the stated per-share dividend growing at a constant rate and multiplies by a fixed share count. The cumulative total assumes cash distributions are received and not reinvested.'},{question:'Why does future DPS use the growth rate for N years?',answer:'The current DPS is the starting point at Year 0. The Year 1 payment is current DPS times one growth factor; the dividend after ten full years applies ten factors.'},{question:'Can I model a dividend cut?',answer:'Yes. Negative annual growth rates are allowed down to, but not including, −100%. A negative rate reduces the illustrated per-share payout over time; it does not represent a prediction.'},{question:'What does total dividends received include?',answer:'It sums the annual payouts for Years 1 through N using each year’s beginning-of-year DPS and the entered fixed share count. It does not include an assumed dividend on additional shares from reinvestment.'},{question:'Are future distributions guaranteed?',answer:'No. Companies and funds can increase, reduce, suspend, or discontinue distributions. Constant growth is a simple scenario assumption and does not assess financial sustainability.'}];
+import CalculatorPage from '../../layouts/CalculatorPage.astro';
+import Sources from '../../components/Sources.astro';
+import Table from '../../components/Table.astro';
+import { formatPayout, funds, trailingPayout } from '../../data/funds';
+import { related } from '../../data/site';
+import { calculator } from '../../lib/calculators/dividend-growth';
+import { formatCurrency, formatNumber, formatPercent } from '../../lib/format';
+
+const schd = funds.SCHD.yearTotals;
+const now = trailingPayout(funds.SCHD);
+const cagr = (from: number, to: number, years: number) => formatPercent((to / from) ** (1 / years) - 1, 1);
+const spans = [['2016 to 2026', schd['2016']!, 10], ['2021 to 2026', schd['2021']!, 5], ['2024 to 2026', schd['2024']!, 2]] as const;
+const rates = [3, 5, 7, 10].map((rate) => [`${rate}%`, ...[5, 10, 20].map((years) => formatCurrency(1000 * (1 + rate / 100) ** (years - 1), 0)), `${formatNumber(Math.log(2) / Math.log(1 + rate / 100), 1)} years`]);
+const faqs = [
+  { question: 'How do I calculate dividend growth rate?', answer: 'Divide the newer yearly dividend by the older one, take the root for the number of years between them, and subtract 1. Choose "The growth rate from two dividends" and the calculator does it.' },
+  { question: 'What is a realistic growth rate?', answer: 'Many large US companies have raised dividends by 5% to 8% a year. Few keep 10% going for 20 years. Use a lower rate for longer periods.' },
+  { question: 'Does the result include reinvesting?', answer: 'No. The share count stays the same here, so you see what raises alone do. The DRIP calculator adds reinvested dividends.' },
+  { question: 'What does "income in year 10" mean?', answer: 'The dividends paid during the tenth year. Year 1 is paid at today’s rate, so by year 10 there have been nine raises.' },
+  { question: 'Is this the dividend growth model for stock prices?', answer: 'No. That model, also called the Gordon model, estimates what a stock should be worth. This page projects income.' },
+];
 ---
-<ToolLayout schemaFaqs={faqs} toolId="dividend-growth" seoTitle="Dividend Growth Calculator | YieldToolkit" h1="Dividend Growth Calculator" description="Illustrate future per-share dividends, annual income, and cumulative payouts under a constant dividend-growth assumption." metaDescription="Illustrate future dividend per share, income, and cumulative payouts under a constant growth assumption." eyebrow="Dividend income · Calculator 14" toolNumber="14" lastUpdated={UPDATED} pathname="/dividend-growth-calculator/">
-<ToolForm slot="form" title="Project a growing dividend" lastUpdated={UPDATED} note="Growth is a scenario assumption only. Payouts can change or be discontinued."><fieldset class="form-section"><legend><span>01</span> Dividend assumptions</legend><div class="form-grid"><NumberField id="dg-dps" name="annualDps" label="Current annual dividend per share" value={FORM.annualDps} prefix="$" suffix="per share" unitLabel="US dollars per share per year" helper="Annualized current payout for one share."/><NumberField id="dg-growth" name="growthPercent" label="Annual dividend growth rate" value={FORM.growthPercent} suffix="%" unitLabel="percent per year" helper="Use a negative rate for a dividend-cut scenario."/><NumberField id="dg-years" name="years" label="Years to project" value={FORM.years} suffix="years" unitLabel="whole years"/><NumberField id="dg-shares" name="shares" label="Shares owned" value={FORM.shares} suffix="shares" unitLabel="number of shares" helper="Share count is held constant; reinvestment is not modeled."/></div></fieldset></ToolForm>
-<ResultCard slot="results" title="Dividend growth illustration" primaryLabel={v('primary-label')} primaryValue={v('primary-value')} primaryNote={v('primary-note')} footerNote="Static payout scenario · USD · Not a distribution forecast"><MetricSection id="dg-metrics-heading" title="Future payout and cumulative cash" items={[{key:'future-dps',label:l('future-dps'),labelKey:'future-dps',value:v('future-dps')},{key:'total-received',label:l('total-received'),labelKey:'total-received',value:v('total-received')},{key:'current-income',label:l('current-income'),labelKey:'current-income',value:v('current-income')}]}/><ResultBreakdown id="dg-breakdown-heading" title="Inputs summarized" rows={[{key:'growth-rate',label:'Annual growth assumption',value:v('growth-rate')},{key:'shares',label:'Fixed share count',value:v('shares')},{key:'years',label:'Projection years',value:v('years')}] }><p class="result-verdict" data-result-value="verdict">{v('verdict')}</p></ResultBreakdown></ResultCard>
-<GrowthChart slot="chart" id="dividend-growth-chart" data={view.chart!} eyebrow="Payout path" subtitle="The series uses the current payout at Year 0 and grows each future annual payout by the entered rate." footnote="Cumulative dividends are shown separately; the chart plots annual income, not cumulative distributions."/>
-<ToolArticle lead="Dividend growth can change the income produced by a fixed share count, but historical increases are not promises about future payouts. This calculator makes one constant annual growth assumption visible across future per-share dividends, annual income, and the sum of distributions received." faqTitle="Dividend growth FAQ" faqId="dg-faq" faqs={faqs} relatedTools={[{href:'/schd-dividend-calculator/',title:'SCHD Dividend Calculator',description:'Explore an ETF-specific dividend and reinvestment illustration.'},{href:'/dividend-nest-egg-calculator/',title:'Dividend Nest Egg Calculator',description:'Relate a portfolio yield to an income or corpus goal.'},{href:'/drip-calculator/',title:'DRIP Calculator',description:'See how reinvested distributions change the share-count path.'},{href:'/dividend-calculator/',title:'Dividend Calculator',description:'Combine a growth assumption with annual reinvestment scenarios.'}]}>
-<section><h2>How to use the projection</h2><ol class="article-steps"><li><strong>Enter current annual DPS.</strong> Use the annualized dividend per share, not a quarterly amount, unless the input is converted to a full year.</li><li><strong>Choose a growth scenario.</strong> A positive percentage raises future payouts; zero holds DPS constant; a negative percentage represents a cut scenario. Rates above −100% keep the mathematical payout non-negative.</li><li><strong>Set years and share count.</strong> The model uses a fixed number of shares. It does not reinvest dividends to acquire more shares.</li><li><strong>Compare annual and cumulative results.</strong> Future annual income is the payout in Year N multiplied by shares; total received adds the separate payouts for Years 1 through N.</li></ol></section>
-<section><h2>Per-year formula with real math</h2><div class="formula-block"><p><code>Year-k dividend = DPS₀ × (1+g)^(k−1)</code></p><p><code>Future DPS after N years = DPS₀ × (1+g)^N</code></p><p><code>Total received = shares × DPS₀ × [((1+g)^N−1) ÷ g]</code></p></div><p>The current $1.12 DPS is at Year 0. At 6% growth, Year 1 payout is <code>$1.12 × 1.06 = $1.1872</code> per share. Year 10’s annual payout uses ten growth steps: <code>$1.12 × 1.06^10 ≈ $2.0057</code>. For 100 shares, that is about <strong>$200.57 of annual income</strong> in Year 10.</p><p>The total-received formula sums Year 1 through Year 10 payouts. With 6% growth, it is <code>100 × $1.12 × [(1.06^10−1) ÷ 0.06]</code>, or approximately <strong>$1,476.25</strong>. This is the sum of cash distributions, not the account value and not an amount compounded by reinvestment.</p></section>
-<section><h2>Worked example and zero-growth check</h2><dl class="example-ledger"><div><dt>Current annual DPS</dt><dd>$1.12</dd></div><div><dt>Growth assumption</dt><dd>6.00%</dd></div><div><dt>Future DPS after 10 years</dt><dd>$2.0057</dd></div><div><dt>Future annual income · 100 shares</dt><dd>$200.57</dd></div><div><dt>Total received in Years 1–10</dt><dd>About $1,476.25</dd></div></dl><p>At zero growth, each year's dividend remains $1.12 per share. One hundred shares receive $112 in each of ten years, for <strong>$1,120 total</strong>, and future DPS remains $1.12. At negative growth, both future annual income and cumulative receipts are lower than the flat-payout case.</p><p>The chart plots annual income by year, starting at the current run-rate in Year 0. Its accessible table provides each annual checkpoint. Because the share count is fixed, the chart does not include purchases, sales, or share accumulation from dividend reinvestment.</p></section>
-<section><h2>Risks and omissions</h2><p>Actual dividend growth is uneven and can stop. The illustration does not inspect earnings, cash flow, payout ratios, taxes, share-price changes, or inflation. Do not extrapolate a past growth rate as a forecast. Use a range of lower, flat, and cut scenarios, and verify distributions independently.</p></section>
-</ToolArticle></ToolLayout>
+
+<CalculatorPage
+  calculator={calculator}
+  pathname="/dividend-growth-calculator/"
+  seoTitle="Dividend Growth Calculator: Future Income by Year"
+  h1="Dividend Growth Calculator"
+  description="See what yearly raises do to your dividend income, or find the growth rate between two dividends."
+  metaDescription="Project future dividend per share, yearly income and total payouts from any growth rate, or work out dividend CAGR from two past payouts."
+  formTitle="Your dividend"
+  formNote="Use yearly dividends per share. For a quarterly payer, add up four payments."
+  groups={[{ legend: 'Numbers', fields: [
+    { name: 'mode', label: 'I want to find', type: 'select', options: [{ value: 'project', label: 'Future income' }, { value: 'rate', label: 'The growth rate from two dividends' }] },
+    { name: 'dps', label: 'Yearly dividend per share', prefix: '$' },
+    { name: 'shares', label: 'Shares', suffix: 'shares' },
+    { name: 'growth', label: 'Growth per year', suffix: '%' },
+    { name: 'years', label: 'Years', suffix: 'years' },
+    { name: 'first', label: 'Older yearly dividend', prefix: '$' },
+    { name: 'last', label: 'Newer yearly dividend', prefix: '$' },
+    { name: 'span', label: 'Years between them', suffix: 'years' },
+  ] }]}
+  results={[{ title: 'Details', layout: 'rows', items: [{ key: 'year-one', label: 'Income in year 1' }, { key: 'last-dps' }, { key: 'total' , strong: true }, { key: 'total-change', label: 'Total change' }, { key: 'doubling', label: 'Time for the dividend to double' }] }]}
+  faqTitle="Dividend growth questions"
+  faqs={faqs}
+  related={related('/yield-on-cost-calculator/', '/drip-calculator/', '/schd-dividend-calculator/', '/dividend-calculator/')}
+>
+  <section>
+    <h2>What steady raises do to $1,000 a year</h2>
+    <Table caption="$1,000 of yearly dividends at four growth rates" head={['Growth a year', 'Year 5', 'Year 10', 'Year 20', 'Doubles in']} rows={rates} />
+    <p>At 3% you are roughly keeping up with prices. At 7% your income doubles about every ten years without buying another share.</p>
+  </section>
+  <section>
+    <h2>Finding the growth rate of a real fund</h2>
+    <p>SCHD paid {formatPayout(schd['2016']!)} a share in 2016 and {formatPayout(now)} in 2026. That is ten years apart, so the rate is ({formatPayout(now)} ÷ {formatPayout(schd['2016']!)}) to the power of 1/10, minus 1. It comes to {cagr(schd['2016']!, now, 10)} a year.</p>
+    <Table caption="SCHD dividend growth over three periods" head={['Period', 'Older dividend', 'Growth a year']} rows={spans.map(([name, from, years]) => [name, formatPayout(from), cagr(from, now, years)])} />
+    <p>The same fund gives you three answers. Always check the last two or three years as well as the long run, because raises tend to slow as a company or fund gets older.</p>
+  </section>
+  <section>
+    <h2>Low yield and fast growth, or the other way round?</h2>
+    <p>Stock A yields 2% and grows 10% a year. Stock B yields 5% and grows 2%. On $10,000, A pays $200 in the first year and B pays $500. A needs until year 14 to pay as much as B in a single year, and much longer to catch up in total. Run both here with the same number of dollars and look at "All dividends".</p>
+  </section>
+  <section>
+    <h2>The formula</h2>
+    <div class="formula-block"><p><code>Dividend in year N = first dividend × (1 + growth)^(N − 1)</code></p></div>
+    <p>Real raises come in jumps. A company may hold its dividend for two years and then lift it 15%. A steady rate is a fair way to plan, not a forecast.</p>
+  </section>
+  <Sources slot="sources" items={[{ href: funds.SCHD.source, label: 'Schwab Asset Management: SCHD dividend history' }]} />
+</CalculatorPage>

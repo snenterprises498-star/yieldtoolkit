@@ -1,0 +1,91 @@
+---
+import CalculatorPage from '../../layouts/CalculatorPage.astro';
+import Sources from '../../components/Sources.astro';
+import Table from '../../components/Table.astro';
+import { related } from '../../data/site';
+import { calculator } from '../../lib/calculators/barista-fire';
+import { example } from '../../lib/calculators/example';
+import { formatCurrency } from '../../lib/format';
+
+const base = example(calculator);
+const pay = ['12000', '18000', '24000', '30000', '36000'].map((partTime) => {
+  const result = example(calculator, { partTime });
+  return [formatCurrency(Number(partTime), 0), result.simple, result['primary-value'], /at age (\d+)/.exec(result['primary-note'])?.[1] ?? 'Now'];
+});
+const noInsurance = example(calculator, { insurance: '0' });
+const faqs = [
+  { question: 'What is Barista FIRE?', answer: 'Leaving your full-time job before you are fully retired. A small job pays part of the bills and your savings pay the rest. The name comes from working at a coffee shop for the health insurance.' },
+  { question: 'What is the difference between Coast FIRE and Barista FIRE?', answer: 'In Coast FIRE your pay covers everything and you leave your savings alone to grow. In Barista FIRE your pay covers only part, so you already take money out.' },
+  { question: 'Is part-time pay before or after tax?', answer: 'Type what reaches your bank account. On $24,000 a year federal income tax is low, but Social Security and Medicare still take 7.65%.' },
+  { question: 'Do part-time jobs give health insurance?', answer: 'Some large employers do, often from around 20 hours a week. Ask before you plan on it, because the rules change. If the job covers you, set insurance to 0. If you buy your own plan, a lower income can bring a tax credit.' },
+  { question: 'What happens when I stop working completely?', answer: 'Your savings have to cover the part your pay used to cover. The calculator checks this at the age you type and tells you whether there is enough left.' },
+];
+---
+
+<CalculatorPage
+  calculator={calculator}
+  pathname="/barista-fire-calculator/"
+  seoTitle="Barista FIRE Calculator with Part-Time Income"
+  h1="Barista FIRE Calculator"
+  description="See how much you need saved to swap your full-time job for a part-time one."
+  metaDescription="See how much you need to leave full-time work with a part-time job. Counts health insurance until 65, Social Security and the years after."
+  formTitle="Your plan"
+  formNote="All amounts are per year in today's dollars, except what you save each month."
+  groups={[
+    { legend: 'Life with part-time work', fields: [
+      { name: 'spending', label: 'You spend per year', prefix: '$', helper: 'Without health insurance.' },
+      { name: 'partTime', label: 'Part-time pay per year', prefix: '$', helper: 'After tax.' },
+      { name: 'insurance', label: 'Health insurance per year', prefix: '$', helper: 'Counted until 65. 0 if the job covers it.' },
+      { name: 'stopAge', label: 'Age you stop part-time work' },
+      { name: 'pension', label: 'Social Security after that', prefix: '$', helper: 'Per year.' },
+    ] },
+    { legend: 'Your savings', fields: [
+      { name: 'age', label: 'Age now' },
+      { name: 'savings', label: 'Saved so far', prefix: '$' },
+      { name: 'monthlyAdd', label: 'Save every month', prefix: '$' },
+      { name: 'annualReturn', label: 'Yearly return', suffix: '%', helper: 'Before inflation.' },
+      { name: 'inflation', label: 'Inflation', suffix: '%' },
+      { name: 'withdrawalRate', label: 'Withdrawal rate', suffix: '%' },
+    ] },
+  ]}
+  results={[
+    { title: 'Compared with full FIRE', items: [{ key: 'full', label: 'Full FIRE number' }, { key: 'sooner', label: 'You leave earlier by' }, { key: 'gap', label: 'Savings pay each year' }] },
+    { title: 'What is in your number', layout: 'rows', items: [{ key: 'simple', label: 'Spending your pay does not cover' }, { key: 'insurance', label: 'Health insurance until 65' }] },
+    { title: 'When part-time work ends', layout: 'rows', items: [{ key: 'left-at-stop', strong: true }, { key: 'needed-at-stop' }] },
+  ]}
+  chartNote="The Barista line falls a little each year because there are fewer years of health insurance left to pay."
+  faqTitle="Barista FIRE questions"
+  faqs={faqs}
+  related={related('/coast-fire-calculator/', '/fire-calculator/', '/safe-withdrawal-rate-calculator/', '/live-off-dividends-calculator/')}
+>
+  <section>
+    <h2>How part-time pay changes the number</h2>
+    <p>Someone aged 35 spends $48,000 a year, has $200,000 and saves $2,000 a month. Health insurance costs $6,000 a year until 65. This is what different part-time jobs do:</p>
+    <Table caption="Barista FIRE number by part-time pay" head={['Part-time pay', 'Without insurance', 'Barista number', 'Reached at age']} rows={pay} />
+    <p>Each extra $1,000 a year of part-time pay takes $25,000 off what you need. A job that pays $500 a month is worth $150,000 of savings. That is the whole idea of Barista FIRE.</p>
+  </section>
+  <section>
+    <h2>The formula, and what it leaves out</h2>
+    <div class="formula-block">
+      <p><code>Simple number = (spending − part-time pay) ÷ withdrawal rate</code></p>
+      <p><code>This calculator = simple number + health insurance × years until 65</code></p>
+    </div>
+    <p>You will find the first line on most sites. For this example it gives {base.simple}. It leaves out two things that can sink the plan.</p>
+    <p>The first is health insurance between your old job and Medicare at 65. Here it adds {base.insurance}. Without it you would think you are ready about two years too early.</p>
+    <p>The second is the day the small job ends. At 67 your savings have to pay for everything Social Security does not. In the opening example there would be {base['left-at-stop']} left when {base['needed-at-stop']} is needed, so this plan falls a bit short even though the simple formula said yes. Five more months in the full-time job would fix it.</p>
+  </section>
+  <section>
+    <h2>Pricing health insurance</h2>
+    <p>If the part-time job does not cover you, look up a plan on HealthCare.gov with your state, age and the income you expect. Prices differ a lot by state and go up with age. Someone who retires at 45 pays for 20 years, so use a number you have checked and not a guess.</p>
+    <p>If a partner's job covers you both, set it to 0. The number falls to {noInsurance['primary-value']}.</p>
+  </section>
+  <section>
+    <h2>Before you hand in your notice</h2>
+    <p>Work out what the part-time job really pays after tax and travel. Then live on that plus what your savings would give you for three months while you still have your full salary. If it feels tight now, it will feel tight for twenty years. It also helps to keep a year of the gap in cash, so a market fall in the first year does not force you to sell.</p>
+  </section>
+  <Sources slot="sources" items={[
+    { href: 'https://www.healthcare.gov/quick-guide/', label: 'HealthCare.gov: plans and how to apply' },
+    { href: 'https://www.medicare.gov/basics/get-started-with-medicare', label: 'Medicare.gov: starting at 65' },
+    { href: 'https://www.ssa.gov/myaccount/', label: 'Social Security: see your own estimate' },
+  ]} />
+</CalculatorPage>

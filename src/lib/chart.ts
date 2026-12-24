@@ -18,6 +18,8 @@ export interface GrowthChartInput {
   years: number[];
   series: GrowthChartSeries[];
   format?: ChartValueFormat;
+  /** 'Age' when `years` holds ages instead of years from now. */
+  unit?: 'Year' | 'Age';
   /** Optional first series index shown in the accessible table; charts still include Year 0. */
   tableStartIndex?: number;
 }
@@ -67,6 +69,13 @@ export function formatChartTick(value: number, format: ChartValueFormat = 'curre
   if (format === 'percent') return formatPercent(value, 0);
   if (format === 'number') return formatNumber(value, Math.abs(value) < 10 ? 1 : 0);
   return formatCompactCurrency(value, Math.abs(value) < 10 ? 2 : 1);
+}
+
+/** Row and axis label for one point: "Now", "Year 5", "Yr 5" or "Age 45". */
+export function pointLabel(year: number, unit: GrowthChartInput['unit'], short = false): string {
+  if (unit === 'Age') return `Age ${year}`;
+  if (year === 0) return 'Now';
+  return `${short ? 'Yr' : 'Year'} ${year}`;
 }
 
 function niceScale(maximum: number): { ceiling: number; step: number } {
@@ -153,7 +162,7 @@ export function buildGrowthChartGeometry(
     return {
       year,
       x: point?.x ?? plotLeft,
-      label: year === 0 ? 'Now' : `Yr ${year}`,
+      label: pointLabel(year, input.unit, true),
       anchor: tickIndex === 0 ? 'start' : index === lastIndex ? 'end' : 'middle',
     };
   });

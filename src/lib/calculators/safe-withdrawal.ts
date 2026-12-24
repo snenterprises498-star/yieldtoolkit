@@ -1,164 +1,67 @@
-import { parseSafeNumber } from '../parse';
-import { hasFieldErrors, validateNumericValue, type FieldErrors, type NumberValidationRules } from '../validation';
-import { clampFinite } from './growth';
+import { formatNumber } from '../format';
+import { change, parseNumbers, percent, positive, wholeYears, type CalculatorDefinition } from './fields';
+import { copyLines, dollars, yearsText } from './shared';
 
-/** Static educational assumptions; the 4% rule is a historical guideline, not a guarantee. Last updated Dec 2026. */
-export const SAFE_WITHDRAWAL_DATA_LAST_UPDATED = 'Dec 2026';
+interface Inputs { savings: number; rate: number; years: number; annualReturn: number; inflation: number; crash: number; timing: 'start' | 'end' }
+interface Result { first: number; last: number; balances: number[]; runsOut: number | null; endReal: number; highestRate: number }
 
-export type SafeWithdrawalField = 'corpus' | 'withdrawalRatePercent' | 'years' | 'inflationPercent' | 'annualReturnPercent';
-export type SafeWithdrawalFormState = Record<SafeWithdrawalField, string>;
-export type SafeWithdrawalFieldErrors = FieldErrors<SafeWithdrawalField>;
+const RULES = { savings: positive('your savings'), rate: { ...percent('a withdrawal rate', 0.1, 50), emptyMessage: 'Enter a withdrawal rate.' }, years: wholeYears('the number of years', 1, 60), annualReturn: change('a yearly return', 30), inflation: percent('inflation', 0, 20), crash: percent('a market fall', 0, 80) };
 
-export interface SafeWithdrawalInputs {
-  corpus: number;
-  withdrawalRatePercent: number;
-  years: number;
-  inflationPercent: number;
-  annualReturnPercent: number;
-}
-
-export interface WithdrawalYear {
-  year: number;
-  withdrawal: number;
-  endingBalance: number;
-  depleted: boolean;
-}
-
-export interface SafeWithdrawalResult {
-  initialCorpus: number;
-  yearlyIncome: number;
-  monthlyIncome: number;
-  finalWithdrawal: number;
-  finalBalance: number;
-  depletionYear: number | null;
-  lastsFullHorizon: boolean;
-  yearly: WithdrawalYear[];
-}
-
-export interface SafeWithdrawalParseResult {
-  isValid: boolean;
-  errors: SafeWithdrawalFieldErrors;
-  inputs: SafeWithdrawalInputs | null;
-}
-
-export const SAFE_WITHDRAWAL_DEFAULT_INPUTS: Readonly<SafeWithdrawalInputs> = {
-  corpus: 1000000,
-  withdrawalRatePercent: 4,
-  years: 30,
-  inflationPercent: 2.5,
-  annualReturnPercent: 7,
-};
-
-export const SAFE_WITHDRAWAL_DEFAULT_FORM_STATE: Readonly<SafeWithdrawalFormState> = {
-  corpus: '1000000',
-  withdrawalRatePercent: '4',
-  years: '30',
-  inflationPercent: '2.5',
-  annualReturnPercent: '7',
-};
-
-const RULES: Record<SafeWithdrawalField, NumberValidationRules> = {
-  corpus: {
-    label: 'a retirement corpus', exclusiveMin: 0, max: 1e15,
-    emptyMessage: 'Enter your retirement corpus.',
-    minMessage: 'Retirement corpus must be greater than 0.',
-    maxMessage: 'Enter a retirement corpus of $1 quadrillion or less.',
-  },
-  withdrawalRatePercent: {
-    label: 'an initial withdrawal rate', exclusiveMin: 0, max: 100,
-    emptyMessage: 'Enter your initial withdrawal rate.',
-    minMessage: 'Withdrawal rate must be greater than 0.',
-    maxMessage: 'Enter a withdrawal rate of 100% or less.',
-  },
-  years: {
-    label: 'a retirement horizon', min: 1, max: 50, integer: true,
-    emptyMessage: 'Enter the number of retirement years to model.',
-    minMessage: 'Enter a whole number of years from 1 to 50.',
-    maxMessage: 'Enter a whole number of years from 1 to 50.',
-    integerMessage: 'Enter a whole number of years from 1 to 50.',
-  },
-  inflationPercent: {
-    label: 'an inflation assumption', min: 0, max: 25,
-    emptyMessage: 'Enter annual inflation (use 0 for level nominal withdrawals).',
-    minMessage: 'Inflation cannot be negative in this illustration.',
-    maxMessage: 'Enter an inflation rate from 0 to 25%.',
-  },
-  annualReturnPercent: {
-    label: 'an annual portfolio return', exclusiveMin: -100, max: 100,
-    emptyMessage: 'Enter an assumed annual portfolio return.',
-    minMessage: 'Annual return must be greater than -100%.',
-    maxMessage: 'Enter an annual return of 100% or less.',
-  },
-};
-
-export function parseSafeWithdrawalForm(state: SafeWithdrawalFormState): SafeWithdrawalParseResult {
-  const errors: SafeWithdrawalFieldErrors = {};
-  const values = {
-    corpus: parseSafeNumber(state.corpus),
-    withdrawalRatePercent: parseSafeNumber(state.withdrawalRatePercent),
-    years: parseSafeNumber(state.years),
-    inflationPercent: parseSafeNumber(state.inflationPercent),
-    annualReturnPercent: parseSafeNumber(state.annualReturnPercent),
-  };
-  for (const field of Object.keys(RULES) as SafeWithdrawalField[]) {
-    const message = validateNumericValue(values[field], RULES[field]);
-    if (message) errors[field] = message;
+export function runWithdrawals(inputs: Inputs, rate = inputs.rate): { balances: number[]; runsOut: number | null } {
+  let balance = inputs.savings;
+  let withdrawal = inputs.savings * rate / 100;
+  let runsOut: number | null = null;
+  const balances = [balance];
+  for (let year = 1; year <= inputs.years; year += 1) {
+    const growth = 1 + (year === 1 && inputs.crash > 0 ? -inputs.crash : inputs.annualReturn) / 100;
+    const next = inputs.timing === 'start' ? (balance - withdrawal) * growth : balance * growth - withdrawal;
+    const short = inputs.timing === 'start' ? balance < withdrawal - 1e-6 : next < -1e-6;
+    if (short && runsOut === null) runsOut = year;
+    balance = runsOut === null ? Math.max(0, next) : 0;
+    balances.push(balance);
+    withdrawal *= 1 + inputs.inflation / 100;
   }
-  if (hasFieldErrors(errors)) return { isValid: false, errors, inputs: null };
-  return {
-    isValid: true,
-    errors,
-    inputs: {
-      corpus: values.corpus!,
-      withdrawalRatePercent: values.withdrawalRatePercent!,
-      years: values.years!,
-      inflationPercent: values.inflationPercent!,
-      annualReturnPercent: values.annualReturnPercent!,
-    },
-  };
+  return { balances, runsOut };
 }
 
-/**
- * Year t: end balance = start balance × (1 + annual return) − scheduled withdrawal.
- * Year-1 withdrawal is corpus × rate; each later withdrawal grows by inflation to preserve real value.
- */
-export function calculateSafeWithdrawal(inputs: SafeWithdrawalInputs): SafeWithdrawalResult {
-  const corpus = clampFinite(inputs.corpus, 0, 1e15);
-  const withdrawalRatePercent = clampFinite(inputs.withdrawalRatePercent, 0, 100);
-  const years = Math.floor(clampFinite(inputs.years, 0, 50));
-  const inflationPercent = clampFinite(inputs.inflationPercent, 0, 25);
-  const annualReturnPercent = clampFinite(inputs.annualReturnPercent, -99.999999, 100, 0);
-  const firstWithdrawal = corpus * withdrawalRatePercent / 100;
-  let balance = corpus;
-  let withdrawal = firstWithdrawal;
-  let depletionYear: number | null = null;
-  const yearly: WithdrawalYear[] = [];
-
-  for (let year = 1; year <= years; year += 1) {
-    if (depletionYear !== null) {
-      yearly.push({ year, withdrawal, endingBalance: 0, depleted: true });
-    } else {
-      const rawBalance = balance * (1 + annualReturnPercent / 100) - withdrawal;
-      if (rawBalance <= 0) {
-        balance = 0;
-        depletionYear = year;
-        yearly.push({ year, withdrawal, endingBalance: 0, depleted: true });
-      } else {
-        balance = rawBalance;
-        yearly.push({ year, withdrawal, endingBalance: balance, depleted: false });
-      }
+export const calculator: CalculatorDefinition<Inputs, Result> = {
+  toolId: 'safe-withdrawal',
+  defaults: { savings: '1000000', rate: '4', years: '30', annualReturn: '6', inflation: '3', crash: '0', timing: 'start' },
+  parse(state) {
+    const { errors, values, isValid } = parseNumbers(state, RULES);
+    return { isValid, errors, inputs: isValid ? { ...values, timing: state.timing === 'end' ? 'end' : 'start' } : null };
+  },
+  calculate(inputs) {
+    const run = runWithdrawals(inputs);
+    let low = 0;
+    let high = 100;
+    for (let step = 0; step < 40; step += 1) {
+      const middle = (low + high) / 2;
+      if (runWithdrawals(inputs, middle).runsOut === null) low = middle; else high = middle;
     }
-    withdrawal *= 1 + inflationPercent / 100;
-  }
-
-  return {
-    initialCorpus: corpus,
-    yearlyIncome: firstWithdrawal,
-    monthlyIncome: firstWithdrawal / 12,
-    finalWithdrawal: yearly.at(-1)?.withdrawal ?? firstWithdrawal,
-    finalBalance: balance,
-    depletionYear,
-    lastsFullHorizon: depletionYear === null,
-    yearly,
-  };
-}
+    const first = inputs.savings * inputs.rate / 100;
+    const inflation = 1 + inputs.inflation / 100;
+    return { ...run, first, last: first * inflation ** (inputs.years - 1), endReal: run.balances[inputs.years]! / inflation ** inputs.years, highestRate: low };
+  },
+  createView(inputs, result) {
+    const years = result.balances.map((_, year) => year);
+    const lasts = result.runsOut === null;
+    const inflation = 1 + inputs.inflation / 100;
+    return {
+      values: {
+        'primary-label': 'You can take out in the first year', 'primary-value': dollars(result.first), 'primary-note': `${dollars(result.first / 12)} a month, rising with inflation after that`,
+        lasts: lasts ? `All ${yearsText(inputs.years)}` : `Until year ${result.runsOut}`, end: dollars(result.balances[inputs.years]!), 'end-real': dollars(result.endReal), highest: `${(Math.floor(result.highestRate * 100) / 100).toFixed(2)}%`, 'last-withdrawal': dollars(result.last),
+        message: lasts ? 'This run uses the same return every year. Real markets jump around, and a bad start does the most damage, so try a fall in year 1.' : `The money runs out in year ${result.runsOut}. With these returns, ${formatNumber(Math.floor(result.highestRate * 100) / 100, 2)}% is the highest rate that lasts ${yearsText(inputs.years)}.`,
+      },
+      labels: { end: `Balance after ${yearsText(inputs.years)}`, highest: `Highest rate that lasts ${yearsText(inputs.years)}`, 'last-withdrawal': `Withdrawal in year ${inputs.years}` },
+      states: { message: lasts ? '' : 'warning' },
+      chart: {
+        title: 'Your balance year by year', description: lasts ? `The balance ends at ${dollars(result.balances[inputs.years]!)}, worth ${dollars(result.endReal)} in today's money.` : `The balance reaches zero in year ${result.runsOut}.`, years,
+        series: [{ key: 'balance', label: 'Account balance', values: result.balances, lineStyle: 'solid', color: 'primary' }, { key: 'real', label: "In today's dollars", values: result.balances.map((value, year) => value / inflation ** year), lineStyle: 'dashed', color: 'secondary' }],
+      },
+      copyText: copyLines('Safe Withdrawal Rate Calculator', '/safe-withdrawal-rate-calculator/', [
+        `${dollars(inputs.savings)}, ${formatNumber(inputs.rate)}% withdrawal rate, ${yearsText(inputs.years)}, ${formatNumber(inputs.annualReturn)}% return, ${formatNumber(inputs.inflation)}% inflation`, `First year: ${dollars(result.first)}`, lasts ? `Lasts, with ${dollars(result.balances[inputs.years]!)} left` : `Runs out in year ${result.runsOut}`,
+      ]),
+    };
+  },
+};

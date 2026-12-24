@@ -1,202 +1,74 @@
 ---
-import ToolLayout from '../../layouts/ToolLayout.astro';
-import ToolForm from '../../components/ToolForm.astro';
-import NumberField from '../../components/NumberField.astro';
-import ToggleField from '../../components/ToggleField.astro';
-import ResultCard from '../../components/ResultCard.astro';
-import MetricSection from '../../components/MetricSection.astro';
-import MetricGrid from '../../components/MetricGrid.astro';
-import ResultBreakdown from '../../components/ResultBreakdown.astro';
-import GrowthChart from '../../components/GrowthChart.astro';
-import ToolArticle from '../../components/ToolArticle.astro';
-import Icon from '../../components/Icon.astro';
-import {
-  SCHD_DATA_LAST_UPDATED,
-  SCHD_DEFAULT_FORM_STATE,
-  SCHD_DEFAULT_INPUTS,
-  calculateSchdProjection,
-} from '../../lib/calculators/schd';
-import { createSchdViewModel } from '../../lib/calculators/schd-view';
+import CalculatorPage from '../../layouts/CalculatorPage.astro';
+import Sources from '../../components/Sources.astro';
+import Table from '../../components/Table.astro';
+import { fundPage } from '../../data/fund-page';
+import { formatDate, formatPayout, latestPayout } from '../../data/funds';
+import { related } from '../../data/site';
+import { formatCurrency, formatNumber, formatPercent } from '../../lib/format';
 
-const initialResult = calculateSchdProjection(SCHD_DEFAULT_INPUTS);
-const view = createSchdViewModel(SCHD_DEFAULT_INPUTS, initialResult);
-const metaDescription =
-  'Estimate SCHD dividend income, share growth, and reinvestment scenarios with a free calculator. Explore assumptions; not investment advice.';
-
+const page = fundPage({
+  ticker: 'SCHD', pathname: '/schd-dividend-calculator/', start: { price: '5', payout: '5' },
+  presets: [{ label: 'Slow: 2% and 1%', values: { price: '2', payout: '1' } }, { label: 'Middle: 5% and 5%', values: { price: '5', payout: '5' } }, { label: 'Like 2020-2025: 5% and 9%', values: { price: '5', payout: '9' } }],
+});
+const { fund, total } = page;
+const latest = latestPayout(fund);
+const thousand = page.forIncome(1000);
+const tenThousand = 10000 / fund.price;
+const runRate = latest.amount * 4;
 const faqs = [
-  {
-    question: 'Does SCHD pay dividends every month?',
-    answer: 'No. SCHD normally distributes dividends quarterly. The monthly figure is a budgeting average—annual income divided by 12—not a promise of equal monthly deposits.',
-  },
-  {
-    question: 'Is the default 5% price growth a forecast?',
-    answer: 'No. It is a neutral illustration that makes the formula easy to verify. SCHD’s future price and distributions can be higher or lower; rerun the tool with several assumptions.',
-  },
-  {
-    question: 'Why are DRIP total dividends higher than no-DRIP cash?',
-    answer: 'Reinvested payouts buy additional shares, and those shares receive dividends from the next quarter. The growing share count produces more dividend dollars over the projection.',
-  },
-  {
-    question: 'Why does the no-DRIP curve exclude cash?',
-    answer: 'The curve compares the market value of shares held. Cash payouts are shown separately, and “No-DRIP total incl. cash” adds them back with no assumed interest.',
-  },
-  {
-    question: 'Are the results after tax or based on live data?',
-    answer: 'No. Results are before tax, which depends on your account and jurisdiction. Price and DPS defaults are static constants reviewed Dec 2026; the calculator makes no live market-data request.',
-  },
+  { question: 'How many shares of SCHD do I need for $1,000 a month?', answer: `About ${formatNumber(thousand.shares)} shares. That is $12,000 a year divided by ${page.totalText} a share, and it would cost around ${formatCurrency(thousand.cost, 0)} at ${page.priceText}.` },
+  { question: 'Does SCHD pay dividends monthly?', answer: 'No. It pays four times a year, in March, June, September and December. The monthly figure on this page is the yearly income divided by 12, so plan for four deposits, not twelve.' },
+  { question: 'How much would $10,000 in SCHD pay?', answer: `$10,000 buys about ${formatNumber(tenThousand, 1)} shares at ${page.priceText}. Those shares would pay around ${formatCurrency(tenThousand * total)} a year at the last four dividends, or ${formatCurrency(tenThousand * total / 12)} a month on average.` },
+  { question: 'Why do some sites show a higher SCHD yield?', answer: `They take the newest dividend and multiply it by four. That gives ${formatCurrency(runRate)} a share and a ${formatPercent(runRate / fund.price)} yield. SCHD dividends are uneven through the year, so this page adds up the last four instead.` },
+  { question: 'Are SCHD dividends taxed?', answer: 'In a normal brokerage account, yes, even when you reinvest them. Most of what SCHD pays has been qualified dividends, which are taxed at the lower capital gains rates. Your 1099-DIV shows the exact split. Inside an IRA you owe nothing in the year they are paid.' },
 ];
 ---
 
-<ToolLayout
-  schemaFaqs={faqs}
-  toolId="schd"
-  seoTitle="SCHD Dividend Calculator | YieldToolkit"
+<CalculatorPage
+  {...page.props}
+  seoTitle="SCHD Dividend Calculator with DRIP: Yield & Income"
   h1="SCHD Dividend Calculator"
-  description="Estimate your SCHD payout today, then see what quarterly dividend reinvestment could do to your shares, income, and portfolio value over time."
-  metaDescription={metaDescription}
-  eyebrow="Dividend income · Calculator 01"
-  toolNumber="01"
-  lastUpdated={SCHD_DATA_LAST_UPDATED}
-  pathname="/schd-dividend-calculator/"
+  description="Type in your SCHD dollars or shares to see the income, then see where it could be in a few years."
+  metaDescription="Calculate SCHD dividend yield and income by year, quarter and month. Compare DRIP vs cash and see your portfolio grow. Free, no signup."
+  faqTitle="SCHD questions"
+  faqs={faqs}
+  related={related('/monthly-dividend-income-calculator/', '/voo-dividend-calculator/', '/drip-calculator/', '/live-off-dividends-calculator/')}
 >
-  <ToolForm
-    slot="form"
-    title="Build your SCHD projection"
-    lastUpdated={SCHD_DATA_LAST_UPDATED}
-    note="These are not a live quote or forecast. Replace price and annual DPS with your own current figures."
-  >
-    <fieldset class="form-section">
-      <legend><span>01</span> Position & payout</legend>
-      <div class="form-grid">
-        <NumberField id="schd-shares" name="shares" label="SCHD shares" value={SCHD_DEFAULT_FORM_STATE.shares} suffix="shares" unitLabel="shares" helper="Whole or fractional shares you own." />
-        <NumberField id="schd-price" name="pricePerShare" label="Price per share" value={SCHD_DEFAULT_FORM_STATE.pricePerShare} prefix="$" suffix="/ share" unitLabel="USD per share" helper="Your assumed starting share price." />
-        <NumberField id="schd-dps" name="annualDps" label="Annual dividend per share" value={SCHD_DEFAULT_FORM_STATE.annualDps} prefix="$" suffix="/ share / yr" unitLabel="USD per share per year" helper="Annual DPS: sum of four quarterly payouts." />
-      </div>
-    </fieldset>
-
-    <fieldset class="form-section">
-      <legend><span>02</span> Growth & timeline</legend>
-      <div class="form-grid">
-        <NumberField id="schd-price-growth" name="annualPriceGrowthPercent" label="Annual price growth" value={SCHD_DEFAULT_FORM_STATE.annualPriceGrowthPercent} suffix="%" unitLabel="percent per year" helper="Illustrative yearly price change." />
-        <NumberField id="schd-dividend-growth" name="annualDividendGrowthPercent" label="Annual dividend growth" value={SCHD_DEFAULT_FORM_STATE.annualDividendGrowthPercent} suffix="%" unitLabel="percent per year" helper="Use 0% to hold annual DPS flat." />
-        <NumberField id="schd-years" name="years" label="Projection period" value={SCHD_DEFAULT_FORM_STATE.years} suffix="years" unitLabel="years" step="1" helper="Whole years, from 1 to 50." />
-      </div>
-    </fieldset>
-
-    <ToggleField
-      id="schd-drip"
-      name="drip"
-      label="Reinvest dividends (DRIP)"
-      description="Buy fractional shares with each quarterly payout."
-      checked={SCHD_DEFAULT_FORM_STATE.drip}
-    />
-  </ToolForm>
-
-  <ResultCard
-    slot="results"
-    primaryLabel={view.values['primary-label']}
-    primaryValue={view.values['primary-value']}
-    primaryNote={view.values['primary-note']}
-  >
-    <MetricSection
-      id="cash-view-title"
-      title="Cash income on today’s shares"
-      badge={view.values['starting-yield']}
-      badgeKey="starting-yield"
-      note="No-DRIP view · monthly is a budgeting average"
-      items={[
-        { key: 'annual-income', label: 'Annual', value: view.values['annual-income'] },
-        { key: 'quarterly-income', label: 'Quarterly', value: view.values['quarterly-income'] },
-        { key: 'monthly-income', label: 'Monthly avg.', value: view.values['monthly-income'] },
-      ]}
-    />
-    <ResultBreakdown
-      id="comparison-title"
-      title="DRIP vs. no DRIP"
-      badge={view.values['mode-badge']}
-      badgeKey="mode-badge"
-      rows={[
-        { key: 'drip-value', label: view.labels['drip-value'], labelKey: 'drip-value', value: view.values['drip-value'] },
-        { key: 'non-drip-value', label: view.labels['non-drip-value'], labelKey: 'non-drip-value', value: view.values['non-drip-value'] },
-        { key: 'drip-dividends', label: 'DRIP dividends reinvested', value: view.values['drip-dividends'] },
-        { key: 'non-drip-dividends', label: 'No-DRIP cash dividends', value: view.values['non-drip-dividends'] },
-        { key: 'non-drip-total', label: 'No-DRIP total incl. cash', value: view.values['non-drip-total'], emphasis: true },
-        { key: 'drip-final-income', label: view.labels['drip-final-income'], labelKey: 'drip-final-income', value: view.values['drip-final-income'] },
-        { key: 'non-drip-final-income', label: view.labels['non-drip-final-income'], labelKey: 'non-drip-final-income', value: view.values['non-drip-final-income'] },
-      ]}
-    />
-    <MetricGrid
-      strip
-      ariaLabel="Ending per-share assumptions"
-      items={[
-        { key: 'ending-price', label: 'Ending price', value: view.values['ending-price'] },
-        { key: 'future-dps', label: 'Ending DPS', value: view.values['future-dps'] },
-        { key: 'ending-shares', label: 'DRIP shares', value: view.values['ending-shares'] },
-      ]}
-    />
-  </ResultCard>
-
-  <GrowthChart
-    slot="chart"
-    id="schd-growth-chart"
-    data={view.chart}
-    eyebrow="Growth over time"
-    subtitle="Projected market value of shares held at each year-end. Open the table for exact values."
-    footnote="The no-DRIP curve shows shares only; its cash dividends are excluded from the curve and listed above. Smooth annual assumptions are illustrative, not market price history."
-  />
-
-  <ToolArticle
-    lead="This is a planning model, not a price forecast. It connects your share count and annual dividend per share (DPS) to explicit growth assumptions, so you can inspect both spendable income and reinvestment."
-    faqTitle="SCHD calculator FAQ"
-    faqId="schd-faq-title"
-    faqs={faqs}
-    relatedTools={[
-      { href: '/drip-calculator/', title: 'DRIP Calculator', description: 'Apply the same quarterly reinvestment model to any stock or ETF.' },
-      { href: '/dividend-growth-calculator/', title: 'Dividend Growth Calculator', description: 'Illustrate how a changing payout assumption affects future income.' },
-      { href: '/dividend-calculator/', title: 'Dividend Calculator', description: 'Compare growth and reinvestment with a simple constant-price model.' },
-    ]}
-  >
-    <a class="text-link" href="/">Explore YieldToolkit home <Icon name="arrow-right" size={17} /></a>
-
-    <section>
-      <h2>How to use the calculator</h2>
-      <ol class="article-steps">
-        <li><strong>Enter your position.</strong> Add whole or fractional shares, a USD share price, and annual DPS. For a changing payout, sum the latest four distributions rather than multiplying one payment by four.</li>
-        <li><strong>Choose growth and time.</strong> The 5% price assumption is an illustration, not an expected return. Set dividend growth to 0% to isolate reinvestment, then choose a horizon.</li>
-        <li><strong>Set the DRIP switch.</strong> It changes the highlighted result. The comparison rows and chart always show both choices.</li>
-        <li><strong>Separate cash flow from growth.</strong> Annual, quarterly, and monthly figures describe today’s shares without DRIP. SCHD pays quarterly; monthly income is annual income divided by 12.</li>
-      </ol>
-    </section>
-
-    <section>
-      <h2>The formula, with real numbers</h2>
-      <p>For current cash income, multiply shares by annual DPS:</p>
-      <div class="formula-block" aria-label="Income formulas with default inputs">
-        <p><code>Annual = 100 × $1.12 = $112.00</code></p>
-        <p><code>Quarterly = $112.00 ÷ 4 = $28.00</code></p>
-        <p><code>Monthly average = $112.00 ÷ 12 = $9.33</code></p>
-      </div>
-      <p>Without DRIP, price compounds annually: <code>$34.50 × 1.05<sup>10</sup> = $56.1969</code>. The 100-share position is therefore <code>100 × $56.1969 = $5,619.69</code>, before counting cash payouts.</p>
-      <p>With DRIP, the engine walks through 40 quarters. In quarter <code>q</code>, price equals <code>$34.50 × 1.05<sup>(q/4)</sup></code>; the payout equals current shares × that year’s DPS ÷ 4. Dividing the payout by quarter price gives new fractional shares, which earn dividends from the next quarter.</p>
-    </section>
-
-    <section>
-      <h2>Worked example: defaults after 10 years</h2>
-      <p>The starting position is <strong>$3,450</strong> and produces <strong>$112.00</strong> a year. Price grows 5% annually while DPS stays at $1.12.</p>
-      <dl class="example-ledger">
-        <div><dt>No-DRIP share value</dt><dd>$5,619.69</dd></div>
-        <div><dt>No-DRIP cash collected</dt><dd>$1,120.00</dd></div>
-        <div><dt>No-DRIP total incl. cash</dt><dd>$6,739.69</dd></div>
-        <div><dt>DRIP ending shares</dt><dd>129.3840</dd></div>
-        <div><dt>DRIP portfolio value</dt><dd>$7,270.98</dd></div>
-        <div><dt>DRIP annual income run-rate</dt><dd>$144.91</dd></div>
-      </dl>
-      <p>DRIP reinvests <strong>$1,286.70</strong> of dividends and finishes <strong>$531.29</strong> ahead of taking cash with no interest. Its Year 10 run-rate is $36.23 quarterly or $12.08 monthly on average. Because price rises while DPS stays flat, yield on market price falls from 3.25% to 1.99%; later dollars buy fewer shares.</p>
-    </section>
-
-    <section>
-      <h2>What the model leaves out</h2>
-      <p>Actual SCHD distributions vary by quarter, and prices do not grow smoothly. This model assumes equal quarterly DPS, fractional shares, no fees or taxes, and zero interest on cash. It does not predict dividend cuts or negative returns; test several nonnegative scenarios instead of relying on one outcome.</p>
-    </section>
-  </ToolArticle>
-</ToolLayout>
+  <section>
+    <h2>How many SCHD shares you need for monthly income</h2>
+    <p>SCHD paid {page.totalText} a share over its last four dividends. Divide the yearly income you want by that number and you have the share count. For $1,000 a month it is $12,000 ÷ {page.totalText}, or {formatNumber(thousand.shares)} shares.</p>
+    <Table caption="SCHD shares and cost for a monthly income" head={['Income a month', 'SCHD shares', `Cost at ${page.priceText}`]} rows={page.incomeRows([100, 250, 500, 1000, 2000, 5000, 10000])} />
+    <p>These amounts are before tax. If you are still building up to the number, put your monthly deposit in the calculator above, or use the <a href="/monthly-dividend-income-calculator/">monthly dividend calculator</a> to compare SCHD with a higher or lower yield.</p>
+  </section>
+  <section>
+    <h2>SCHD dividend dates</h2>
+    <p>SCHD goes ex-dividend near the end of March, June and September and in the first half of December. You have to own the shares before the ex-date to get that payment. The money arrives about five days later.</p>
+    <Table caption="Latest SCHD dividends" head={['Ex-date', 'Paid', 'Per share']} rows={page.payoutRows(8)} />
+    <p>The last one was {formatPayout(latest.amount)}, paid on {formatDate(latest.pay)}. Expect the next ones near the end of March, June and September 2027. Schwab confirms the exact days, so check there before you buy for a dividend.</p>
+  </section>
+  <section>
+    <h2>SCHD dividend history by year</h2>
+    <p>All amounts are adjusted for the 3-for-1 split of October 2024. Older sites and screenshots may show numbers three times as large.</p>
+    <Table caption="SCHD dividends per share by year" head={['Year', 'Dividends per share', 'Change']} rows={page.yearRows()} />
+    <p>Look at the 2026 row. The dividend rose more than 10% in 2021, 2022 and 2024, then hardly moved in 2026. That is why the calculator starts at 5% a year and not at the long average. The "Like 2020-2025" button shows the better years, and "Slow" shows a stretch like 2026.</p>
+  </section>
+  <section>
+    <h2>How the numbers are worked out</h2>
+    <div class="formula-block">
+      <p><code>Yearly income = shares × dividends per share</code></p>
+      <p><code>Yield = dividends per share ÷ share price</code></p>
+    </div>
+    <p>Today that is {page.totalText} ÷ {page.priceText} = {page.yieldText}. For later years the price moves a little every month. A dividend is added at the end of each quarter, and with reinvesting on, it buys more shares at that day's price. Those new shares earn their first dividend in the next quarter.</p>
+    <p>Year 10 income means the cash paid during year 10. Fund fees need no separate step, because SCHD takes its 0.06% before you see the price or the dividend.</p>
+  </section>
+  <section>
+    <h2>What this cannot tell you</h2>
+    <p>SCHD holds about 100 US companies picked for cash flow, debt and dividend record, and the list is rebuilt every March. A year when those companies fall out of favor can leave SCHD far behind the wider market. Its dividend has also dropped from one quarter to the next many times, even in years when the total went up.</p>
+    <p>If you are choosing between income now and growth, open the <a href="/voo-dividend-calculator/">VOO calculator</a> with the same amount. For a longer read on how the fund picks stocks, see the <a href="/guides/schd-dividend-investing-basics/">SCHD guide</a>.</p>
+  </section>
+  <Sources slot="sources" items={[
+    { href: fund.source, label: 'Schwab Asset Management: SCHD dividends, price and fee' },
+    { href: 'https://www.irs.gov/taxtopics/tc404', label: 'IRS Topic 404: how dividends are taxed' },
+  ]} />
+</CalculatorPage>

@@ -16,14 +16,11 @@ export interface ToolControllerOptions<State extends ToolFormState, Inputs, Resu
   calculate: (inputs: Inputs) => Result;
   render: (root: HTMLElement, inputs: Inputs, result: Result) => void;
   formatCopy: (inputs: Inputs, result: Result) => string;
-  resetMessage?: string;
-  invalidStatusMessage?: string;
   /** Trust matching SSR output on startup; seed the snapshot without a duplicate DOM render. */
   skipInitialRender?: boolean;
   debounceMs?: number;
-  /** Optional adapters for structural inputs such as repeatable rows. */
-  readState?: (root: HTMLElement, defaults: Readonly<State>) => State;
-  applyDefaults?: (root: HTMLElement, defaults: Readonly<State>) => void;
+  /** Rebuilds repeatable rows before the starting values are written back. */
+  beforeReset?: (defaults: Readonly<State>) => void;
 }
 
 interface ValidSnapshot<Inputs, Result> {
@@ -128,6 +125,17 @@ export class ToolFormController<State extends ToolFormState, Inputs, Result> {
     this.root.querySelectorAll<HTMLButtonElement>('[data-tool-reset]').forEach((button) => {
       button.addEventListener('click', () => this.reset(), { signal });
     });
+    this.root.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const values = JSON.parse(button.dataset.preset!) as Record<string, string>;
+        for (const [name, value] of Object.entries(values)) {
+          const field = this.root.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-field="${name}"]`);
+          if (field) field.value = value;
+        }
+        clearTimeout(this.debounceTimer);
+        this.validate(true);
+      }, { signal });
+    });
     this.root.querySelectorAll<HTMLButtonElement>('[data-copy-result]').forEach((button) => {
       button.addEventListener('click', () => void this.copy(button), { signal });
     });
@@ -168,8 +176,7 @@ export class ToolFormController<State extends ToolFormState, Inputs, Result> {
   }
 
   private readState(): State {
-    if (this.options.readState) return this.options.readState(this.root, this.options.defaults);
-    const state: ToolFormState = { ...this.options.defaults };
+    const state: ToolFormState = {};
     this.root.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[data-field]').forEach((field) => {
       const key = field.dataset.field!;
       if (field instanceof HTMLInputElement && field.type === 'checkbox') {
@@ -182,10 +189,7 @@ export class ToolFormController<State extends ToolFormState, Inputs, Result> {
   }
 
   private applyDefaults(): void {
-    if (this.options.applyDefaults) {
-      this.options.applyDefaults(this.root, this.options.defaults);
-      return;
-    }
+    this.options.beforeReset?.(this.options.defaults);
     this.root.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[data-field]').forEach((field) => {
       const key = field.dataset.field!;
       const value = this.options.defaults[key];
@@ -222,7 +226,7 @@ export class ToolFormController<State extends ToolFormState, Inputs, Result> {
       this.root.dataset.calculationState = 'invalid';
       if (visibleErrors > 0 && this.snapshot) {
         this.showStatus(
-          this.options.invalidStatusMessage ?? 'Check the highlighted field. Results still show your last valid result.',
+          'Check the field marked in red. The result below is from your last valid numbers.',
           'warning',
         );
       }
@@ -261,8 +265,8 @@ export class ToolFormController<State extends ToolFormState, Inputs, Result> {
     this.touched.clear();
     this.applyDefaults();
     this.validate(true);
-    this.showStatus(this.options.resetMessage ?? 'Reset to the default assumptions.', 'success');
-    this.root.querySelector<HTMLInputElement>('[data-number-input]:not([readonly]):not(:disabled)')?.focus();
+    this.showStatus('Back to the starting numbers.', 'success');
+    this.root.querySelector<HTMLInputElement>('[data-number-input]')?.focus({ preventScroll: true });
   }
 
   private async copy(button: HTMLButtonElement): Promise<void> {
@@ -275,8 +279,8 @@ export class ToolFormController<State extends ToolFormState, Inputs, Result> {
     if (label) label.textContent = copied ? 'Copied!' : 'Copy failed';
     if (announcement) {
       announcement.textContent = copied
-        ? 'Calculator result copied to clipboard.'
-        : 'Clipboard access failed. Please copy the result values manually.';
+        ? 'Result copied.'
+        : 'Your browser blocked copying. Select the numbers and copy them by hand.';
     }
     this.copyTimer = setTimeout(() => {
       if (label) label.textContent = 'Copy result';

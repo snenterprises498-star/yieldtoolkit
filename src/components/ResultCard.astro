@@ -2,28 +2,23 @@
 import Icon from './Icon.astro';
 
 interface Props {
-  eyebrow?: string;
   title?: string;
   primaryLabel: string;
   primaryValue: string;
   primaryNote: string;
-  footerNote?: string;
 }
 
 const {
-  eyebrow = 'Your estimate',
-  title = 'Projection results',
+  title = 'Your result',
   primaryLabel,
   primaryValue,
   primaryNote,
-  footerNote = 'Illustrative projection · USD · Before taxes',
 } = Astro.props;
 ---
 
 <div class="result-card" data-result-card>
   <header class="result-card__header">
     <div>
-      <p class="result-card__eyebrow">{eyebrow}</p>
       <h2>{title}</h2>
     </div>
     <button class="result-card__reset" type="button" data-tool-reset>
@@ -48,7 +43,6 @@ const {
       <span data-copy-label>Copy result</span>
     </button>
     <span class="visually-hidden" data-copy-status role="status" aria-live="polite"></span>
-    <p>{footerNote}</p>
   </footer>
 </div>
 
@@ -70,14 +64,6 @@ const {
     gap: var(--space-3);
     padding: var(--space-4) clamp(var(--space-4), 3vw, var(--space-6));
     border-bottom: 1px solid var(--color-border);
-  }
-
-  .result-card__eyebrow {
-    color: var(--color-accent-ink);
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
   }
 
   .result-card__header h2 {
@@ -182,11 +168,4 @@ const {
     background: var(--color-surface-subtle);
   }
 
-  .result-card__footer > p {
-    margin-top: var(--space-3);
-    color: var(--color-text-muted);
-    font-size: 0.6875rem;
-    line-height: 1.5;
-    text-align: center;
-  }
 </style>

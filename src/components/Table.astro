@@ -1,0 +1,19 @@
+---
+interface Props {
+  /** Read out by screen readers; not shown. */
+  caption: string;
+  head: string[];
+  rows: (string | number)[][];
+  /** For cells with words: left-aligned and allowed to wrap. */
+  text?: boolean;
+}
+const { caption, head, rows, text = false } = Astro.props;
+---
+
+<div class="table-wrap" tabindex="0" role="region" aria-label={caption}>
+  <table class:list={['data-table', { 'data-table--text': text }]}>
+    <caption class="visually-hidden">{caption}</caption>
+    <thead><tr>{head.map((cell) => cell ? <th scope="col">{cell}</th> : <td></td>)}</tr></thead>
+    <tbody>{rows.map(([first, ...rest]) => <tr><th scope="row">{first}</th>{rest.map((cell) => <td>{cell}</td>)}</tr>)}</tbody>
+  </table>
+</div>

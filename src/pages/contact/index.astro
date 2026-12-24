@@ -1,21 +1,18 @@
 ---
 import ContentPage from '../../components/ContentPage.astro';
-// REPLACE-AFTER-DOMAIN-PURCHASE: update this address if the site's contact mailbox changes.
 const CONTACT_EMAIL = 'hello@yieldtoolkit.com';
 ---
-<ContentPage seoTitle="Contact YieldToolkit" description="Contact YieldToolkit about calculator bugs, formula corrections, accessibility, or editorial questions." eyebrow="Get in touch" heading="Contact YieldToolkit" intro="Found a calculation that looks off, a confusing label, or a broken page? We want to hear about it." pathname="/contact/">
+<ContentPage seoTitle="Contact YieldToolkit" description="Report a wrong result, an old payout or a broken page, or ask a question about a calculator. Write to hello@yieldtoolkit.com." heading="Contact" intro="Found a wrong number, an old payout or something that does not work on your phone? Please write." pathname="/contact/">
   <section>
-    <h2>Email the team</h2>
-    <p>The direct address is <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Messages are usually answered within 2 business days. Response time can vary during holidays or when we are checking a technical report carefully.</p>
-    <p>We especially welcome bug reports, formula corrections, and notes about assumptions that are unclear. Please include the calculator URL, the inputs you used, the result you expected, and what appeared instead. Do not email account passwords, brokerage statements, tax returns, or other sensitive personal or financial information.</p>
+    <h2>Email</h2>
+    <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+    <p>I read every message and usually answer within two working days.</p>
+    <p>If a result looks wrong, tell me which calculator it was, what you typed and what you expected. "Copy result" on the calculator puts all of that in one piece of text. Please do not send account numbers, statements or passwords.</p>
+    <p>I cannot tell you what to buy or how to file your taxes. For that you need someone who knows your situation.</p>
   </section>
   <section>
-    <h2>Postal address</h2>
-    <p>YieldToolkit — Imran Quraishi, Founder &amp; Editor<br />Kanpur, Uttar Pradesh 208013, India</p>
-  </section>
-  <section>
-    <h2>Send a message from your email app</h2>
-    <p>This form has no server-side submission. When you select “Open email,” your device's configured mail application opens a draft addressed to us; nothing is sent until you choose to send it.</p>
+    <h2>Write a message</h2>
+    <p>This form opens your own email app with the message filled in. Nothing is sent until you press send there.</p>
     <form class="content-form" action={`mailto:${CONTACT_EMAIL}`} method="post" enctype="text/plain">
       <label for="contact-name">Your name
         <input id="contact-name" name="name" type="text" autocomplete="name" required />
@@ -26,18 +23,11 @@ const CONTACT_EMAIL = 'hello@yieldtoolkit.com';
       <label for="contact-message">Message
         <textarea id="contact-message" name="message" rows="7" required></textarea>
       </label>
-      <button type="submit">Open email</button>
+      <button type="submit">Open in email app</button>
     </form>
-    <p class="content-page__notice">If your browser does not have a mail app configured, write directly to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
   </section>
   <section>
-    <h2>What belongs in a helpful report?</h2>
-    <ul>
-      <li><strong>Formula correction:</strong> name the tool, show the inputs, and include a hand-check or reliable reference for the expected arithmetic.</li>
-      <li><strong>Bug report:</strong> tell us your browser and device, the steps to reproduce it, and whether Reset changes the issue.</li>
-      <li><strong>Accessibility feedback:</strong> share the page, assistive technology if relevant, and the control or reading order that caused difficulty.</li>
-      <li><strong>Editorial question:</strong> point to the sentence or assumption that needs clarification.</li>
-    </ul>
-    <p>For how we test formulas, see <a href="/about/">About YieldToolkit</a>. General definitions are also covered in our <a href="/guides/dividend-calculators-how-to/">dividend calculator guide</a> and <a href="/faq/">FAQ</a>.</p>
+    <h2>Post</h2>
+    <p>Imran Quraishi, YieldToolkit<br />Kanpur, Uttar Pradesh 208013, India</p>
   </section>
 </ContentPage>

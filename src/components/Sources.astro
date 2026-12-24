@@ -1,0 +1,10 @@
+---
+interface Props { items: { href: string; label: string }[]; note?: string }
+const { items, note } = Astro.props;
+---
+
+<section class="sources">
+  <h2>Sources</h2>
+  {note && <p>{note}</p>}
+  <ul>{items.map((item) => <li><a href={item.href} rel="noopener">{item.label}</a></li>)}</ul>
+</section>

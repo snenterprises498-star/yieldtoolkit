@@ -1,0 +1,69 @@
+---
+import CalculatorPage from '../../layouts/CalculatorPage.astro';
+import Sources from '../../components/Sources.astro';
+import Table from '../../components/Table.astro';
+import { fundPage } from '../../data/fund-page';
+import { formatDate, formatPayout, funds, payoutRange, trailingPayout, trailingYield } from '../../data/funds';
+import { related } from '../../data/site';
+import { formatCurrency, formatNumber, formatPercent } from '../../lib/format';
+
+const page = fundPage({
+  ticker: 'SPYI', pathname: '/spyi-dividend-calculator/', start: { price: '0', payout: '0' },
+  presets: [{ label: 'Price stays put', values: { price: '0', payout: '0' } }, { label: 'Price up 2%, payout up 1%', values: { price: '2', payout: '1' } }, { label: 'Both fall 4% a year', values: { price: '-4', payout: '-4' } }],
+});
+const { fund, total } = page;
+const { low, high } = payoutRange(fund);
+const thousand = page.forIncome(1000);
+const { VOO, JEPI } = funds;
+const monthly = (item: typeof fund) => formatCurrency(50000 / item.price * trailingPayout(item) / 12, 0);
+const after22 = total / fund.price;
+const jepiAfter = trailingYield(JEPI) * (0.16 * 0.85 + 0.84 * 0.78);
+const faqs = [
+  { question: 'How many shares of SPYI for $1,000 a month?', answer: `Around ${formatNumber(thousand.shares)} shares. At ${page.priceText} each that comes to ${formatCurrency(thousand.cost, 0)}.` },
+  { question: 'When does SPYI pay in 2027?', answer: `Once a month, usually with a Wednesday ex-date in the second half of the month and the cash two days later. The first one is ${formatDate(fund.schedule[0]!.ex)}, paid ${formatDate(fund.schedule[0]!.pay)}. All 12 dates are on this page.` },
+  { question: 'Has SPYI ever cut its payout?', answer: `The amount moves every month. In the past year it was between ${formatPayout(low.amount)} and ${formatPayout(high.amount)}. The yearly total has gone up a little each full year so far.` },
+  { question: 'Does SPYI go up with the S&P 500?', answer: 'Partly. It owns the S&P 500 stocks but sells calls against them, so it keeps some of a rise and most of a fall. In a strong year the plain index fund wins.' },
+  { question: 'SPYI or QQQI?', answer: 'Same company and method. SPYI follows the S&P 500 and QQQI the Nasdaq-100. QQQI pays more and its price swings more.' },
+];
+---
+
+<CalculatorPage
+  {...page.props}
+  seoTitle="SPYI Dividend Calculator: Monthly Income & Shares Needed"
+  h1="SPYI Dividend Calculator"
+  description="Work out your SPYI income per month from dollars or shares, before and after tax."
+  metaDescription="Calculate SPYI monthly dividend income and the shares you need for a target. Full SPYI dividend history since 2022 and every 2027 pay date."
+  faqTitle="SPYI questions"
+  faqs={faqs}
+  related={related('/qqqi-dividend-calculator/', '/jepi-dividend-calculator/', '/voo-dividend-calculator/', '/live-off-dividends-calculator/')}
+>
+  <section>
+    <h2>SPYI payouts have been steady for a fund like this</h2>
+    <Table caption="SPYI payouts per share by year" head={['Year', 'Payouts per share', 'Change']} rows={page.yearRows()} />
+    <p>Option income funds are known for lumpy payouts. SPYI's have stayed in a narrow band: {formatPayout(low.amount)} to {formatPayout(high.amount)} over the last 12 months. Its first payment was in September 2022.</p>
+    <Table caption="Last 12 SPYI payouts" head={['Ex-date', 'Paid', 'Per share']} rows={page.payoutRows(12)} />
+  </section>
+  <section>
+    <h2>2027 dividend dates</h2>
+    <Table caption="SPYI ex-dates and pay dates in 2027" head={['Ex-date', 'Paid']} rows={page.dateRows()} />
+    <p>NEOS sets the dates for the whole year ahead. Amounts are not known until each month.</p>
+  </section>
+  <section>
+    <h2>Shares for a monthly target</h2>
+    <Table caption="SPYI shares and cost for a monthly income" head={['Income a month', 'SPYI shares', `Cost at ${page.priceText}`]} rows={page.incomeRows([100, 250, 500, 1000, 2000, 5000])} />
+  </section>
+  <section>
+    <h2>What you give up for the income</h2>
+    <p>$50,000 in SPYI pays about {monthly(fund)} a month. The same $50,000 in VOO, which owns the same 500 companies, pays about {monthly(VOO)}. The gap is not free money. SPYI sells call options, and when the S&P 500 jumps, the buyer of those options takes part of the gain.</p>
+    <p>NEOS shows a return of 14.62% for the year to November 30, 2026 with payouts counted. The share price itself went from about $49 at launch in August 2022 to {page.priceText} on {page.priceDate}. Nearly all of the return came as cash. If you do not need the cash yet, compare with the <a href="/voo-dividend-calculator/">VOO calculator</a> before you choose.</p>
+  </section>
+  <section>
+    <h2>After tax, the picture changes</h2>
+    <p>About 95% of what SPYI paid in 2025 was labeled return of capital, and that part is not taxed in the year you get it. It lowers your cost basis, so the tax comes later, when you sell. JEPI's payout is mostly ordinary income.</p>
+    <p>For someone in the 22% bracket with a regular account, JEPI's {formatPercent(trailingYield(JEPI))} is about {formatPercent(jepiAfter)} after this year's tax. SPYI's {formatPercent(after22)} stays close to {formatPercent(after22 * (1 - 0.052 * 0.22))} until you sell. In an IRA the two are taxed the same way. The split is an estimate through the year, and your 1099-DIV has the final one.</p>
+  </section>
+  <Sources slot="sources" note={`Payouts, dates and price were checked on ${formatDate(fund.checked)}.`} items={[
+    { href: fund.source, label: 'NEOS Investments: SPYI payouts, 2027 schedule, returns and fee' },
+    { href: 'https://www.irs.gov/taxtopics/tc404', label: 'IRS Topic 404: return of capital and cost basis' },
+  ]} />
+</CalculatorPage>

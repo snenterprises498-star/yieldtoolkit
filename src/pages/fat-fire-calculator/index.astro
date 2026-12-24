@@ -1,0 +1,81 @@
+---
+import CalculatorPage from '../../layouts/CalculatorPage.astro';
+import Sources from '../../components/Sources.astro';
+import Table from '../../components/Table.astro';
+import { related } from '../../data/site';
+import { calculator } from '../../lib/calculators/fat-fire';
+import { example } from '../../lib/calculators/example';
+import { formatCurrency } from '../../lib/format';
+
+const rows = ['100000', '150000', '200000', '250000', '300000'].map((spending) => [formatCurrency(Number(spending), 0), ...['3', '3.5', '4'].map((withdrawalRate) => `$${(Number(example(calculator, { spending, withdrawalRate })['primary-value'].replace(/[$,]/g, '')) / 1e6).toFixed(2)}M`)]);
+const base = example(calculator);
+const noTax = example(calculator, { tax: '0' });
+const locked = example(calculator, { age: '42', brokerage: '200000', brokerageAdd: '1500', retirement: '2500000', retirementAdd: '6000', withdrawalRate: '4' });
+const faqs = [
+  { question: 'How much money is Fat FIRE?', answer: 'There is no official line. Most people mean spending $100,000 a year or more, often $150,000 to $250,000, which takes roughly $3.5 million to $9 million after tax is counted.' },
+  { question: 'Why does the calculator start at 3.5% and not 4%?', answer: 'Early retirement can last 40 or 50 years and the 4% rule was tested for 30. A big budget also has more room to cut, so 4% can be fair if you are flexible.' },
+  { question: 'What tax rate should I use?', answer: 'Your average rate on the money you take out, not your top bracket. Long-term gains and qualified dividends are taxed at 15% or 20% at this level, some people owe an extra 3.8%, and 401(k) money is taxed like wages. 20% is a rough start. Ask a tax advisor for yours.' },
+  { question: 'Can I reach my 401(k) before 59½?', answer: 'There are ways. Some 401(k) plans allow it if you leave that employer at 55 or later. Equal yearly payments under rule 72(t) work at any age, and so does moving money to a Roth IRA and waiting five years. All have strict rules.' },
+];
+---
+
+<CalculatorPage
+  calculator={calculator}
+  pathname="/fat-fire-calculator/"
+  seoTitle="Fat FIRE Calculator: How Much Do You Need?"
+  h1="Fat FIRE Calculator"
+  description="Early retirement on a big budget, with tax and the years before 59½ counted."
+  metaDescription="Calculate your Fat FIRE number after tax and check that your brokerage account can carry you to 59½, when 401(k) and IRA money opens up."
+  formTitle="Your plan"
+  formNote="Everything is in today's dollars. Spending is what you want to have after tax."
+  groups={[
+    { legend: 'Life after work', fields: [
+      { name: 'spending', label: 'You spend per year', prefix: '$' },
+      { name: 'tax', label: 'Average tax on withdrawals', suffix: '%' },
+      { name: 'otherIncome', label: 'Other income per year', prefix: '$', helper: 'Rent or business income, after tax.' },
+      { name: 'withdrawalRate', label: 'Withdrawal rate', suffix: '%' },
+    ] },
+    { legend: 'Your accounts', fields: [
+      { name: 'age', label: 'Age now' },
+      { name: 'brokerage', label: 'Brokerage account', prefix: '$', helper: 'Money you can reach at any age.' },
+      { name: 'brokerageAdd', label: 'Add every month', prefix: '$' },
+      { name: 'retirement', label: '401(k) and IRA', prefix: '$' },
+      { name: 'retirementAdd', label: 'Add every month', prefix: '$' },
+      { name: 'annualReturn', label: 'Yearly return', suffix: '%', helper: 'Before inflation.' },
+      { name: 'inflation', label: 'Inflation', suffix: '%' },
+    ] },
+  ]}
+  results={[
+    { title: 'When you get there', items: [{ key: 'time', label: 'Time left' }, { key: 'age', label: 'Your age then' }, { key: 'progress', label: 'Done so far' }] },
+    { title: 'The years before 59½', layout: 'rows', items: [{ key: 'tax', label: 'Tax per year' }, { key: 'bridge-years', label: 'Years to cover' }, { key: 'bridge-need', label: 'They cost' }, { key: 'bridge-have', label: 'In your brokerage account by then', strong: true }] },
+  ]}
+  faqTitle="Fat FIRE questions"
+  faqs={faqs}
+  related={related('/fire-calculator/', '/coast-fire-calculator/', '/safe-withdrawal-rate-calculator/', '/live-off-dividends-calculator/')}
+>
+  <section>
+    <h2>Fat FIRE number by spending</h2>
+    <Table caption="Fat FIRE number after 20% tax" head={['You spend, after tax', '3% rate', '3.5% rate', '4% rate']} rows={rows} />
+    <p>All rows include 20% average tax. If you see a site that gives $3,750,000 for $150,000 of spending, it has simply multiplied by 25 and left out tax.</p>
+  </section>
+  <section>
+    <h2>Tax is a real part of the number</h2>
+    <p>To spend $150,000 you have to take out $187,500 at a 20% rate. At 3.5% that is the difference between {noTax['primary-value']} and {base['primary-value']}. With the numbers the calculator opens with, tax turns a wait of {noTax.time} into {base.time}.</p>
+    <p>You can bring the rate down before you retire. Money in a Roth account comes out tax free, and shares in a brokerage account are only taxed on the gain. A mix of accounts lets you choose each year where to draw from.</p>
+  </section>
+  <section>
+    <h2>Rich on paper, short on cash at 50</h2>
+    <p>High earners often have most of their money in a 401(k). Take someone who is 42 with $2.5 million in retirement accounts, $200,000 in a brokerage account and the same $150,000 lifestyle. At a 4% rate they reach {locked['primary-value']} in {locked.time}. But the years until 59½ would cost {locked['bridge-need']} and the brokerage account would hold only {locked['bridge-have']}.</p>
+    <p>The calculator warns you when this happens. The easy fix is to send more of your saving to a normal account while there is still time.</p>
+  </section>
+  <section>
+    <h2>What people with this plan forget</h2>
+    <p>Family health insurance through a job costs $28,303 a year on average, and employers pay most of it. When you leave, that bill is yours until you are 65, and a high income gets little or no help with it. Property tax and repairs on a large house rise whether markets do or not. College comes in lumps. Put a yearly average for all of it into spending. If you are not sure you need this much, the <a href="/fire-calculator/">FIRE number calculator</a> shows the standard version next to it.</p>
+  </section>
+  <Sources slot="sources" items={[
+    { href: 'https://www.kff.org/quick-insights/premiums-for-employer-sponsored-family-health-coverage-top-28000-in-2026/', label: 'KFF: family health premiums in 2026' },
+    { href: 'https://www.irs.gov/taxtopics/tc409', label: 'IRS Topic 409: tax on capital gains' },
+    { href: 'https://www.irs.gov/retirement-plans/substantially-equal-periodic-payments', label: 'IRS: equal payments under rule 72(t)' },
+    { href: 'https://www.irs.gov/taxtopics/tc558', label: 'IRS Topic 558: early withdrawals from 401(k) plans' },
+  ]} />
+</CalculatorPage>

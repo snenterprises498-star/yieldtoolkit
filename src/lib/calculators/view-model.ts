@@ -1,18 +1,16 @@
 import type { GrowthChartInput } from '../chart';
 
-/** Shared SSR/client view contract used by every calculator and the generic DOM binder. */
+/** Display strings for one result. The same object renders the page and later updates it. */
 export interface CalculatorViewModel {
+  /** Must include primary-label, primary-value and primary-note. `message` is an optional sentence under the result. */
   values: Record<string, string>;
+  /** Labels that change with the inputs, keyed like `values`. */
   labels?: Record<string, string>;
-  /** Dynamic semantic state tokens for result badges (for example gain/loss). */
+  /** 'warning' or 'good' on `message`. */
   states?: Record<string, string>;
-  /** Values for read-only derived inputs, keyed by data-derived-value. */
-  derivedFields?: Record<string, string>;
-  /** Conditional input containers, keyed by data-field-container. */
+  /** Fields to hide, for example shares when the user starts with dollars. */
   fieldVisibility?: Record<string, boolean>;
-  /** Conditional result rows, keyed by data-result-row. */
   rowVisibility?: Record<string, boolean>;
-  yearlyRows?: Array<Record<string, string>>;
   chart?: GrowthChartInput;
   copyText: string;
 }

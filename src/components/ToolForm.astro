@@ -3,39 +3,20 @@ import Icon from './Icon.astro';
 
 interface Props {
   title: string;
-  intro?: string;
-  overline?: string;
-  lastUpdated: string;
-  noteTitle?: string;
+  /** Where the starting numbers come from. */
   note: string;
 }
 
-const {
-  title,
-  intro = 'Change any field to update the results. Nothing is submitted or stored.',
-  overline = 'Your assumptions',
-  lastUpdated,
-  noteTitle = 'Static illustrative defaults',
-  note,
-} = Astro.props;
+const { title, note } = Astro.props;
 ---
 
 <form class="tool-form" data-tool-form novalidate>
   <header class="form-header">
-    <div>
-      <p class="form-header__overline">{overline}</p>
-      <h2>{title}</h2>
-    </div>
-    <span class="form-header__live"><i aria-hidden="true"></i> Auto-calculates</span>
+    <h2>{title}</h2>
   </header>
-  <p class="form-intro">{intro}</p>
   <slot />
-  <!-- data last updated Dec 2026 -->
   <div class="reference-note">
     <Icon name="info" size={18} />
-    <p>
-      <strong>{noteTitle} · data last updated {lastUpdated}.</strong>
-      {note}
-    </p>
+    <p>{note} <slot name="note" /></p>
   </div>
 </form>
