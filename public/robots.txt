@@ -1,4 +1,3 @@
-# Domain goes live after purchase; verify the production domain before launch.
 User-agent: *
 Allow: /
 
