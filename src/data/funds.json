@@ -45,8 +45,8 @@
     "paymentsPerYear": 4,
     "expenseRatio": 0.03,
     "inception": "2010-09-07",
-    "price": 675.39,
-    "priceDate": "2026-12-23",
+    "price": 676.87,
+    "priceDate": "2026-12-29",
     "payouts": [
       { "ex": "2026-12-21", "pay": "2026-12-23", "amount": 2.0439 },
       { "ex": "2026-09-28", "pay": "2026-09-30", "amount": 1.8226 },
@@ -68,7 +68,7 @@
       "2023": 6.3572,
       "2024": 6.7035
     },
-    "checked": "2026-12-24"
+    "checked": "2026-12-30"
   },
   "JEPQ": {
     "name": "JPMorgan Nasdaq Equity Premium Income ETF",
@@ -78,8 +78,8 @@
     "paymentsPerYear": 12,
     "expenseRatio": 0.35,
     "inception": "2022-05-03",
-    "price": 55.38,
-    "priceDate": "2026-12-23",
+    "price": 55.41,
+    "priceDate": "2026-12-29",
     "payouts": [
       { "ex": "2026-12-01", "pay": "2026-12-03", "amount": 0.64041 },
       { "ex": "2026-11-02", "pay": "2026-11-04", "amount": 0.53922 },
@@ -106,7 +106,7 @@
       { "ex": "2026-12-31", "pay": "2027-01-05" }
     ],
     "yearTotals": {},
-    "checked": "2026-12-24"
+    "checked": "2026-12-30"
   },
   "JEPI": {
     "name": "JPMorgan Equity Premium Income ETF",
@@ -116,8 +116,8 @@
     "paymentsPerYear": 12,
     "expenseRatio": 0.35,
     "inception": "2020-05-20",
-    "price": 56.78,
-    "priceDate": "2026-12-23",
+    "price": 57.1,
+    "priceDate": "2026-12-29",
     "payouts": [
       { "ex": "2026-12-01", "pay": "2026-12-03", "amount": 0.40906 },
       { "ex": "2026-11-02", "pay": "2026-11-04", "amount": 0.34683 },
@@ -144,7 +144,7 @@
       { "ex": "2026-12-31", "pay": "2027-01-05" }
     ],
     "yearTotals": {},
-    "checked": "2026-12-24"
+    "checked": "2026-12-30"
   },
   "QQQI": {
     "name": "NEOS Nasdaq-100 High Income ETF",
@@ -154,8 +154,8 @@
     "paymentsPerYear": 12,
     "expenseRatio": 0.68,
     "inception": "2024-01-29",
-    "price": 50.29,
-    "priceDate": "2026-12-23",
+    "price": 50.44,
+    "priceDate": "2026-12-30",
     "payouts": [
       { "ex": "2026-12-16", "pay": "2026-12-18", "amount": 0.5566 },
       { "ex": "2026-11-18", "pay": "2026-11-20", "amount": 0.5838 },
@@ -208,7 +208,7 @@
       { "ex": "2027-12-21", "pay": "2027-12-23" }
     ],
     "yearTotals": {},
-    "checked": "2026-12-24"
+    "checked": "2026-12-30"
   },
   "SPYI": {
     "name": "NEOS S&P 500 High Income ETF",
@@ -218,8 +218,8 @@
     "paymentsPerYear": 12,
     "expenseRatio": 0.68,
     "inception": "2022-08-29",
-    "price": 50.78,
-    "priceDate": "2026-12-23",
+    "price": 51.05,
+    "priceDate": "2026-12-30",
     "payouts": [
       { "ex": "2026-12-16", "pay": "2026-12-18", "amount": 0.4866 },
       { "ex": "2026-11-18", "pay": "2026-11-20", "amount": 0.516 },
@@ -289,6 +289,6 @@
       { "ex": "2027-12-21", "pay": "2027-12-23" }
     ],
     "yearTotals": {},
-    "checked": "2026-12-24"
+    "checked": "2026-12-30"
   }
 }
